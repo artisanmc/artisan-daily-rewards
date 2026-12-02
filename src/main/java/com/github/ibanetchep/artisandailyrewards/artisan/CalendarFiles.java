@@ -1,5 +1,6 @@
 package com.github.ibanetchep.artisandailyrewards.artisan;
 
+import net.artisanmc.modules.api.project.SettingsFiles;
 import org.jetbrains.annotations.Nullable;
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.LoaderOptions;
@@ -14,24 +15,36 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * The calendar's two files in the module's folder, each edited by its own screen of the editor:
+ * The calendar's two files in the module's folder, each edited by its own screen of the editor,
+ * in {@code settings/} (Artisan's ADR {@code module-settings-folder}):
  * <ul>
- *   <li>{@code data/settings.yml}: reset time, auto-claim, playtime, reminder, freezes (Settings);</li>
- *   <li>{@code data/rewards.yml}: the cycle length, the reward of each day and the milestones (Rewards).</li>
+ *   <li>{@code settings/settings.yml}: reset time, auto-claim, playtime, reminder, freezes (Settings);</li>
+ *   <li>{@code settings/rewards.yml}: the cycle length, the reward of each day and the milestones (Rewards).</li>
  * </ul>
- * Each is the owner's copy when there is one, else the shipped one Artisan keeps under
- * {@code originals/}. Before them, everything was in {@code data/calendar.yml}: {@link #migrate}
- * splits an edited one once. Pure: no Bukkit, tested on its own.
+ * Before 1.20.0 of Artisan's API they were {@code data/settings.yml} and {@code data/rewards.yml}:
+ * {@link #moveToSettings} moves them once, and {@link #find} still reads them while they are there.
+ * An older Artisan kept the shipped files under {@code originals/}: read last. Before them,
+ * everything was in {@code data/calendar.yml}: {@link #migrate} splits an edited one once. Pure:
+ * no Bukkit, tested on its own.
  */
 public final class CalendarFiles {
 
-    public static final String SETTINGS = "data/settings";
-    public static final String REWARDS = "data/rewards";
+    /** The settings' id: {@code settings/settings.yml}, the Settings screen's table. */
+    static final String SETTINGS_ID = "settings";
+    /** The rewards' id: {@code settings/rewards.yml}, the Rewards screen's table. */
+    static final String REWARDS_ID = "rewards";
+    /** {@code SettingsFiles.table(SETTINGS_ID)}, spelled out: the screen and the template name it. */
+    public static final String SETTINGS = "settings/" + SETTINGS_ID;
+    public static final String REWARDS = "settings/" + REWARDS_ID;
+    /** Where both were before {@code settings/}. */
+    static final String FORMER_DIR = "data";
     /** The single file before the split. */
     static final String LEGACY = "data/calendar";
     /** Where Artisan keeps the shipped files the owner has not changed. */
@@ -40,21 +53,54 @@ public final class CalendarFiles {
     static final String LANG = "lang";
     static final String MANIFEST = "artisan-module";
 
-    /** The keys of {@code data/rewards.yml}; every other key of the calendar is a setting. */
+    /** The keys of the rewards file; every other key of the calendar is a setting. */
     static final Set<String> REWARD_KEYS = Set.of("cycle_length", "days", "default_day", "with_default_day", "milestones");
 
     private CalendarFiles() {
     }
 
     /**
-     * The file Artisan loads for {@code stem} ({@code data/settings}): the owner's
-     * {@code .yml}, else {@code .yaml}, else the shipped one under {@code originals/}; null when
+     * The file Artisan loads for {@code stem} ({@code settings/settings}): the owner's
+     * {@code .yml}, else {@code .yaml}, else its former place in {@code data/} (a folder not
+     * moved yet), else the shipped one an older Artisan kept under {@code originals/}; null when
      * none exists yet (a first start, before Artisan wrote the shipped files).
      */
     public static @Nullable File find(File folder, String stem) {
+        File own = ownFile(folder, stem);
+        if (own != null) return own;
+        File originals = new File(folder, ORIGINALS);
+        File shipped = ownerFile(originals, stem);
+        if (shipped != null) return shipped;
+        String former = former(stem);
+        return former == null ? null : ownerFile(originals, former);
+    }
+
+    /** The owner's file of {@code stem}, at its place or its former one in {@code data/}. */
+    static @Nullable File ownFile(File folder, String stem) {
         File own = ownerFile(folder, stem);
         if (own != null) return own;
-        return ownerFile(new File(folder, ORIGINALS), stem);
+        String former = former(stem);
+        return former == null ? null : ownerFile(folder, former);
+    }
+
+    /** {@code data/<id>} for a settings file's stem, null for any other. */
+    static @Nullable String former(String stem) {
+        return stem.startsWith("settings/") ? FORMER_DIR + "/" + stem.substring("settings/".length()) : null;
+    }
+
+    /**
+     * Moves the owner's {@code data/settings.yml} and {@code data/rewards.yml} to {@code settings/}
+     * ({@code SettingsFiles.migrate}), before Artisan syncs the shipped files: the sync then finds
+     * them at their new place and keeps them, instead of writing the shipped ones beside them.
+     *
+     * @return the ids moved, in order
+     */
+    public static List<String> moveToSettings(File folder) throws IOException {
+        List<String> moved = new ArrayList<>();
+        for (String id : List.of(SETTINGS_ID, REWARDS_ID)) {
+            if (SettingsFiles.migrate(folder, id)) moved.add(id);
+        }
+        return moved;
     }
 
     /** {@code <stem>.yml}, else {@code <stem>.yaml}, in {@code dir}; null for neither. */
@@ -145,7 +191,7 @@ public final class CalendarFiles {
 
     /**
      * Splits the owner's {@code data/calendar.yml} (or {@code .yaml}) into
-     * {@code data/settings.yml} and {@code data/rewards.yml}, then copies
+     * {@code settings/settings.yml} and {@code settings/rewards.yml}, then copies
      * it to {@code backupDir} and removes it. Runs before Artisan syncs the shipped files, so
      * both new files count as the owner's edits and keep their values. A shipped calendar the
      * owner never changed lives under {@code originals/}: Artisan drops it on its own, nothing
@@ -154,7 +200,7 @@ public final class CalendarFiles {
     public static Migration migrate(File folder, File backupDir) throws IOException {
         File legacy = ownerFile(folder, LEGACY);
         if (legacy == null) return Migration.NONE;
-        if (ownerFile(folder, SETTINGS) != null || ownerFile(folder, REWARDS) != null) return Migration.LEFT;
+        if (ownFile(folder, SETTINGS) != null || ownFile(folder, REWARDS) != null) return Migration.LEFT;
 
         Map<?, ?> calendar = load(legacy);
         Map<String, Object> settings = new LinkedHashMap<>();
@@ -173,13 +219,13 @@ public final class CalendarFiles {
     }
 
     /**
-     * Renames {@code join_reminder} to {@code notify_on_unlock} in the owner's {@code data/settings}
+     * Renames {@code join_reminder} to {@code notify_on_unlock} in the owner's settings
      * file, its value, comments and order kept. Runs before Artisan syncs the shipped files, which
      * then hold the new name only: the owner's value stays theirs. Nothing to do without the old
      * key, or when the new one is already there. True when the file was rewritten.
      */
     public static boolean renameNotifyOnUnlock(File folder) throws IOException {
-        File settings = ownerFile(folder, SETTINGS);
+        File settings = ownFile(folder, SETTINGS);
         if (settings == null) return false;
         String text = Files.readString(settings.toPath(), StandardCharsets.UTF_8);
         if (!OLD_NOTIFY.matcher(text).find() || NEW_NOTIFY.matcher(text).find()) return false;

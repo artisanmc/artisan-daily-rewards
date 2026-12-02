@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A bonus of {@code milestones} in {@code data/rewards.yml}, paid on top of the day's reward when
+ * A bonus of {@code milestones} in {@code settings/rewards.yml}, paid on top of the day's reward when
  * the streak reaches it: once per streak ({@code at: 7}), or again and again ({@code every: 30},
  * from {@code from}, which defaults to {@code every}). A break starts the streak again, and its
  * milestones with it.

@@ -123,7 +123,7 @@ public final class CalendarData {
                 new DataSourceField("playtime_left", ModelFieldType.string(),
                         "The playtime left while playtime_locked, in whole minutes: 4 min, then < 1 min; empty otherwise"),
                 new DataSourceField("has_milestones", ModelFieldType.bool(),
-                        "The server has milestones in data/rewards (the calendar shows its milestones button only then)"),
+                        "The server has milestones in settings/rewards (the calendar shows its milestones button only then)"),
                 new DataSourceField("next_milestone", ModelFieldType.integer(),
                         "The streak of the next milestone the viewer reaches, 0 when none is left"),
                 new DataSourceField("next_milestone_in", ModelFieldType.integer(),

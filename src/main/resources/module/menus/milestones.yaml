@@ -1,5 +1,5 @@
 schema: menu/v1
-# The streak milestones to come (milestones of data/rewards), 28 a page: the next ones the player
+# The streak milestones to come (milestones of settings/rewards), 28 a page: the next ones the player
 # reaches if they come every day, a repeating one again and again. Opened from the calendar
 # (/daily); the button at the bottom goes back to it.
 title:

@@ -8,7 +8,7 @@ import net.artisanmc.modules.api.model.ModelFieldType;
 import java.util.List;
 
 /**
- * {@code daily:settings} (model/v1): the shape of {@code data/settings.yml}, declared to the
+ * {@code daily:settings} (model/v1): the shape of {@code settings/settings.yml}, declared to the
  * editor so the Settings screen of the daily folder renders a form. The field names are keys
  * {@link CalendarSettings#read} reads; ModuleFilesTest keeps both in step. The rewards and the
  * cycle are in {@link RewardsModel}.

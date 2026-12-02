@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * {@code daily:rewards} (model/v1): the shape of {@code data/rewards.yml}, the cycle, the
+ * {@code daily:rewards} (model/v1): the shape of {@code settings/rewards.yml}, the cycle, the
  * reward of each of its days and the milestones of the streak. The Rewards screen shows it as a grid of the cycle, the view
  * {@link #COMPONENT} of the module's editor bundle ({@code editor/}); an editor without that
  * bundle falls back to the form this model generates. ModuleFilesTest keeps the keys in step

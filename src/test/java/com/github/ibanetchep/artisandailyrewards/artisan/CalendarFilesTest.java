@@ -29,10 +29,10 @@ class CalendarFilesTest {
 
     @Test
     void anOldJoinReminderIsRenamedWithItsValueAndComments(@TempDir Path tmp) throws Exception {
-        write(tmp, "data/settings.yml", "# mine\nreset_time: \"06:00\"\njoin_reminder: false # quiet\n");
+        write(tmp, "settings/settings.yml", "# mine\nreset_time: \"06:00\"\njoin_reminder: false # quiet\n");
         assertTrue(CalendarFiles.renameNotifyOnUnlock(tmp.toFile()));
         assertEquals("# mine\nreset_time: \"06:00\"\nnotify_on_unlock: false # quiet\n",
-                Files.readString(tmp.resolve("data/settings.yml")));
+                Files.readString(tmp.resolve("settings/settings.yml")));
         assertFalse(CalendarFiles.renameNotifyOnUnlock(tmp.toFile()), "once only");
     }
 
@@ -44,15 +44,34 @@ class CalendarFilesTest {
         write(tmp, "originals/data/settings.yml", "a: 1\n");
         assertEquals(tmp.resolve("originals/data/settings.yml").toFile(), CalendarFiles.find(folder, CalendarFiles.SETTINGS));
         assertFalse(CalendarFiles.noneYet(folder));
-        write(tmp, "data/settings.yaml", "a: 2\n");
+        write(tmp, "data/settings.yml", "a: 2\n");
+        assertEquals(tmp.resolve("data/settings.yml").toFile(), CalendarFiles.find(folder, CalendarFiles.SETTINGS),
+                "the former place, while the file has not moved");
+        write(tmp, "settings/settings.yaml", "a: 3\n");
         assertEquals("settings.yaml", CalendarFiles.find(folder, CalendarFiles.SETTINGS).getName());
-        write(tmp, "data/settings.yml", "a: 3\n");
-        assertEquals(tmp.resolve("data/settings.yml").toFile(), CalendarFiles.find(folder, CalendarFiles.SETTINGS));
+        write(tmp, "settings/settings.yml", "a: 4\n");
+        assertEquals(tmp.resolve("settings/settings.yml").toFile(), CalendarFiles.find(folder, CalendarFiles.SETTINGS));
+    }
+
+    @Test
+    void theSettingsAndTheRewardsMoveToSettingsOnce(@TempDir Path tmp) throws Exception {
+        File folder = tmp.toFile();
+        write(tmp, "data/settings.yml", "reset_time: \"06:00\"\n");
+        write(tmp, "data/rewards.yaml", "cycle_length: 5\n");
+        write(tmp, "data/ranks.yml", "- id: a\n");
+        assertEquals(List.of("settings", "rewards"), CalendarFiles.moveToSettings(folder));
+        assertEquals("reset_time: \"06:00\"\n", Files.readString(tmp.resolve("settings/settings.yml")));
+        assertEquals("cycle_length: 5\n", Files.readString(tmp.resolve("settings/rewards.yaml")));
+        assertFalse(Files.exists(tmp.resolve("data/settings.yml")));
+        assertTrue(Files.exists(tmp.resolve("data/ranks.yml")), "a table stays in data/");
+        assertEquals(List.of(), CalendarFiles.moveToSettings(folder));
+        assertEquals(5, CalendarFiles.read(folder).get("cycle_length"));
+        assertEquals("06:00", CalendarFiles.read(folder).get("reset_time"));
     }
 
     @Test
     void theTwoFilesReadAsOneCalendarEachKeyFromItsOwnFile(@TempDir Path tmp) throws Exception {
-        write(tmp, "data/settings.yml", "reset_time: \"06:00\"\ncycle_length: 99\nfreeze: { earn_every: 3 }\n");
+        write(tmp, "settings/settings.yml", "reset_time: \"06:00\"\ncycle_length: 99\nfreeze: { earn_every: 3 }\n");
         write(tmp, "originals/data/rewards.yml", "cycle_length: 7\nreset_time: \"12:00\"\n"
                 + "days: { 7: { actions: [ { give_item: { material: DIAMOND } } ] } }\n");
         Map<String, Object> calendar = CalendarFiles.read(tmp.toFile());
@@ -77,9 +96,9 @@ class CalendarFilesTest {
 
         assertEquals(CalendarFiles.Migration.SPLIT, CalendarFiles.migrate(folder, backup));
         assertFalse(Files.exists(tmp.resolve("data/calendar.yml")));
-        assertEquals(Map.of("reset_time", "06:00", "auto_claim", "on"), yaml(tmp.resolve("data/settings.yml")));
+        assertEquals(Map.of("reset_time", "06:00", "auto_claim", "on"), yaml(tmp.resolve("settings/settings.yml")));
         assertEquals(List.of("cycle_length", "default_day", "days"),
-                List.copyOf(((Map<?, ?>) yaml(tmp.resolve("data/rewards.yml"))).keySet()));
+                List.copyOf(((Map<?, ?>) yaml(tmp.resolve("settings/rewards.yml"))).keySet()));
         assertEquals(before, CalendarSettings.read(CalendarFiles.read(folder)));
         assertEquals(1, backup.listFiles().length);
 
@@ -89,7 +108,7 @@ class CalendarFilesTest {
     @Test
     void aCalendarBesideTheNewFilesIsLeftUnread(@TempDir Path tmp) throws Exception {
         write(tmp, "data/calendar.yaml", "cycle_length: 3\n");
-        write(tmp, "data/rewards.yml", "cycle_length: 5\n");
+        write(tmp, "settings/rewards.yml", "cycle_length: 5\n");
         assertEquals(CalendarFiles.Migration.LEFT, CalendarFiles.migrate(tmp.toFile(), tmp.resolve("backup").toFile()));
         assertTrue(Files.exists(tmp.resolve("data/calendar.yaml")));
         assertEquals(5, CalendarFiles.read(tmp.toFile()).get("cycle_length"));
@@ -99,7 +118,7 @@ class CalendarFilesTest {
     void anIconTakesItsTitleInEveryLanguageFromTheLangFiles(@TempDir Path tmp) throws Exception {
         File folder = tmp.toFile();
         write(tmp, "artisan-module.yml", "schema: module/v1\ndefault_lang: en\nlanguages: [en, fr]\n");
-        write(tmp, "data/rewards.yml", String.join("\n",
+        write(tmp, "settings/rewards.yml", String.join("\n",
                 "cycle_length: 7",
                 "default_day:",
                 "  icon: { extends: 'item:ci_1', title: '' }",
