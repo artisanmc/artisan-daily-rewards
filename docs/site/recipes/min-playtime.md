@@ -8,7 +8,7 @@ sidebar:
 A day counts after 15 minutes in the session, and its reward is claimed for the player at once.
 
 ```yaml
-# plugins/Artisan/modules/daily/data/settings.yml
+# plugins/ArtisanDailyRewards/artisan_module/settings/settings.yml
 min_playtime_minutes: 15
 auto_claim: "on"
 notify_on_unlock: true

@@ -7,7 +7,10 @@ sidebar:
 
 ## 1.0.0 (unreleased)
 
-- Requires Artisan API 1.0.0 (Artisan 1.0.0).
+- Requires Artisan API 1.20.0.
+- The settings and the rewards are in `settings/settings.yml` and `settings/rewards.yml`, where Artisan
+  now keeps a module's settings: a server's `data/settings.yml` and `data/rewards.yml` move there once
+  at start, values kept, before the shipped files are synced.
 - Daily claim, streak, freezes, one reward per day of the cycle, auto-claim, join reminder and the
   calendar menu.
 - Settings and rewards split into `data/settings.yml` and `data/rewards.yml`, edited in the editor's

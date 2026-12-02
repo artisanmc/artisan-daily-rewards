@@ -1,5 +1,5 @@
 /**
- * The rewards file (`data/rewards.yml`) as the Rewards screen reads it: `cycle_length`,
+ * The rewards file (`settings/rewards.yml`) as the Rewards screen reads it: `cycle_length`,
  * `days` keyed by the day of the cycle, `default_day` for the others, `milestones` of the streak. Pure: no React, no host.
  */
 

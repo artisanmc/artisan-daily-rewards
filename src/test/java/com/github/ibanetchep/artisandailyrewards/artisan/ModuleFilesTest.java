@@ -58,8 +58,8 @@ class ModuleFilesTest {
 
     @Test
     void theShippedCalendarReadsAsTheDefaultsWithRewards() throws Exception {
-        Map<Object, Object> calendar = new java.util.LinkedHashMap<>((Map<?, ?>) yaml("data/settings.yaml"));
-        calendar.putAll((Map<?, ?>) yaml("data/rewards.yaml"));
+        Map<Object, Object> calendar = new java.util.LinkedHashMap<>((Map<?, ?>) yaml("settings/settings.yaml"));
+        calendar.putAll((Map<?, ?>) yaml("settings/rewards.yaml"));
         CalendarSettings shipped = CalendarSettings.read(calendar);
         CalendarSettings d = CalendarSettings.DEFAULTS;
         assertEquals(new CalendarSettings(d.resetTime(), d.cycleLength(), d.autoClaim(), d.minPlaytimeMinutes(),
@@ -77,11 +77,13 @@ class ModuleFilesTest {
 
     @Test
     void eachModelNamesTheKeysOfItsFile() throws IOException {
-        assertEquals(keys(SettingsModel.declaration().getFields()), keys("data/settings.yaml"));
-        assertEquals(keys(RewardsModel.declaration().getFields()), keys("data/rewards.yaml"));
-        assertEquals(CalendarFiles.REWARD_KEYS, keys("data/rewards.yaml"));
+        assertEquals(keys(SettingsModel.declaration().getFields()), keys("settings/settings.yaml"));
+        assertEquals(keys(RewardsModel.declaration().getFields()), keys("settings/rewards.yaml"));
+        assertEquals(CalendarFiles.REWARD_KEYS, keys("settings/rewards.yaml"));
         assertEquals(Map.of("model", SettingsModel.ID), yaml("models/settings.yaml"));
         assertEquals(Map.of("model", RewardsModel.ID), yaml("models/rewards.yaml"));
+        assertEquals(net.artisanmc.modules.api.project.SettingsFiles.table(CalendarFiles.SETTINGS_ID), CalendarFiles.SETTINGS);
+        assertEquals(net.artisanmc.modules.api.project.SettingsFiles.table(CalendarFiles.REWARDS_ID), CalendarFiles.REWARDS);
         assertEquals(CalendarFiles.SETTINGS, SettingsModel.TABLE);
         assertEquals(CalendarFiles.REWARDS, RewardsModel.TABLE);
     }

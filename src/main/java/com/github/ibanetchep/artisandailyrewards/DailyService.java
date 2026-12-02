@@ -105,7 +105,7 @@ public final class DailyService {
     // ---- Calendar
 
     /**
-     * Reads {@code data/settings.yml} and {@code data/rewards.yml} of the module's folder, the
+     * Reads {@code settings/settings.yml} and {@code settings/rewards.yml} of the module's folder, the
      * owner's copies else the shipped ones ({@link CalendarFiles}). Neither yet: the defaults.
      * Unreadable or wrong: the previous settings stay and the error is logged. Reschedules the reset.
      */

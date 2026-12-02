@@ -1,4 +1,4 @@
-import { createModuleI18n as se, useProject as W, useItemTexture as le, McText as I, ItemValueInput as re, ActionChainEditor as oe, useContentLang as de, textValue as J, projectLangs as ce, injectModuleStyles as ue } from "@artisan/editor-sdk";
+import { createModuleI18n as se, useProject as B, useItemTexture as le, McText as O, ItemValueInput as re, ActionChainEditor as oe, useContentLang as de, textValue as J, projectLangs as ce, injectModuleStyles as ue } from "@artisan/editor-sdk";
 import { jsxs as d, jsx as s, Fragment as V } from "react/jsx-runtime";
 import { useState as me } from "react";
 const pe = 28, fe = 7, ye = "with_default_day";
@@ -12,11 +12,11 @@ function G(e, t) {
 function y(e) {
   return e && typeof e == "object" && !Array.isArray(e) ? e : void 0;
 }
-function D(e) {
+function R(e) {
   const t = Number(e.cycle_length);
   return Number.isInteger(t) && t >= 1 ? t : pe;
 }
-function j(e) {
+function S(e) {
   const t = /* @__PURE__ */ new Map();
   for (const [n, i] of Object.entries(y(e.days) ?? {})) {
     const a = Number(n);
@@ -25,15 +25,15 @@ function j(e) {
   return t;
 }
 function he(e) {
-  const t = D(e), n = j(e), i = y(e.default_day);
+  const t = R(e), n = S(e), i = y(e.default_day);
   return Array.from({ length: t }, (a, l) => {
     const o = l + 1, r = n.get(o), f = r !== void 0 && i !== void 0 && G(e, r);
     return { day: o, own: r !== void 0, reward: r ?? i, stacks: f };
   });
 }
 function ge(e) {
-  const t = D(e);
-  return [...j(e).keys()].filter((n) => n > t).sort((n, i) => n - i);
+  const t = R(e);
+  return [...S(e).keys()].filter((n) => n > t).sort((n, i) => n - i);
 }
 function be(e, t, n) {
   const i = Object.entries(y(e.days) ?? {}).filter(([a]) => Number(a) !== t);
@@ -82,13 +82,13 @@ function X(e) {
   const t = e.milestones;
   return Array.isArray(t) ? t.map((n) => y(n) ?? {}) : [];
 }
-function O(e) {
+function I(e) {
   const t = H(e.at), n = H(e.every);
   if (t > 0) return { at: t, every: 0, from: 0, icon: e.icon, actions: e.actions };
   if (n > 0) return { at: 0, every: n, from: H(e.from) || n, icon: e.icon, actions: e.actions };
 }
 function A(e) {
-  return X(e).map(O).filter((t) => t !== void 0);
+  return X(e).map(I).filter((t) => t !== void 0);
 }
 function _e(e, t) {
   return t < 1 ? !1 : e.every === 0 ? t === e.at : t >= e.from && (t - e.from) % e.every === 0;
@@ -114,21 +114,19 @@ function U(e, t, n) {
   }
   return i;
 }
-function je(e) {
+function Se(e) {
   return e.length > 0 && !e.some((t) => t.every > 0);
 }
 function Q(e, t) {
   return e.every === 0 ? t("milestoneAt", { at: e.at }) : e.from === e.every ? t("milestoneEvery", { every: e.every }) : t("milestoneEveryFrom", { every: e.every, from: e.from });
 }
-const Se = "daily:calendar", K = "daily:status", Y = "daily:milestones", Ee = 28, De = 200, _ = 5, Re = "rewards", Le = 7, Ce = 20, B = 35, $ = { material: "PAPER" }, Z = 864e5;
+const Ee = "daily:calendar", K = "daily:status", W = "daily:milestones", je = 28, Re = 200, _ = 5, De = "settings/rewards", Ce = "rewards", Le = 7, He = 20, Y = 35, $ = { material: "PAPER" }, Z = 864e5;
 function ee(e) {
-  const t = e?.dataSources?.find(
-    (n) => String(n.id) === Re
-  );
-  if (!(!t || t.shape !== "config"))
-    return y(t.value);
+  const t = e?.dataSources, n = t?.find((i) => String(i.id) === De) ?? t?.find((i) => String(i.id) === Ce);
+  if (!(!n || n.shape !== "config"))
+    return y(n.value);
 }
-function He(e) {
+function Me(e) {
   if (ee(e)) return !0;
   const t = e;
   return t?.ownerModule === "daily" || String(t?.id ?? "") === "daily" || String(t?.id ?? "").endsWith(":daily");
@@ -136,7 +134,7 @@ function He(e) {
 function T(e, t) {
   return e < 1 ? 1 : (e - 1) % t + 1;
 }
-function R(e) {
+function D(e) {
   const t = y(e);
   if (!t || !("title" in t) || !te(t.title)) return e;
   const { title: n, ...i } = t;
@@ -148,7 +146,7 @@ function te(e) {
   const t = y(e);
   return t !== void 0 && Object.values(t).every(te);
 }
-function Me(e, t, n) {
+function Fe(e, t, n) {
   if (!t) return e;
   const i = (r, f) => {
     const m = y(r), u = y(m?.icon);
@@ -168,15 +166,15 @@ function Me(e, t, n) {
 }
 function ne(e, t) {
   if (!(t < 1))
-    return j(e).get(t) ?? y(e.default_day);
+    return S(e).get(t) ?? y(e.default_day);
 }
-function S(e, t, n) {
+function E(e, t, n) {
   const i = e?.[t];
   if (i === void 0) return n;
   const a = Number.parseInt(String(i).trim(), 10);
   return Number.isNaN(a) ? n : a;
 }
-function Fe(e, t) {
+function Oe(e, t) {
   return t < 2 ? 0 : (e - 1) % t;
 }
 function Ie(e, t, n) {
@@ -209,8 +207,8 @@ function Ie(e, t, n) {
 function k(e) {
   return String(e).padStart(2, "0");
 }
-function Oe(e, t, n) {
-  const i = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) + e.offset * Z), a = ne(t, e.cycleDay), l = a?.icon != null ? R(a.icon) : $;
+function Ue(e, t, n) {
+  const i = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) + e.offset * Z), a = ne(t, e.cycleDay), l = a?.icon != null ? D(a.icon) : $;
   return {
     id: `${i.getUTCFullYear()}-${k(i.getUTCMonth() + 1)}-${k(i.getUTCDate())}`,
     date: `${k(i.getUTCDate())}/${k(i.getUTCMonth() + 1)}`,
@@ -236,10 +234,10 @@ function ae(e, t, n, i) {
     streak: t,
     is_milestone: a.length > 0,
     milestone_count: a.length,
-    milestone_icon: R(a.find((l) => l.icon != null)?.icon) ?? i
+    milestone_icon: D(a.find((l) => l.icon != null)?.icon) ?? i
   };
 }
-function Ue(e, t, n) {
+function $e(e, t, n) {
   const i = A(e);
   return U(i, _, t).map(({ streak: a, milestone: l }) => {
     const o = a - _, r = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) + o * Z);
@@ -251,15 +249,15 @@ function Ue(e, t, n) {
       is_today: o === 0,
       repeats: l.every > 0,
       every: l.every,
-      icon: l.icon != null ? R(l.icon) : $
+      icon: l.icon != null ? D(l.icon) : $
     };
   });
 }
-function $e(e, t) {
-  const n = ne(t, Number(e.cycle_day) || 0), i = n?.icon != null ? R(n.icon) : $, a = ae(A(t), Number(e.streak) || 0, e.is_milestone === !0, i);
+function ze(e, t) {
+  const n = ne(t, Number(e.cycle_day) || 0), i = n?.icon != null ? D(n.icon) : $, a = ae(A(t), Number(e.streak) || 0, e.is_milestone === !0, i);
   return { ...e, has_reward: n !== void 0, icon: i, ...a, is_milestone: e.is_milestone === !0 };
 }
-function ze(e, t = {}) {
+function Pe(e, t = {}) {
   const n = U(A(t), _, 1)[0];
   return {
     id: "status",
@@ -287,23 +285,23 @@ function ze(e, t = {}) {
     next_milestone_in: n ? n.streak - _ : -1
   };
 }
-function Pe(e, t, n, i = /* @__PURE__ */ new Date()) {
-  if (t !== Se && t !== K && t !== Y || !He(e)) return null;
-  const a = e, l = Me(ee(e) ?? {}, a?.i18nKeys, a?.defaultLang ?? "en"), o = D(l), r = n?.serverRows;
+function qe(e, t, n, i = /* @__PURE__ */ new Date()) {
+  if (t !== Ee && t !== K && t !== W || !Me(e)) return null;
+  const a = e, l = Fe(ee(e) ?? {}, a?.i18nKeys, a?.defaultLang ?? "en"), o = R(l), r = n?.serverRows;
   if (t === K) {
     const c = r?.filter((h) => h.loaded === !0) ?? [];
-    return c.length > 0 ? c.map((h) => ({ ...h, cycle_length: o })) : [ze(o, l)];
+    return c.length > 0 ? c.map((h) => ({ ...h, cycle_length: o })) : [Pe(o, l)];
   }
-  if (t === Y) {
+  if (t === W) {
     if (r && r.length > 0) return r;
-    const c = Math.max(0, Math.min(De, S(n?.params, "count", Ee)));
-    return Ue(l, c, i);
+    const c = Math.max(0, Math.min(Re, E(n?.params, "count", je)));
+    return $e(l, c, i);
   }
-  if (r && r.length > 0) return r.map((c) => $e(c, l));
-  const f = Math.max(0, Math.min(B, S(n?.params, "past", Le))), m = Math.max(0, S(n?.params, "future", Ce)), u = Math.min(Fe(T(_, o), S(n?.params, "week", 0)), m, B - f);
-  return Ie(f + u, m - u, o).map((c) => Oe(c, l, i));
+  if (r && r.length > 0) return r.map((c) => ze(c, l));
+  const f = Math.max(0, Math.min(Y, E(n?.params, "past", Le))), m = Math.max(0, E(n?.params, "future", He)), u = Math.min(Oe(T(_, o), E(n?.params, "week", 0)), m, Y - f);
+  return Ie(f + u, m - u, o).map((c) => Ue(c, l, i));
 }
-const qe = {
+const Ke = {
   cycleLength: "Cycle length",
   cycleHint: "Days before the rewards start again at day 1. The streak goes on.",
   days: "{{count}} days",
@@ -362,7 +360,7 @@ const qe = {
   milestoneActionsHint: "Run with the claim of the day that reaches it ({streak}, {cycle_day}, {cycle_length}).",
   milestoneRemove: "Remove this milestone",
   milestoneNext: "Next ones from day 1: {{list}}"
-}, Ke = {
+}, We = {
   cycleLength: "Longueur du cycle",
   cycleHint: "Jours avant que les récompenses reprennent au jour 1. Le streak continue.",
   days: "{{count}} jours",
@@ -421,11 +419,11 @@ const qe = {
   milestoneActionsHint: "Exécutées avec la réclamation du jour qui l'atteint ({streak}, {cycle_day}, {cycle_length}).",
   milestoneRemove: "Supprimer ce palier",
   milestoneNext: "Les prochains depuis le jour 1 : {{list}}"
-}, w = se({ en: qe, fr: Ke });
+}, w = se({ en: Ke, fr: We });
 function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
-  const a = w(), l = y(t) ?? {}, o = he(l), r = ge(l), f = y(l.default_day), [m, u] = me(null), c = W(e), h = (p) => c ? J(c, p, ce(c)[0] ?? "en") : "", g = (p, v) => n(["days"], be(l, p, v)), b = X(l), x = (p) => n(["milestones"], p.length > 0 ? p : void 0), N = (p) => {
+  const a = w(), l = y(t) ?? {}, o = he(l), r = ge(l), f = y(l.default_day), [m, u] = me(null), c = B(e), h = (p) => c ? J(c, p, ce(c)[0] ?? "en") : "", g = (p, v) => n(["days"], be(l, p, v)), b = X(l), x = (p) => n(["milestones"], p.length > 0 ? p : void 0), N = (p) => {
     x([...b, p]), u({ milestone: b.length });
-  }, C = typeof m == "object" && m !== null ? m.milestone : -1;
+  }, L = typeof m == "object" && m !== null ? m.milestone : -1;
   return /* @__PURE__ */ d("div", { className: "daily-rewards", children: [
     /* @__PURE__ */ d("div", { className: "daily-toolbar", children: [
       /* @__PURE__ */ d("label", { className: "daily-cycle", children: [
@@ -436,7 +434,7 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
             className: "input daily-cycle-input",
             type: "number",
             min: 1,
-            value: D(l),
+            value: R(l),
             disabled: i,
             onChange: (p) => {
               const v = Number.parseInt(p.target.value, 10);
@@ -489,7 +487,7 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
             className: `daily-default${m === "default" ? " is-selected" : ""}`,
             onClick: () => u("default"),
             children: [
-              /* @__PURE__ */ s(L, { reward: f }),
+              /* @__PURE__ */ s(C, { reward: f }),
               /* @__PURE__ */ d("span", { className: "daily-default-text", children: [
                 /* @__PURE__ */ s("span", { className: "daily-default-title", children: a("defaultTitle") }),
                 /* @__PURE__ */ s("span", { className: "daily-faint", children: a(f ? "defaultHint" : "defaultNone") })
@@ -498,7 +496,7 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
           }
         ),
         /* @__PURE__ */ s("div", { className: "daily-grid", style: { gridTemplateColumns: `repeat(${fe}, minmax(0, 1fr))` }, children: o.map((p) => /* @__PURE__ */ s(
-          We,
+          Je,
           {
             cell: p,
             projectId: e,
@@ -508,12 +506,12 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
           p.day
         )) }),
         /* @__PURE__ */ s(
-          Ve,
+          Ge,
           {
             rewards: l,
             entries: b,
             projectId: e,
-            selected: C,
+            selected: L,
             readOnly: i,
             onSelect: (p) => u({ milestone: p }),
             onAdd: N
@@ -524,7 +522,7 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
         /* @__PURE__ */ s("span", { className: "daily-panel-empty-title", children: a("pickTitle") }),
         /* @__PURE__ */ s("span", { className: "daily-faint", children: a("pick") })
       ] }) : typeof m == "object" ? b[m.milestone] ? /* @__PURE__ */ s(
-        Xe,
+        Qe,
         {
           projectId: e,
           entry: b[m.milestone],
@@ -534,7 +532,7 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
             x(b.filter((p, v) => v !== m.milestone)), u(null);
           }
         }
-      ) : /* @__PURE__ */ s("p", { className: "daily-faint", children: a("pick") }) : m === "default" ? /* @__PURE__ */ s(E, { title: a("defaultTitle"), hint: a(f ? "defaultHint" : "defaultNone"), children: f ? /* @__PURE__ */ d(V, { children: [
+      ) : /* @__PURE__ */ s("p", { className: "daily-faint", children: a("pick") }) : m === "default" ? /* @__PURE__ */ s(j, { title: a("defaultTitle"), hint: a(f ? "defaultHint" : "defaultNone"), children: f ? /* @__PURE__ */ d(V, { children: [
         /* @__PURE__ */ s(
           P,
           {
@@ -579,14 +577,14 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
           children: a("defaultAdd")
         }
       ) }) : /* @__PURE__ */ s(
-        Je,
+        Ve,
         {
           day: m,
           projectId: e,
-          own: j(l).get(m),
+          own: S(l).get(m),
           fallback: f,
           stacksAll: F(l),
-          stacks: G(l, j(l).get(m) ?? {}),
+          stacks: G(l, S(l).get(m) ?? {}),
           readOnly: i,
           onCustomize: () => g(m, Ae(f, h) ?? { icon: { material: "CHEST" }, actions: [] }),
           onReset: () => g(m, void 0),
@@ -600,7 +598,7 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
 function Be(e, t) {
   return Object.keys(y(e.days) ?? {}).find((n) => Number(n) === t) ?? String(t);
 }
-function We({
+function Je({
   cell: e,
   projectId: t,
   selected: n,
@@ -610,11 +608,11 @@ function We({
   return /* @__PURE__ */ d("button", { type: "button", className: o.join(" "), onClick: i, title: a("day", { day: e.day }), children: [
     /* @__PURE__ */ s("span", { className: "daily-cell-day", children: e.day }),
     e.stacks && /* @__PURE__ */ s("span", { className: "daily-cell-stack", title: a("stackBadge"), "aria-label": a("stackBadge"), children: "+" }),
-    /* @__PURE__ */ s(L, { reward: e.reward }),
-    e.own && l && /* @__PURE__ */ s("span", { className: "daily-cell-title", children: /* @__PURE__ */ s(I, { source: l, maxLines: 2, align: "center", scale: 1 }) })
+    /* @__PURE__ */ s(C, { reward: e.reward }),
+    e.own && l && /* @__PURE__ */ s("span", { className: "daily-cell-title", children: /* @__PURE__ */ s(O, { source: l, maxLines: 2, align: "center", scale: 1 }) })
   ] });
 }
-function L({ reward: e }) {
+function C({ reward: e }) {
   const t = e?.icon, n = xe(t), i = le(n), a = we(t);
   return /* @__PURE__ */ d("span", { className: "daily-slot", children: [
     i ? /* @__PURE__ */ s("img", { src: i, alt: n, draggable: !1 }) : /* @__PURE__ */ s("span", { className: "daily-slot-name", children: n ? n.slice(0, 3) : "—" }),
@@ -622,10 +620,10 @@ function L({ reward: e }) {
   ] });
 }
 function z(e, t) {
-  const n = W(e), i = de();
+  const n = B(e), i = de();
   return ke(t, i, (a) => n ? J(n, a, i) : "");
 }
-function E({ title: e, hint: t, children: n }) {
+function j({ title: e, hint: t, children: n }) {
   return /* @__PURE__ */ d("div", { className: "daily-panel-body", children: [
     /* @__PURE__ */ d("div", { children: [
       /* @__PURE__ */ s("div", { className: "daily-panel-title", children: e }),
@@ -634,7 +632,7 @@ function E({ title: e, hint: t, children: n }) {
     n
   ] });
 }
-function Je({
+function Ve({
   day: e,
   projectId: t,
   own: n,
@@ -650,11 +648,11 @@ function Je({
   const c = w(), h = z(t, (n ?? i)?.icon);
   if (!n) {
     const g = Ne(i);
-    return /* @__PURE__ */ d(E, { title: c("day", { day: e }), hint: c("inheritHint"), children: [
+    return /* @__PURE__ */ d(j, { title: c("day", { day: e }), hint: c("inheritHint"), children: [
       /* @__PURE__ */ d("div", { className: "daily-inherited", children: [
-        /* @__PURE__ */ s(L, { reward: i }),
+        /* @__PURE__ */ s(C, { reward: i }),
         /* @__PURE__ */ d("span", { className: "daily-inherited-text", children: [
-          h ? /* @__PURE__ */ s(I, { source: h, scale: 1 }) : /* @__PURE__ */ s("span", { className: "daily-faint", children: c("defaultNone") }),
+          h ? /* @__PURE__ */ s(O, { source: h, scale: 1 }) : /* @__PURE__ */ s("span", { className: "daily-faint", children: c("defaultNone") }),
           /* @__PURE__ */ s("span", { className: "daily-faint", children: g > 0 ? c("steps", { count: g }) : c("noActions") })
         ] })
       ] }),
@@ -662,7 +660,7 @@ function Je({
       /* @__PURE__ */ s("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: u, children: c("editDefault") })
     ] });
   }
-  return /* @__PURE__ */ d(E, { title: c("day", { day: e }), hint: c(i && l ? "ownStackHint" : "ownHint"), children: [
+  return /* @__PURE__ */ d(j, { title: c("day", { day: e }), hint: c(i && l ? "ownStackHint" : "ownHint"), children: [
     /* @__PURE__ */ s(P, { projectId: t, reward: n, readOnly: o, onChange: m }),
     i && /* @__PURE__ */ s("fieldset", { className: "daily-fields", disabled: o, children: /* @__PURE__ */ d("div", { children: [
       /* @__PURE__ */ s("div", { className: "field-label", children: c("stackLabel") }),
@@ -709,7 +707,7 @@ function P({
     ] })
   ] });
 }
-function Ve({
+function Ge({
   rewards: e,
   entries: t,
   projectId: n,
@@ -724,9 +722,9 @@ function Ve({
       /* @__PURE__ */ s("div", { className: "daily-panel-title", children: r("milestonesTitle") }),
       /* @__PURE__ */ s("div", { className: "daily-faint", children: r("milestonesHint") })
     ] }),
-    je(f) && /* @__PURE__ */ s("div", { className: "daily-outside", role: "alert", children: r("milestoneNoRepeat") }),
+    Se(f) && /* @__PURE__ */ s("div", { className: "daily-outside", role: "alert", children: r("milestoneNoRepeat") }),
     t.length === 0 ? /* @__PURE__ */ s("span", { className: "daily-faint", children: r("milestonesNone") }) : /* @__PURE__ */ s("div", { className: "daily-milestone-list", children: t.map((u, c) => /* @__PURE__ */ s(
-      Ge,
+      Xe,
       {
         entry: u,
         projectId: n,
@@ -760,18 +758,18 @@ function Ve({
     ] })
   ] });
 }
-function Ge({
+function Xe({
   entry: e,
   projectId: t,
   selected: n,
   onSelect: i
 }) {
-  const a = w(), l = z(t, e.icon), o = O(e);
+  const a = w(), l = z(t, e.icon), o = I(e);
   return /* @__PURE__ */ d("button", { type: "button", className: ["daily-default", "daily-milestone", n ? "is-selected" : "", o ? "" : "is-invalid"].join(" "), onClick: i, children: [
-    /* @__PURE__ */ s(L, { reward: e }),
+    /* @__PURE__ */ s(C, { reward: e }),
     /* @__PURE__ */ d("span", { className: "daily-default-text", children: [
       /* @__PURE__ */ s("span", { className: "daily-default-title", children: o ? Q(o, a) : a("milestoneInvalid") }),
-      l && /* @__PURE__ */ s(I, { source: l, maxLines: 1, scale: 1 })
+      l && /* @__PURE__ */ s(O, { source: l, maxLines: 1, scale: 1 })
     ] })
   ] });
 }
@@ -779,26 +777,26 @@ function M(e) {
   const t = Number.parseInt(e, 10);
   return Number.isInteger(t) && t >= 1 ? t : void 0;
 }
-function Xe({
+function Qe({
   projectId: e,
   entry: t,
   readOnly: n,
   onChange: i,
   onRemove: a
 }) {
-  const l = w(), o = O(t), r = t.at === void 0 && t.every !== void 0, f = (u, c) => {
+  const l = w(), o = I(t), r = t.at === void 0 && t.every !== void 0, f = (u, c) => {
     const h = { ...t, [u]: c };
     c === void 0 && delete h[u];
     const { at: g, every: b, from: x, ...N } = h;
     return Object.fromEntries(
-      Object.entries({ at: g, every: b, from: x, ...N }).filter(([, C]) => C !== void 0)
+      Object.entries({ at: g, every: b, from: x, ...N }).filter(([, L]) => L !== void 0)
     );
   }, m = (u) => {
     if (u === r) return;
     const { at: c, every: h, from: g, ...b } = t, x = Number(c) || Number(h) || 30;
     i(u ? { every: x, ...b } : { at: x, ...b });
   };
-  return /* @__PURE__ */ d(E, { title: o ? Q(o, l) : l("milestoneInvalid"), hint: l("milestonesHint"), children: [
+  return /* @__PURE__ */ d(j, { title: o ? Q(o, l) : l("milestoneInvalid"), hint: l("milestonesHint"), children: [
     /* @__PURE__ */ d("fieldset", { className: "daily-fields", disabled: n, children: [
       /* @__PURE__ */ d("div", { children: [
         /* @__PURE__ */ s("div", { className: "field-label", children: l("milestoneKind") }),
@@ -864,7 +862,7 @@ function Xe({
     /* @__PURE__ */ s("button", { type: "button", className: "btn btn-ghost btn-sm", disabled: n, onClick: a, children: l("milestoneRemove") })
   ] });
 }
-const Qe = `
+const Ze = `
 .daily-rewards { display: flex; flex-direction: column; gap: 16px; }
 .daily-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .daily-cycle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -935,8 +933,8 @@ const Qe = `
 .daily-milestone-kind { display: flex; flex-wrap: wrap; gap: 6px; }
 .daily-fields label { display: flex; flex-direction: column; gap: 6px; }
 `;
-ue("daily", Qe);
-const Ze = {
+ue("daily", Ze);
+const et = {
   id: "daily",
   displayName: "Daily rewards",
   schemaVersion: "daily/v1",
@@ -944,8 +942,8 @@ const Ze = {
   routes: [],
   screens: { rewards: Ye },
   // The calendar menu previewed in the editor: its days, from the rewards draft.
-  localPreviewRows: Pe
-}, at = { ...Ze, sdk: "1.20.0" };
+  localPreviewRows: qe
+}, it = { ...et, sdk: "1.20.0" };
 export {
-  at as default
+  it as default
 };

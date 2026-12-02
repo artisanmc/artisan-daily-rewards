@@ -8,7 +8,7 @@ sidebar:
 Days 1 to 6 pay 500 coins, day 7 pays a diamond block, then the week starts again.
 
 ```yaml
-# plugins/Artisan/modules/daily/data/rewards.yml
+# plugins/ArtisanDailyRewards/artisan_module/settings/rewards.yml
 cycle_length: 7
 default_day:
   icon: { material: GOLD_NUGGET, count: 1, title: { en: "<yellow>500 coins" } }

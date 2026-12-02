@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NO_REWARD_ICON, dailyPreviewRows, sampleDays, weekShift } from "./preview";
+import { NO_REWARD_ICON, dailyPreviewRows, rewardsOf, sampleDays, weekShift } from "./preview";
 
 const bread = { icon: { extends: "BREAD", count: 8 } };
 const diamond = { icon: { material: "DIAMOND", count: 3 } };
@@ -12,6 +12,17 @@ describe("the calendar preview", () => {
   it("answers only the daily sources, and only with a rewards draft", () => {
     expect(dailyPreviewRows(project, "boutique:items")).toBeNull();
     expect(dailyPreviewRows({ id: "guilds", dataSources: [] }, "daily:calendar")).toBeNull();
+  });
+
+  it("reads the rewards from settings/ first, the former data/ file otherwise", () => {
+    const moved = {
+      dataSources: [
+        { id: "rewards", shape: "config", value: { cycle_length: 3 } },
+        { id: "settings/rewards", shape: "config", value: { cycle_length: 9 } },
+      ],
+    };
+    expect(rewardsOf(moved)?.cycle_length).toBe(9);
+    expect(rewardsOf(project)?.cycle_length).toBe(7);
   });
 
   it("still fills the days of the daily folder without a rewards source, with paper", () => {

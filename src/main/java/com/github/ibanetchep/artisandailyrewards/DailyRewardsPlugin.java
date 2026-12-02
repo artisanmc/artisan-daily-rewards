@@ -32,9 +32,11 @@ public final class DailyRewardsPlugin extends JavaPlugin {
      * {@code ProjectRootRegistry.pluginFolder} (1.1.0: the module's files in this plugin's own folder,
      * {@code plugins/ArtisanDailyRewards/artisan_module/}), Config screens with a module view,
      * {@code PlayerCommandRegistry}, {@code TemplateRegistry}, {@code TranslationsApi}. 1.11.0: the
-     * textured menus' button labels and invisible hover areas (menu format, no Java member).
+     * textured menus' button labels and invisible hover areas (menu format, no Java member). 1.20.0:
+     * {@code SettingsFiles}, the settings and the rewards in {@code settings/}, which an older editor
+     * cannot open in their screens.
      */
-    public static final String MIN_API_VERSION = "1.11.0";
+    public static final String MIN_API_VERSION = "1.20.0";
 
     private @Nullable ArtisanAPI api;
     private @Nullable DailyService service;

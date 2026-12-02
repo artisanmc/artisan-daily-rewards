@@ -16,8 +16,8 @@ import java.util.logging.Logger;
 /**
  * ArtisanDailyRewards inside Artisan:
  * <ul>
- *   <li>the module's folder {@code plugins/ArtisanDailyRewards/artisan_module/}, whose {@code data/settings.yml}
- *       and {@code data/rewards.yml} ({@link CalendarFiles}) are edited in the editor's Settings
+ *   <li>the module's folder {@code plugins/ArtisanDailyRewards/artisan_module/}, whose {@code settings/settings.yml}
+ *       and {@code settings/rewards.yml} ({@link CalendarFiles}) are edited in the editor's Settings
  *       screen ({@link SettingsModel}, a generated form) and Rewards screen ({@link RewardsModel},
  *       a grid of the cycle from the module's editor bundle, {@link #EDITOR_BUNDLE});</li>
  *   <li>its system files ({@link ModuleFiles}), kept there by Artisan: the calendar menu
@@ -142,27 +142,36 @@ public final class DailyRewardsModule implements ArtisanModule {
     }
 
     /**
-     * Before the shipped files: an edited {@code data/calendar.yml} of an earlier version is split
-     * into the settings and the rewards, so Artisan keeps both as the owner's edits.
+     * Before the shipped files: the settings and the rewards of an earlier version move from
+     * {@code data/} to {@code settings/}, and an edited {@code data/calendar.yml} of an older one
+     * is split into both, so Artisan keeps them as the owner's edits.
      */
     private void migrateCalendar() {
         if (folder == null) return;
         try {
+            List<String> moved = CalendarFiles.moveToSettings(folder);
+            if (!moved.isEmpty()) logger.info("Moved " + String.join(" and ", moved.stream()
+                    .map(id -> "data/" + id + ".yml").toList()) + " to settings/, where Artisan now keeps a module's settings");
+        } catch (IOException | RuntimeException e) {
+            logger.log(Level.SEVERE, "Could not move data/settings.yml and data/rewards.yml to settings/: "
+                    + "they are still read from data/", e);
+        }
+        try {
             switch (CalendarFiles.migrate(folder, backupDir)) {
-                case SPLIT -> logger.info("Split data/calendar.yml into data/settings.yml and data/rewards.yml "
+                case SPLIT -> logger.info("Split data/calendar.yml into settings/settings.yml and settings/rewards.yml "
                         + "(edited in the Settings and Rewards screens); the old file is kept in " + backupDir.getPath());
-                case LEFT -> logger.warning("data/calendar.yml is no longer read: data/settings.yml and "
-                        + "data/rewards.yml hold the calendar. Remove it once its values are there.");
+                case LEFT -> logger.warning("data/calendar.yml is no longer read: settings/settings.yml and "
+                        + "settings/rewards.yml hold the calendar. Remove it once its values are there.");
                 case NONE -> { }
             }
         } catch (IOException | RuntimeException e) {
-            logger.log(Level.SEVERE, "Could not split data/calendar.yml into data/settings.yml and data/rewards.yml", e);
+            logger.log(Level.SEVERE, "Could not split data/calendar.yml into settings/settings.yml and settings/rewards.yml", e);
         }
         try {
             if (CalendarFiles.renameNotifyOnUnlock(folder))
-                logger.info("data/settings.yml: join_reminder is now notify_on_unlock, with the same value");
+                logger.info("settings/settings.yml: join_reminder is now notify_on_unlock, with the same value");
         } catch (IOException | RuntimeException e) {
-            logger.log(Level.SEVERE, "Could not rename join_reminder to notify_on_unlock in data/settings.yml", e);
+            logger.log(Level.SEVERE, "Could not rename join_reminder to notify_on_unlock in settings/settings.yml", e);
         }
     }
 

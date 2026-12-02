@@ -1,6 +1,6 @@
 /**
  * The rows the editor previews the calendar menu with (`FrontendModule.localPreviewRows`), from
- * the draft of `data/rewards`. Pure: no React, no host.
+ * the draft of `settings/rewards`. Pure: no React, no host.
  *
  * The plugin's `daily:calendar` has no row without a player: previewed as nobody (the canvas'
  * default), the server answers an empty list, so the 28 days of the menu stayed empty and
@@ -35,8 +35,12 @@ const DEFAULT_MILESTONES = 28;
 const MAX_MILESTONES = 200;
 /** The sample player's streak today, not counted yet. */
 const SAMPLE_TODAY = 5;
-/** The rewards file, a config source of the daily folder. */
-export const REWARDS_SOURCE = "rewards";
+/**
+ * The rewards file, a config source of the daily folder: `settings/rewards.yml` (Artisan API
+ * 1.20.0), else its former place `data/rewards.yml` (the source `rewards`) while it has not moved.
+ */
+export const REWARDS_SOURCE = "settings/rewards";
+const FORMER_REWARDS_SOURCE = "rewards";
 const DEFAULT_PAST = 7;
 const DEFAULT_FUTURE = 20;
 /** `DailyService.HISTORY_DAYS`: the most past days the plugin returns. */
@@ -62,9 +66,10 @@ interface ProjectSources {
 
 /** The rewards draft of `project`, undefined when it holds none. */
 export function rewardsOf(project: unknown): RewardsValue | undefined {
-  const source = (project as ProjectSources | undefined)?.dataSources?.find(
-    (d) => String(d.id) === REWARDS_SOURCE,
-  );
+  const sources = (project as ProjectSources | undefined)?.dataSources;
+  const source =
+    sources?.find((d) => String(d.id) === REWARDS_SOURCE) ??
+    sources?.find((d) => String(d.id) === FORMER_REWARDS_SOURCE);
   if (!source || source.shape !== "config") return undefined;
   return asObject(source.value) as RewardsValue | undefined;
 }

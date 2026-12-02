@@ -9,7 +9,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * The icon texts of {@code data/rewards.yml} in every language. The editor keeps an icon's
+ * The icon texts of {@code settings/rewards.yml} in every language. The editor keeps an icon's
  * title and lore inline in the default language and the other languages in
  * {@code lang/<lang>.yml}, at the text's address ({@code sources.rewards.default_day.icon.title},
  * {@code sources.rewards.days.7.icon.title}, {@code sources.rewards.milestones_2.icon.lore}...,
