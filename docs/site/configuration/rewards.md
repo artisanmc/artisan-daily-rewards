@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-`plugins/Artisan/modules/daily/data/rewards.yml` holds the cycle. Edit it in the editor (the **daily**
+`plugins/ArtisanDailyRewards/artisan_module/settings/rewards.yml` holds the cycle. Edit it in the editor (the **daily**
 folder, **Rewards**): a grid of the cycle, the days with their own reward highlighted, the others showing
 `default_day` faded. A click on a day edits it, gives it its own reward, or sends it back to `default_day`.
 Under the grid, the streak milestones: a click on one edits it beside the grid, the buttons add one.
