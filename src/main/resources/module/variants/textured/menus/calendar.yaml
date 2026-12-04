@@ -1,16 +1,17 @@
 schema: menu/v1
 # The calendar (/daily) for Java players who loaded the resource pack (variants.yml): the module's
 # calendar (menus/calendar.yml) drawn with images instead of items. Same inputs, same data, same
-# clicks; only the look changes. The window is the image daily_background (vanilla_texture: false):
+# clicks; only the look changes. The window is the base's screen.6.list (vanilla_texture: false):
 # the panel, the 28 day slots and the player's inventory. The menu's name and "Day <streak>" are
 # title texts, centred; the freezes count and "Claim" are the labels of their buttons (centred on
 # them).
-# A day shows a 16x16 tile per state (assets/textures/daily_day_*), a day to come the reward's item.
-# Each state also names a material: what a day shows while its image is not in the pack yet.
-# The images are drawn by tools/textured/generate.py in the module's repository.
+# A day shows a 16x16 tile per state (components/daily_day_*: a tile of the base, its icon), a day to
+# come the reward's item. Each state also names a material: what a day shows while its image is not
+# in the pack yet. Everything is drawn with Artisan's base library: a pack that redraws the base
+# redraws this menu.
 title:
   - kind: background
-    asset_id: daily_background
+    asset_id: artisan:screen.6.list
   - kind: textarea
     value: { en: "Daily rewards", fr: "Récompenses quotidiennes" }
     x: 88
@@ -141,8 +142,7 @@ elements:
   # The box at the bottom left: the snowflake box is the image, the count its label (right of the flake).
   - id: freezes
     positions: "45-46"
-    image: { asset: daily_freezes, fit: native }
-    label: { text: "<aqua>{status[0].freezes}/{status[0].freeze_max}", offset_x: 6 }
+    component: { name: stat, image: boxes/value.2x1, icon: icons/small/snowflake, text: "<aqua>{status[0].freezes}/{status[0].freeze_max}" }
     title: { en: "<aqua>Freezes: <white>{status[0].freezes}/{status[0].freeze_max}", fr: "<aqua>Gels : <white>{status[0].freezes}/{status[0].freeze_max}" }
     lore:
       - { en: "<gray>A freeze covers one missed day.", fr: "<gray>Un gel permet de couvrir un jour manqué." }
@@ -163,7 +163,7 @@ elements:
     states:
       - if:
           - expression: status[0].has_milestones
-        image: { asset: daily_milestones, fit: native }
+        image: { asset: artisan:icons/trophy, fit: native }
         title: { en: "<gold>Streak", fr: "<gold>Streak" }
         lore:
           - { en: "<gray>Current: <white>{status[0].streak}", fr: "<gray>Actuel : <white>{status[0].streak}" }
@@ -176,7 +176,7 @@ elements:
           - ""
           - { en: "<green>Click to see the milestones", fr: "<green>Cliquer pour voir les paliers" }
         click: { left: [ { open_menu: "daily:milestones" } ] }
-    image: { asset: daily_milestones, fit: native }
+    image: { asset: artisan:icons/trophy, fit: native }
     title: { en: "<gold>Streak", fr: "<gold>Streak" }
     lore:
       - { en: "<gray>Current: <white>{status[0].streak}", fr: "<gray>Actuel : <white>{status[0].streak}" }
@@ -189,9 +189,9 @@ elements:
     states:
       - if:
           - pagination_at_first: days
-        image: { asset: daily_prev_off, fit: native }
+        image: { asset: artisan:arrows/arrow.prev.off.1x2, fit: native }
         title: " "
-    image: { asset: daily_prev, fit: native }
+    image: { asset: artisan:arrows/arrow.prev.1x2, fit: native }
     title: { en: "<yellow>Previous days", fr: "<yellow>Jours précédents" }
     click: { left: [ { pagination_prev: days } ] }
   - id: next
@@ -199,9 +199,9 @@ elements:
     states:
       - if:
           - pagination_at_last: days
-        image: { asset: daily_next_off, fit: native }
+        image: { asset: artisan:arrows/arrow.next.off.1x2, fit: native }
         title: " "
-    image: { asset: daily_next, fit: native }
+    image: { asset: artisan:arrows/arrow.next.1x2, fit: native }
     title: { en: "<yellow>Next days", fr: "<yellow>Jours suivants" }
     click: { left: [ { pagination_next: days } ] }
   # Green while a reward waits, greyed otherwise, with its label.
@@ -211,15 +211,13 @@ elements:
       # Today waits for its playtime and nothing from the days before waits: the minutes left.
       - if:
           - expression: status[0].playtime_locked && status[0].unclaimed == 0
-        image: { asset: daily_claim_off, fit: native }
-        label: { text: "<gray>{status[0].playtime_left}", offset_y: 1 }
+        component: { name: button, image: buttons/button.off.3x1, text: "<gray>{status[0].playtime_left}" }
         title: { en: "<gray>Unlocked in <white>{status[0].playtime_left}", fr: "<gray>Débloquée dans <white>{status[0].playtime_left}" }
         lore:
           - { en: "<dark_gray>Keep playing: the reward unlocks then", fr: "<dark_gray>Continue à jouer : elle se débloque alors" }
       - if:
           - expression: status[0].can_claim
-        image: { asset: daily_claim, fit: native }
-        label: { text: { en: "<white>Claim", fr: "<white>Réclamer" }, offset_y: 1 }
+        component: { name: button, text: { en: "<white>Claim", fr: "<white>Réclamer" } }
         title: { en: "<green>Claim your rewards", fr: "<green>Réclamer tes récompenses" }
         lore:
           - { en: "{status[0].unclaimed > 1 ? \"<gray>\" + status[0].unclaimed + \" rewards waiting\" : \"\"}", fr: "{status[0].unclaimed > 1 ? \"<gray>\" + status[0].unclaimed + \" récompenses en attente\" : \"\"}" }
@@ -228,17 +226,15 @@ elements:
             - module_command: { command: "daily:claim" }
       - if:
           - expression: status[0].claimed_today
-        image: { asset: daily_claim_off, fit: native }
-        label: { text: { en: "<gray>Claim", fr: "<gray>Réclamer" }, offset_y: 1 }
+        component: { name: button, image: buttons/button.off.3x1, text: { en: "<gray>Claim", fr: "<gray>Réclamer" } }
         title: { en: "<gray>✔ Reward claimed", fr: "<gray>✔ Récompense réclamée" }
         lore:
           - { en: "<gray>Come back tomorrow", fr: "<gray>Reviens demain" }
           - { en: "<gray>Next reward in <white>{status[0].until_reset}", fr: "<gray>Prochaine récompense dans <white>{status[0].until_reset}" }
-    image: { asset: daily_claim_off, fit: native }
-    label: { text: { en: "<gray>Claim", fr: "<gray>Réclamer" }, offset_y: 1 }
+    component: { name: button, image: buttons/button.off.3x1, text: { en: "<gray>Claim", fr: "<gray>Réclamer" } }
     title: { en: "<gray>Loading…", fr: "<gray>Chargement…" }
   - id: close
     positions: 53
-    image: { asset: daily_close, fit: native }
+    image: { asset: artisan:controls/close.1x1, fit: native }
     title: { en: "<red>Close", fr: "<red>Fermer" }
     click: { left: [ close_menu ] }
