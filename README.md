@@ -55,11 +55,13 @@ before, they were in `data/`, and a start moves them there once, values kept.
 - `variants.yml` and `variants/textured/menus/`: the `textured` variant of both menus, for Java players who
   loaded the server's resource pack (Artisan's `textured` menu variant; Bedrock players and those without the
   pack keep the menus above, and a player can pick theirs with `/artisan variant`). Same
-  inputs, data and clicks, drawn with the images of `assets/glyphs/daily_background*` (the window, with
-  `vanilla_texture: false`) and `assets/textures/daily_*` (a 16×16 tile per state of a day, the buttons);
-  the texts ("Day N", the freezes count, the claim button's label) are title layers. A day to come keeps its
-  reward's item. Needs Artisan with images on row-bound elements (artisanmc/artisan#364). The images come
-  from `tools/textured/generate.py`.
+  inputs, data and clicks, drawn with Artisan's base library (API 1.22.0): the window `artisan:screen.6.list`
+  (`vanilla_texture: false`), the components `stat` and `button`, the base's arrows and controls, and a 16×16
+  tile per state of a day (`components/daily_day_*`: a tile of the base and its icon, named as an image
+  because a list names images). A pack that redraws the base redraws these menus. The other
+  `components/daily_*` keep the names of the images shipped before (version 25), built on the base, for a
+  menu edited on a server that still names one. The texts ("Day N", the freezes count, the claim button's
+  label) are title layers and labels. A day to come keeps its reward's item.
 
 Before version 2 of these files, everything was in `data/calendar.yml`. At startup an edited
 `data/calendar.yml` is split into the two files (the old one is copied to
