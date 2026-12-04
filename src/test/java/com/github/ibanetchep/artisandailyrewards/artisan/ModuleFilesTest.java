@@ -138,19 +138,21 @@ class ModuleFilesTest {
     }
 
     @Test
-    void theTexturedMenusTakeTheSameInputsAndShippedImages() throws IOException {
+    void theTexturedMenusTakeTheSameInputsAndDrawWithTheBase() throws IOException {
         Map<?, ?> rules = (Map<?, ?>) yaml("variants.yml");
         assertEquals("variants/v1", rules.get("schema"));
         assertEquals(List.of("textured"), rules.get("variants"));
         // Which player sees it is the server's (Artisan's menu variants): no display rules of our own.
         assertFalse(rules.containsKey("show"));
 
+        // The module's images are components named as images, built on Artisan's base library.
         Set<String> images = new TreeSet<>();
         for (String path : ModuleFiles.PATHS) {
-            Matcher a = Pattern.compile("^assets/(textures|glyphs)/(\\w+)\\.png$").matcher(path);
+            Matcher a = Pattern.compile("^components/(\\w+)\\.yml$").matcher(path);
             if (a.find()) {
-                images.add(a.group(2));
-                assertTrue(ModuleFiles.PATHS.contains("assets/" + a.group(1) + "/" + a.group(2) + ".yml"), path);
+                images.add(a.group(1));
+                Map<?, ?> component = (Map<?, ?>) yaml(path);
+                assertTrue(List.of("texture", "glyph").contains(component.get("as")), path + ": named as an image");
             }
         }
         for (String menu : List.of("calendar", "milestones")) {
@@ -159,10 +161,12 @@ class ModuleFilesTest {
             assertEquals(module.get("inputs"), textured.get("inputs"), menu + ": a variant takes the menu's inputs");
             assertEquals(module.get("size"), textured.get("size"), menu);
             assertEquals(false, textured.get("vanilla_texture"), menu);
-            Matcher m = Pattern.compile("asset: (\\w+)").matcher(text("variants/textured/menus/" + menu + ".yaml"));
+            // A name is the base's (artisan:<path>) or one of the module's components.
+            Matcher m = Pattern.compile("asset: ([\\w.:/]+)").matcher(text("variants/textured/menus/" + menu + ".yaml"));
             int used = 0;
             while (m.find()) {
-                assertTrue(images.contains(m.group(1)), menu + " uses " + m.group(1) + ", not shipped");
+                String name = m.group(1);
+                assertTrue(name.startsWith("artisan:") || images.contains(name), menu + " uses " + name + ", not shipped");
                 used++;
             }
             assertTrue(used > 0, menu);

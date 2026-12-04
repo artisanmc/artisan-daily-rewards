@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * The files the plugin ships for its folder {@code plugins/ArtisanDailyRewards/artisan_module/}: the calendar
  * menu and the milestones menu, the settings, the rewards and their models, the {@code textured} variant of
- * both menus with its images (players with the resource pack, {@code variants.yml}), a system template Artisan keeps there
+ * both menus drawn with Artisan's base library (players with the resource pack, {@code variants.yml}), a system template Artisan keeps there
  * ({@code TemplateDeclaration.system()}). A missing file is written again, an untouched one
  * follows each new version, an edited one stays the admin's until Reset in the editor, and a
  * file already on disk before counts as edited. Artisan writes them under {@code .yml}, whatever
@@ -23,7 +23,7 @@ public final class ModuleFiles {
     static final String ROOT = "module";
     static final String TEMPLATE = "daily_files";
     /** Raise it whenever a file of {@link #PATHS} changes: untouched copies follow, edited ones merge. */
-    static final int VERSION = 25;
+    static final int VERSION = 26;
 
     /**
      * Version 2 split {@code data/calendar} into these two files ({@link CalendarFiles#migrate}); version 25
@@ -40,40 +40,26 @@ public final class ModuleFiles {
             "variants.yml",
             "variants/textured/menus/calendar.yaml",
             "variants/textured/menus/milestones.yaml",
-            "assets/glyphs/daily_background.png",
-            "assets/glyphs/daily_background.yml",
-            "assets/textures/daily_back.png",
-            "assets/textures/daily_back.yml",
-            "assets/textures/daily_claim.png",
-            "assets/textures/daily_claim.yml",
-            "assets/textures/daily_claim_off.png",
-            "assets/textures/daily_claim_off.yml",
-            "assets/textures/daily_close.png",
-            "assets/textures/daily_close.yml",
-            "assets/textures/daily_day_before.png",
-            "assets/textures/daily_day_before.yml",
-            "assets/textures/daily_day_claim.png",
-            "assets/textures/daily_day_claim.yml",
-            "assets/textures/daily_day_claimed.png",
-            "assets/textures/daily_day_claimed.yml",
-            "assets/textures/daily_day_freeze.png",
-            "assets/textures/daily_day_freeze.yml",
-            "assets/textures/daily_day_missed.png",
-            "assets/textures/daily_day_missed.yml",
-            "assets/textures/daily_day_today_claimed.png",
-            "assets/textures/daily_day_today_claimed.yml",
-            "assets/textures/daily_freezes.png",
-            "assets/textures/daily_freezes.yml",
-            "assets/textures/daily_milestones.png",
-            "assets/textures/daily_milestones.yml",
-            "assets/textures/daily_next.png",
-            "assets/textures/daily_next.yml",
-            "assets/textures/daily_next_off.png",
-            "assets/textures/daily_next_off.yml",
-            "assets/textures/daily_prev.png",
-            "assets/textures/daily_prev.yml",
-            "assets/textures/daily_prev_off.png",
-            "assets/textures/daily_prev_off.yml");
+            // Version 26: drawn with Artisan's base library (API 1.22.0). The images of the textured
+            // variant are gone (Artisan deletes the untouched ones); their names stay as components
+            // built on the base, so a menu edited on a server that names one keeps its look.
+            "components/daily_back.yml",
+            "components/daily_background.yml",
+            "components/daily_claim.yml",
+            "components/daily_claim_off.yml",
+            "components/daily_close.yml",
+            "components/daily_day_before.yml",
+            "components/daily_day_claim.yml",
+            "components/daily_day_claimed.yml",
+            "components/daily_day_freeze.yml",
+            "components/daily_day_missed.yml",
+            "components/daily_day_today_claimed.yml",
+            "components/daily_freezes.yml",
+            "components/daily_milestones.yml",
+            "components/daily_next.yml",
+            "components/daily_next_off.yml",
+            "components/daily_prev.yml",
+            "components/daily_prev_off.yml");
 
     private ModuleFiles() {
     }
