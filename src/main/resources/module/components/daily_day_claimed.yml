@@ -1,6 +1,5 @@
 # A day claimed: a green tile and a check. A list names an image, never a component: this tile is one.
-# Kept under the name the menus wrote before they drew with Artisan's base library: a menu
-# edited on a server that still names it keeps its look. Its images are the base's (`artisan:<path>`).
+# Its images are the base's (`artisan:<path>`).
 as: texture
 width: 16
 height: 16
