@@ -23,7 +23,7 @@ public final class ModuleFiles {
     static final String ROOT = "module";
     static final String TEMPLATE = "daily_files";
     /** Raise it whenever a file of {@link #PATHS} changes: untouched copies follow, edited ones merge. */
-    static final int VERSION = 27;
+    static final int VERSION = 28;
 
     /**
      * Version 2 split {@code data/calendar} into these two files ({@link CalendarFiles#migrate}); version 25
@@ -42,7 +42,8 @@ public final class ModuleFiles {
             "variants/textured/menus/milestones.yaml",
             // Version 26: drawn with Artisan's base library (API 1.22.0). Version 27: only the tiles of a
             // day (a list names an image, never a component); the former image names nothing named are
-            // gone, Artisan deletes the untouched ones.
+            // gone, Artisan deletes the untouched ones. Version 28: the base's buttons by colour
+            // (`button.off`, API 1.23.0) and `stat` without its frame.
             "components/daily_day_before.yml",
             "components/daily_day_claim.yml",
             "components/daily_day_claimed.yml",

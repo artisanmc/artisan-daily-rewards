@@ -56,7 +56,7 @@ before, they were in `data/`, and a start moves them there once, values kept.
   loaded the server's resource pack (Artisan's `textured` menu variant; Bedrock players and those without the
   pack keep the menus above, and a player can pick theirs with `/artisan variant`). Same
   inputs, data and clicks, drawn with Artisan's base library (API 1.22.0): the window `artisan:screen.6.list`
-  (`vanilla_texture: false`), the components `stat` and `button`, the base's arrows and controls, and a 16×16
+  (`vanilla_texture: false`), the components `stat`, `button` and `button.off` (API 1.23.0), the base's arrows and controls, and a 16×16
   tile per state of a day (`components/daily_day_*`: a tile of the base and its icon, named as an image
   because a list names images). A pack that redraws the base redraws these menus. These tiles are the
   module's only components: the names of the images shipped up to version 25 are gone since version 27. The texts ("Day N", the freezes count, the claim button's
