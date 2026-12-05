@@ -36,8 +36,9 @@ public final class DailyRewardsPlugin extends JavaPlugin {
      * {@code SettingsFiles}, the settings and the rewards in {@code settings/}, which an older editor
      * cannot open in their screens. 1.22.0: the base library's components and images the textured
      * menus draw with ({@code stat}, {@code button}, {@code screen.6.list}, the tiles and icons).
+     * 1.23.0: the base's buttons by colour ({@code button.off}) and {@code stat} filling its slots.
      */
-    public static final String MIN_API_VERSION = "1.22.0";
+    public static final String MIN_API_VERSION = "1.23.0";
 
     private @Nullable ArtisanAPI api;
     private @Nullable DailyService service;
