@@ -58,9 +58,8 @@ before, they were in `data/`, and a start moves them there once, values kept.
   inputs, data and clicks, drawn with Artisan's base library (API 1.22.0): the window `artisan:screen.6.list`
   (`vanilla_texture: false`), the components `stat` and `button`, the base's arrows and controls, and a 16×16
   tile per state of a day (`components/daily_day_*`: a tile of the base and its icon, named as an image
-  because a list names images). A pack that redraws the base redraws these menus. The other
-  `components/daily_*` keep the names of the images shipped before (version 25), built on the base, for a
-  menu edited on a server that still names one. The texts ("Day N", the freezes count, the claim button's
+  because a list names images). A pack that redraws the base redraws these menus. These tiles are the
+  module's only components: the names of the images shipped up to version 25 are gone since version 27. The texts ("Day N", the freezes count, the claim button's
   label) are title layers and labels. A day to come keeps its reward's item.
 
 Before version 2 of these files, everything was in `data/calendar.yml`. At startup an edited

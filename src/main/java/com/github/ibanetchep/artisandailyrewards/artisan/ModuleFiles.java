@@ -23,7 +23,7 @@ public final class ModuleFiles {
     static final String ROOT = "module";
     static final String TEMPLATE = "daily_files";
     /** Raise it whenever a file of {@link #PATHS} changes: untouched copies follow, edited ones merge. */
-    static final int VERSION = 26;
+    static final int VERSION = 27;
 
     /**
      * Version 2 split {@code data/calendar} into these two files ({@link CalendarFiles#migrate}); version 25
@@ -40,26 +40,15 @@ public final class ModuleFiles {
             "variants.yml",
             "variants/textured/menus/calendar.yaml",
             "variants/textured/menus/milestones.yaml",
-            // Version 26: drawn with Artisan's base library (API 1.22.0). The images of the textured
-            // variant are gone (Artisan deletes the untouched ones); their names stay as components
-            // built on the base, so a menu edited on a server that names one keeps its look.
-            "components/daily_back.yml",
-            "components/daily_background.yml",
-            "components/daily_claim.yml",
-            "components/daily_claim_off.yml",
-            "components/daily_close.yml",
+            // Version 26: drawn with Artisan's base library (API 1.22.0). Version 27: only the tiles of a
+            // day (a list names an image, never a component); the former image names nothing named are
+            // gone, Artisan deletes the untouched ones.
             "components/daily_day_before.yml",
             "components/daily_day_claim.yml",
             "components/daily_day_claimed.yml",
             "components/daily_day_freeze.yml",
             "components/daily_day_missed.yml",
-            "components/daily_day_today_claimed.yml",
-            "components/daily_freezes.yml",
-            "components/daily_milestones.yml",
-            "components/daily_next.yml",
-            "components/daily_next_off.yml",
-            "components/daily_prev.yml",
-            "components/daily_prev_off.yml");
+            "components/daily_day_today_claimed.yml");
 
     private ModuleFiles() {
     }
