@@ -10,15 +10,10 @@ schema: menu/v1
 # in the pack yet. Everything is drawn with Artisan's base library: a pack that redraws the base
 # redraws this menu.
 title:
-  - kind: background
-    asset_id: artisan:screen.6.list
-  - kind: textarea
-    value: { en: "Daily rewards", fr: "Récompenses quotidiennes" }
-    x: 88
-    y: 6
-    width: 168
-    line_height: 10
-    alignment: center
+  - kind: component
+    component:
+      name: artisan:screen.6.list
+      title: { en: "Daily rewards", fr: "Récompenses quotidiennes" }
   - kind: textarea
     value: { en: "Day {status[0].streak}", fr: "Jour {status[0].streak}" }
     x: 88
