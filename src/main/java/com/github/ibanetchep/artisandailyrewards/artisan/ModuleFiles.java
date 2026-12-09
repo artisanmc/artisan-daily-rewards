@@ -23,7 +23,7 @@ public final class ModuleFiles {
     static final String ROOT = "module";
     static final String TEMPLATE = "daily_files";
     /** Raise it whenever a file of {@link #PATHS} changes: untouched copies follow, edited ones merge. */
-    static final int VERSION = 29;
+    static final int VERSION = 30;
 
     /**
      * Version 2 split {@code data/calendar} into these two files ({@link CalendarFiles#migrate}); version 25
@@ -34,8 +34,6 @@ public final class ModuleFiles {
             CalendarFiles.SETTINGS + ".yaml",
             "menus/calendar.yaml",
             "menus/milestones.yaml",
-            "models/rewards.yaml",
-            "models/settings.yaml",
             // The "textured" variant: Java players with the resource pack (variants.yml).
             "variants.yml",
             "variants/textured/menus/calendar.yaml",
@@ -44,7 +42,8 @@ public final class ModuleFiles {
             // day (a list names an image, never a component); the former image names nothing named are
             // gone, Artisan deletes the untouched ones. Version 28: the base's buttons by colour
             // (`button.off`, API 1.23.0) and `stat` without its frame. Version 29: the calendar's window
-            // named with its title (`kind: component`, `screen.6.list`'s `title`, API 1.24.0).
+            // named with its title (`kind: component`, `screen.6.list`'s `title`, API 1.24.0). Version 30:
+            // no `models/*.yaml`, the screens name their models (API 1.27.0); Artisan deletes the untouched ones.
             "components/daily_day_before.yml",
             "components/daily_day_claim.yml",
             "components/daily_day_claimed.yml",

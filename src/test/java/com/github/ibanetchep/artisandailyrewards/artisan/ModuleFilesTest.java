@@ -80,8 +80,6 @@ class ModuleFilesTest {
         assertEquals(keys(SettingsModel.declaration().getFields()), keys("settings/settings.yaml"));
         assertEquals(keys(RewardsModel.declaration().getFields()), keys("settings/rewards.yaml"));
         assertEquals(CalendarFiles.REWARD_KEYS, keys("settings/rewards.yaml"));
-        assertEquals(Map.of("model", SettingsModel.ID), yaml("models/settings.yaml"));
-        assertEquals(Map.of("model", RewardsModel.ID), yaml("models/rewards.yaml"));
         assertEquals(net.artisanmc.modules.api.project.SettingsFiles.table(CalendarFiles.SETTINGS_ID), CalendarFiles.SETTINGS);
         assertEquals(net.artisanmc.modules.api.project.SettingsFiles.table(CalendarFiles.REWARDS_ID), CalendarFiles.REWARDS);
         assertEquals(CalendarFiles.SETTINGS, SettingsModel.TABLE);

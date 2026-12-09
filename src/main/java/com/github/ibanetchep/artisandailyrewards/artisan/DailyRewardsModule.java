@@ -124,8 +124,9 @@ public final class DailyRewardsModule implements ArtisanModule {
         try {
             api.getModels().declare(SettingsModel.declaration());
             api.getModels().declare(RewardsModel.declaration());
-            api.getScreens().declare(SettingsModel.SCREEN, "Settings", SettingsModel.TABLE, FOLDER);
-            api.getScreens().declare(RewardsModel.SCREEN, "Rewards", RewardsModel.TABLE, FOLDER, RewardsModel.COMPONENT);
+            api.getScreens().declare(SettingsModel.SCREEN, "Settings", SettingsModel.TABLE, FOLDER, null, SettingsModel.ID);
+            api.getScreens().declare(RewardsModel.SCREEN, "Rewards", RewardsModel.TABLE, FOLDER, RewardsModel.COMPONENT,
+                    RewardsModel.ID);
         } catch (RuntimeException e) {
             logger.log(Level.WARNING, "The settings and rewards screens are not available", e);
         }
