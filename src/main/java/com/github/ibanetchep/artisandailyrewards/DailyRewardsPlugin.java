@@ -38,9 +38,10 @@ public final class DailyRewardsPlugin extends JavaPlugin {
      * menus draw with ({@code stat}, {@code button}, {@code screen.6.list}, the tiles and icons).
      * 1.23.0: the base's buttons by colour ({@code button.off}) and {@code stat} filling its slots.
      * 1.24.0: the textured calendar names its window with its title ({@code kind: component},
-     * {@code screen.6.list}'s {@code title}; menu format, no Java member).
+     * {@code screen.6.list}'s {@code title}; menu format, no Java member). 1.27.0: the Settings and
+     * Rewards screens name their models, no {@code models/*.yaml} in the folder.
      */
-    public static final String MIN_API_VERSION = "1.24.0";
+    public static final String MIN_API_VERSION = "1.27.0";
 
     private @Nullable ArtisanAPI api;
     private @Nullable DailyService service;
