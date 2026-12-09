@@ -7,7 +7,8 @@ sidebar:
 
 ## 1.0.0 (unreleased)
 
-- Requires Artisan API 1.20.0.
+- Requires Artisan API 1.27.0: the Settings and Rewards screens name their models, so the folder
+  no longer holds `models/settings.yaml` and `models/rewards.yaml` (untouched copies go at the next start).
 - The settings and the rewards are in `settings/settings.yml` and `settings/rewards.yml`, where Artisan
   now keeps a module's settings: a server's `data/settings.yml` and `data/rewards.yml` move there once
   at start, values kept, before the shipped files are synced.
