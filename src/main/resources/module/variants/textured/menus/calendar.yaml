@@ -52,8 +52,6 @@ elements:
           - expression: d.is_available
           - expression: d.is_today
         image: { asset: daily_day_claim, fit: native }
-        material: LIME_DYE
-        enchanted: true
         title: { en: "<green>Reward to claim", fr: "<green>Récompense à réclamer" }
         lore:
           - { en: "<yellow>Today <gray>· day {d.cycle_day}", fr: "<yellow>Aujourd'hui <gray>· jour {d.cycle_day}" }
@@ -66,8 +64,6 @@ elements:
       - if:
           - expression: d.is_available
         image: { asset: daily_day_claim, fit: native }
-        material: LIME_DYE
-        enchanted: true
         title: { en: "<green>Reward to claim", fr: "<green>Récompense à réclamer" }
         lore:
           - { en: "<yellow>{d.date} <gray>· day {d.cycle_day}", fr: "<yellow>{d.date} <gray>· jour {d.cycle_day}" }
@@ -81,7 +77,6 @@ elements:
       - if:
           - expression: d.is_today
         image: { asset: daily_day_today_claimed, fit: native }
-        material: GRAY_DYE
         title: { en: "<gray>✔ Claimed", fr: "<gray>✔ Réclamée" }
         lore:
           - { en: "<yellow>Today <gray>· day {d.cycle_day}", fr: "<yellow>Aujourd'hui <gray>· jour {d.cycle_day}" }
@@ -91,7 +86,6 @@ elements:
       - if:
           - expression: d.is_claimed
         image: { asset: daily_day_claimed, fit: native }
-        material: GRAY_DYE
         title: { en: "<gray>✔ Claimed", fr: "<gray>✔ Réclamée" }
         lore:
           - { en: "<gray>{d.date} · day {d.cycle_day}", fr: "<gray>{d.date} · jour {d.cycle_day}" }
@@ -100,7 +94,6 @@ elements:
       - if:
           - expression: d.is_covered
         image: { asset: daily_day_freeze, fit: native }
-        material: LIGHT_BLUE_DYE
         title: { en: "<aqua>✚ Freeze used", fr: "<aqua>✚ Gel utilisé" }
         lore:
           - { en: "<gray>{d.date}: missed day", fr: "<gray>{d.date} : jour manqué" }
@@ -109,14 +102,12 @@ elements:
       - if:
           - expression: d.is_missed
         image: { asset: daily_day_missed, fit: native }
-        material: RED_DYE
         title: { en: "<red>✘ Missed", fr: "<red>✘ Manquée" }
         lore:
           - { en: "<gray>{d.date}: you were not there", fr: "<gray>{d.date} : tu n'étais pas là" }
       - if:
           - expression: d.is_before
         image: { asset: daily_day_before, fit: native }
-        material: LIGHT_GRAY_STAINED_GLASS_PANE
         title: { en: "<gray>{d.date}", fr: "<gray>{d.date}" }
       # A day to come that reaches a milestone: its icon glows (an item: no image for it).
       - if:
