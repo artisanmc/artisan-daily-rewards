@@ -30,14 +30,14 @@ public final class ModuleFiles {
      * moved them from {@code data/} to {@code settings/} ({@link CalendarFiles#moveToSettings}).
      */
     static final List<String> PATHS = List.of(
-            CalendarFiles.REWARDS + ".yaml",
-            CalendarFiles.SETTINGS + ".yaml",
-            "menus/calendar.yaml",
-            "menus/milestones.yaml",
+            CalendarFiles.REWARDS + ".yml",
+            CalendarFiles.SETTINGS + ".yml",
+            "menus/calendar.yml",
+            "menus/milestones.yml",
             // The "textured" variant: Java players with the resource pack (variants.yml).
             "variants.yml",
-            "variants/textured/menus/calendar.yaml",
-            "variants/textured/menus/milestones.yaml",
+            "variants/textured/menus/calendar.yml",
+            "variants/textured/menus/milestones.yml",
             // Version 26: drawn with Artisan's base library (API 1.22.0). Version 27: only the tiles of a
             // day (a list names an image, never a component); the former image names nothing named are
             // gone, Artisan deletes the untouched ones. Version 28: the base's buttons by colour
