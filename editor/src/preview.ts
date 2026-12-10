@@ -44,7 +44,7 @@ const FORMER_REWARDS_SOURCE = "rewards";
 const DEFAULT_PAST = 7;
 const DEFAULT_FUTURE = 20;
 /** `DailyService.HISTORY_DAYS`: the most past days the plugin returns. */
-const MAX_PAST = 35;
+const MAX_PAST = 42;
 /** `CalendarData.NO_REWARD_ICON`. */
 export const NO_REWARD_ICON = { material: "PAPER" };
 const DAY_MS = 86_400_000;
@@ -271,6 +271,8 @@ export function sampleStatus(length: number, value: RewardsValue = {}): Record<s
     id: "status",
     loaded: true,
     streak: 4,
+    // Today, not counted yet, makes it 5.
+    today_streak: 5,
     longest: 12,
     total: 31,
     freezes: 0,
