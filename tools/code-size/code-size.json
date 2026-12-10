@@ -1,0 +1,17 @@
+{
+  "maxFileLines": 400,
+  "maxFolderFiles": 25,
+  "exclude": [
+    "(^|/)src/test/",
+    "\\.test\\.(ts|tsx|mjs)$",
+    "(^|/)tests?/",
+    "(^|/)vendor/",
+    "\\.d\\.(ts|mts)$"
+  ],
+  "files": {
+    "editor/src/RewardsGrid.tsx": 644,
+    "src/main/java/com/github/ibanetchep/artisandailyrewards/DailyService.java": 713,
+    "src/main/java/com/github/ibanetchep/artisandailyrewards/storage/DailyRepository.java": 617
+  },
+  "folders": {}
+}
