@@ -26,21 +26,7 @@ import java.util.logging.Level;
  */
 public final class DailyRewardsPlugin extends JavaPlugin {
 
-    /**
-     * Lowest Artisan API this plugin compiles against: messages in the module's folder, system
-     * templates, {@code MessageBundle.send}, {@code DatabaseApi.tablePrefix},
-     * {@code ProjectRootRegistry.pluginFolder} (1.1.0: the module's files in this plugin's own folder,
-     * {@code plugins/ArtisanDailyRewards/artisan_module/}), Config screens with a module view,
-     * {@code PlayerCommandRegistry}, {@code TemplateRegistry}, {@code TranslationsApi}. 1.11.0: the
-     * textured menus' button labels and invisible hover areas (menu format, no Java member). 1.20.0:
-     * {@code SettingsFiles}, the settings and the rewards in {@code settings/}, which an older editor
-     * cannot open in their screens. 1.22.0: the base library's components and images the textured
-     * menus draw with ({@code stat}, {@code button}, {@code screen.6.list}, the tiles and icons).
-     * 1.23.0: the base's buttons by colour ({@code button.off}) and {@code stat} filling its slots.
-     * 1.24.0: the textured calendar names its window with its title ({@code kind: component},
-     * {@code screen.6.list}'s {@code title}; menu format, no Java member). 1.27.0: the Settings and
-     * Rewards screens name their models, no {@code models/*.yaml} in the folder.
-     */
+    /** The oldest Artisan API this plugin runs on. */
     public static final String MIN_API_VERSION = "1.27.0";
 
     private @Nullable ArtisanAPI api;
