@@ -6,6 +6,7 @@ import com.github.ibanetchep.artisandailyrewards.command.DailyCommand;
 import com.github.ibanetchep.artisandailyrewards.core.GameClock;
 import com.github.ibanetchep.artisandailyrewards.listener.PlayerConnectionListener;
 import com.github.ibanetchep.artisandailyrewards.storage.DailyRepository;
+import net.artisanmc.modules.api.Artisan;
 import net.artisanmc.modules.api.ArtisanAPI;
 import net.artisanmc.modules.api.database.DatabaseDialect;
 import net.artisanmc.modules.api.translation.MessageBundleDeclaration;
@@ -27,18 +28,15 @@ import java.util.logging.Level;
 public final class DailyRewardsPlugin extends JavaPlugin {
 
     /** The oldest Artisan API this plugin runs on. */
-    public static final String MIN_API_VERSION = "1.27.0";
+    public static final String MIN_API_VERSION = "1.28.0";
 
     private @Nullable ArtisanAPI api;
     private @Nullable DailyService service;
 
     @Override
     public void onEnable() {
-        api = resolveArtisan();
-        if (api == null) {
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
+        api = Artisan.require(this, MIN_API_VERSION);
+        if (api == null) return;
 
         DailyRepository repository;
         try {
@@ -105,27 +103,6 @@ public final class DailyRewardsPlugin extends JavaPlugin {
         if (service != null) service.stop();
         service = null;
         api = null;
-    }
-
-    private @Nullable ArtisanAPI resolveArtisan() {
-        try {
-            ArtisanAPI found = getServer().getServicesManager().load(ArtisanAPI.class);
-            if (found == null) {
-                getLogger().severe("Artisan is required but its API is not available. "
-                        + "Install Artisan (API " + MIN_API_VERSION + "+) next to ArtisanDailyRewards.");
-                return null;
-            }
-            if (!found.isCompatibleWith(MIN_API_VERSION)) {
-                getLogger().severe("Artisan API " + found.getApiVersion() + " is too old: ArtisanDailyRewards needs "
-                        + MIN_API_VERSION + "+ (same major). Update Artisan.");
-                return null;
-            }
-            return found;
-        } catch (LinkageError e) {
-            getLogger().log(Level.SEVERE, "Installed Artisan is incompatible: ArtisanDailyRewards needs API "
-                    + MIN_API_VERSION + "+.", e);
-            return null;
-        }
     }
 
     /** The module's files, in this plugin's own folder: Artisan moves a former {@code plugins/Artisan/modules/daily/} there once. */
