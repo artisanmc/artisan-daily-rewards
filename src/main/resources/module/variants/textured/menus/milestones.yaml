@@ -11,7 +11,7 @@ title:
     x: 8
     y: 6
   - kind: text
-    value: { en: "Day {status[0].streak}", fr: "Jour {status[0].streak}" }
+    value: { en: "Day {status[0].today_streak}", fr: "Jour {status[0].today_streak}" }
     x: 8
     y: 20
     size: 12
