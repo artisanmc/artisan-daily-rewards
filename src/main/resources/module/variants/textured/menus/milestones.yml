@@ -5,7 +5,7 @@ schema: menu/v1
 # their own items in the 28 slots.
 title:
   - kind: background
-    asset_id: artisan:screen.6.list
+    asset_id: artisan:screens/screen.6.list
   - kind: text
     value: { en: "Streak milestones", fr: "Paliers de streak" }
     x: 8

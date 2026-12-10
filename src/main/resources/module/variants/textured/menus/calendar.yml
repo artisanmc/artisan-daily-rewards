@@ -12,7 +12,7 @@ schema: menu/v1
 title:
   - kind: component
     component:
-      name: artisan:screen.6.list
+      name: artisan:screens/screen.6.list
       title: { en: "Daily rewards", fr: "Récompenses quotidiennes" }
   - kind: textarea
     value: { en: "Day {status[0].today_streak}", fr: "Jour {status[0].today_streak}" }
@@ -130,7 +130,7 @@ elements:
   # The box at the bottom left: the snowflake box is the image, the count its label (right of the flake).
   - id: freezes
     positions: "45-46"
-    component: { name: stat, icon: icons/small/snowflake, text: "<aqua>{status[0].freezes}/{status[0].freeze_max}" }
+    component: { name: boxes/stat, icon: icons/small/snowflake, text: "<aqua>{status[0].freezes}/{status[0].freeze_max}" }
     title: { en: "<aqua>Freezes: <white>{status[0].freezes}/{status[0].freeze_max}", fr: "<aqua>Gels : <white>{status[0].freezes}/{status[0].freeze_max}" }
     lore:
       - { en: "<gray>A freeze covers one missed day.", fr: "<gray>Un gel permet de couvrir un jour manqué." }
@@ -199,13 +199,13 @@ elements:
       # Today waits for its playtime and nothing from the days before waits: the minutes left.
       - if:
           - expression: status[0].playtime_locked && status[0].unclaimed == 0
-        component: { name: button.off, text: "{status[0].playtime_left}" }
+        component: { name: buttons/button.off, text: "{status[0].playtime_left}" }
         title: { en: "<gray>Unlocked in <white>{status[0].playtime_left}", fr: "<gray>Débloquée dans <white>{status[0].playtime_left}" }
         lore:
           - { en: "<dark_gray>Keep playing: the reward unlocks then", fr: "<dark_gray>Continue à jouer : elle se débloque alors" }
       - if:
           - expression: status[0].can_claim
-        component: { name: button, text: { en: Claim, fr: Réclamer } }
+        component: { name: buttons/button, text: { en: Claim, fr: Réclamer } }
         title: { en: "<green>Claim your rewards", fr: "<green>Réclamer tes récompenses" }
         lore:
           - { en: "{status[0].unclaimed > 1 ? \"<gray>\" + status[0].unclaimed + \" rewards waiting\" : \"\"}", fr: "{status[0].unclaimed > 1 ? \"<gray>\" + status[0].unclaimed + \" récompenses en attente\" : \"\"}" }
@@ -214,12 +214,12 @@ elements:
             - module_command: { command: "daily:claim" }
       - if:
           - expression: status[0].claimed_today
-        component: { name: button.off, text: { en: Claim, fr: Réclamer } }
+        component: { name: buttons/button.off, text: { en: Claim, fr: Réclamer } }
         title: { en: "<gray>✔ Reward claimed", fr: "<gray>✔ Récompense réclamée" }
         lore:
           - { en: "<gray>Come back tomorrow", fr: "<gray>Reviens demain" }
           - { en: "<gray>Next reward in <white>{status[0].until_reset}", fr: "<gray>Prochaine récompense dans <white>{status[0].until_reset}" }
-    component: { name: button.off, text: { en: Claim, fr: Réclamer } }
+    component: { name: buttons/button.off, text: { en: Claim, fr: Réclamer } }
     title: { en: "<gray>Loading…", fr: "<gray>Chargement…" }
   - id: close
     positions: 53
