@@ -44,7 +44,19 @@ class DailyRepositoryTest {
         repository.checkIn(id, DAY, SETTINGS, "lobby", 1);
         repository.migrate();
         assertEquals(1, repository.load(id).streak());
-        assertEquals("7", repository.meta(DailyRepository.SCHEMA_VERSION));
+        assertEquals("8", repository.meta(DailyRepository.SCHEMA_VERSION));
+    }
+
+    @Test
+    void playtimeAddsUpOverTheDayAndForgetsTheDaysBefore() throws Exception {
+        UUID id = UUID.randomUUID();
+        assertEquals(0, repository.playtime(id, DAY));
+        repository.addPlaytime(id, DAY, 60_000);
+        repository.addPlaytime(id, DAY, 30_000);
+        assertEquals(90_000, repository.playtime(id, DAY));
+        repository.addPlaytime(id, DAY + 1, 5_000);
+        assertEquals(0, repository.playtime(id, DAY));
+        assertEquals(5_000, repository.playtime(id, DAY + 1));
     }
 
     @Test

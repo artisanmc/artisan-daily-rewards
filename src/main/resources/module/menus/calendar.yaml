@@ -23,7 +23,7 @@ inputs:
     type: list
     source:
       ref: "daily:calendar"
-      params: { past: "7", future: "104", week: "7" }
+      params: { past: "35", future: "104", week: "7" }
 elements:
   - id: border
     positions: "0-3,5-8,9,17,18,26,27,35,36,44,46,51,52"
@@ -39,7 +39,9 @@ elements:
       - { en: "{status[0].broken ? \"<red>Streak lost: it starts again at 1 today\" : \"\"}", fr: "{status[0].broken ? \"<red>Streak perdu : il repart à 1 aujourd'hui\" : \"\"}" }
   - id: days
     positions: "10-16,19-25,28-34,37-43"
-    iterates: { source: days, alias: d }
+    # Opens on the page of today (its row second, after the past week); the four weeks
+    # before it are the page before.
+    iterates: { source: days, alias: d, start_page: 1 }
     states:
       # Today, waiting: a glowing lime dye, a click claims it (with any day before still waiting).
       - if:

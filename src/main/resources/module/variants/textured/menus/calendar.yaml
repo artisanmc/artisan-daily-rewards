@@ -15,7 +15,7 @@ title:
       name: artisan:screen.6.list
       title: { en: "Daily rewards", fr: "Récompenses quotidiennes" }
   - kind: textarea
-    value: { en: "Day {status[0].streak}", fr: "Jour {status[0].streak}" }
+    value: { en: "Day {status[0].today_streak}", fr: "Jour {status[0].today_streak}" }
     x: 88
     y: 20
     width: 168
@@ -32,7 +32,7 @@ inputs:
     type: list
     source:
       ref: "daily:calendar"
-      params: { past: "7", future: "104", week: "7" }
+      params: { past: "35", future: "104", week: "7" }
 elements:
   # "Day <streak>" at the top is a title text: this element (no image, no item) is an invisible
   # area under it that shows the streak on hover, as the trophy does.
@@ -45,7 +45,9 @@ elements:
       - { en: "{status[0].broken ? \"<red>Streak lost: it starts again at 1 today\" : \"\"}", fr: "{status[0].broken ? \"<red>Streak perdu : il repart à 1 aujourd'hui\" : \"\"}" }
   - id: days
     positions: "10-16,19-25,28-34,37-43"
-    iterates: { source: days, alias: d }
+    # Opens on the page of today (its row second, after the past week); the four weeks
+    # before it are the page before.
+    iterates: { source: days, alias: d, start_page: 1 }
     states:
       # Today, waiting: the gift tile, a click claims it (with any day before still waiting).
       - if:
