@@ -65,7 +65,7 @@ function ke(e, t, n) {
   const o = Object.values(a).find((r) => typeof r == "string");
   return typeof o == "string" ? o : "";
 }
-function Ae(e, t) {
+function _e(e, t) {
   const n = ve(e), i = y(n?.icon);
   if (!i) return n;
   for (const a of ["title", "lore"]) {
@@ -87,10 +87,10 @@ function I(e) {
   if (t > 0) return { at: t, every: 0, from: 0, icon: e.icon, actions: e.actions };
   if (n > 0) return { at: 0, every: n, from: H(e.from) || n, icon: e.icon, actions: e.actions };
 }
-function A(e) {
+function _(e) {
   return X(e).map(I).filter((t) => t !== void 0);
 }
-function _e(e, t) {
+function Ae(e, t) {
   return t < 1 ? !1 : e.every === 0 ? t === e.at : t >= e.from && (t - e.from) % e.every === 0;
 }
 function q(e, t) {
@@ -98,7 +98,7 @@ function q(e, t) {
   return e.every === 0 ? e.at >= n ? e.at : -1 : n <= e.from ? e.from : e.from + Math.ceil((n - e.from) / e.every) * e.every;
 }
 function Te(e, t) {
-  return e.filter((n) => _e(n, t));
+  return e.filter((n) => Ae(n, t));
 }
 function U(e, t, n) {
   const i = [], a = e.map((l) => q(l, t));
@@ -120,7 +120,7 @@ function Se(e) {
 function Q(e, t) {
   return e.every === 0 ? t("milestoneAt", { at: e.at }) : e.from === e.every ? t("milestoneEvery", { every: e.every }) : t("milestoneEveryFrom", { every: e.every, from: e.from });
 }
-const Ee = "daily:calendar", K = "daily:status", W = "daily:milestones", je = 28, Re = 200, _ = 5, De = "settings/rewards", Ce = "rewards", Le = 7, He = 20, Y = 35, $ = { material: "PAPER" }, Z = 864e5;
+const Ee = "daily:calendar", K = "daily:status", W = "daily:milestones", je = 28, Re = 200, A = 5, De = "settings/rewards", Ce = "rewards", Le = 7, He = 20, Y = 42, $ = { material: "PAPER" }, Z = 864e5;
 function ee(e) {
   const t = e?.dataSources, n = t?.find((i) => String(i.id) === De) ?? t?.find((i) => String(i.id) === Ce);
   if (!(!n || n.shape !== "config"))
@@ -198,7 +198,7 @@ function Ie(e, t, n) {
       } : { offset: o, status: "before", cycleDay: 0, streak: 0 }
     );
   }
-  const l = _;
+  const l = A;
   a.push({ offset: 0, status: "available", cycleDay: T(l, n), streak: l });
   for (let o = 1; o <= t; o++)
     a.push({ offset: o, status: "upcoming", cycleDay: T(l + o, n), streak: l + o });
@@ -225,7 +225,7 @@ function Ue(e, t, n) {
     has_reward: a !== void 0,
     icon: l,
     // The sample player's streak never broke: each streak that a milestone matches pays it.
-    ...ae(A(t), e.streak, e.streak > 0, l)
+    ...ae(_(t), e.streak, e.streak > 0, l)
   };
 }
 function ae(e, t, n, i) {
@@ -238,9 +238,9 @@ function ae(e, t, n, i) {
   };
 }
 function $e(e, t, n) {
-  const i = A(e);
-  return U(i, _, t).map(({ streak: a, milestone: l }) => {
-    const o = a - _, r = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) + o * Z);
+  const i = _(e);
+  return U(i, A, t).map(({ streak: a, milestone: l }) => {
+    const o = a - A, r = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) + o * Z);
     return {
       id: `${a}-${i.indexOf(l) + 1}`,
       streak: a,
@@ -254,15 +254,17 @@ function $e(e, t, n) {
   });
 }
 function ze(e, t) {
-  const n = ne(t, Number(e.cycle_day) || 0), i = n?.icon != null ? D(n.icon) : $, a = ae(A(t), Number(e.streak) || 0, e.is_milestone === !0, i);
+  const n = ne(t, Number(e.cycle_day) || 0), i = n?.icon != null ? D(n.icon) : $, a = ae(_(t), Number(e.streak) || 0, e.is_milestone === !0, i);
   return { ...e, has_reward: n !== void 0, icon: i, ...a, is_milestone: e.is_milestone === !0 };
 }
 function Pe(e, t = {}) {
-  const n = U(A(t), _, 1)[0];
+  const n = U(_(t), A, 1)[0];
   return {
     id: "status",
     loaded: !0,
     streak: 4,
+    // Today, not counted yet, makes it 5.
+    today_streak: 5,
     longest: 12,
     total: 31,
     freezes: 0,
@@ -280,9 +282,9 @@ function Pe(e, t = {}) {
     until_reset: "3h 12m",
     playtime_locked: !1,
     playtime_left: "",
-    has_milestones: A(t).length > 0,
+    has_milestones: _(t).length > 0,
     next_milestone: n ? n.streak : 0,
-    next_milestone_in: n ? n.streak - _ : -1
+    next_milestone_in: n ? n.streak - A : -1
   };
 }
 function qe(e, t, n, i = /* @__PURE__ */ new Date()) {
@@ -298,7 +300,7 @@ function qe(e, t, n, i = /* @__PURE__ */ new Date()) {
     return $e(l, c, i);
   }
   if (r && r.length > 0) return r.map((c) => ze(c, l));
-  const f = Math.max(0, Math.min(Y, E(n?.params, "past", Le))), m = Math.max(0, E(n?.params, "future", He)), u = Math.min(Oe(T(_, o), E(n?.params, "week", 0)), m, Y - f);
+  const f = Math.max(0, Math.min(Y, E(n?.params, "past", Le))), m = Math.max(0, E(n?.params, "future", He)), u = Math.min(Oe(T(A, o), E(n?.params, "week", 0)), m, Y - f);
   return Ie(f + u, m - u, o).map((c) => Ue(c, l, i));
 }
 const Ke = {
@@ -586,7 +588,7 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
           stacksAll: F(l),
           stacks: G(l, S(l).get(m) ?? {}),
           readOnly: i,
-          onCustomize: () => g(m, Ae(f, h) ?? { icon: { material: "CHEST" }, actions: [] }),
+          onCustomize: () => g(m, _e(f, h) ?? { icon: { material: "CHEST" }, actions: [] }),
           onReset: () => g(m, void 0),
           onChange: (p, v) => n(["days", Be(l, m), ...p], v),
           onEditDefault: () => u("default")
@@ -716,7 +718,7 @@ function Ge({
   onSelect: l,
   onAdd: o
 }) {
-  const r = w(), f = A(e), m = U(f, 1, 8).map((u) => u.streak);
+  const r = w(), f = _(e), m = U(f, 1, 8).map((u) => u.streak);
   return /* @__PURE__ */ d("section", { className: "daily-milestones", children: [
     /* @__PURE__ */ d("div", { children: [
       /* @__PURE__ */ s("div", { className: "daily-panel-title", children: r("milestonesTitle") }),

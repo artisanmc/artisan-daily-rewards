@@ -6,6 +6,7 @@ import com.github.ibanetchep.artisandailyrewards.core.CalendarException;
 import com.github.ibanetchep.artisandailyrewards.core.CalendarSettings;
 import com.github.ibanetchep.artisandailyrewards.core.CalendarView;
 import com.github.ibanetchep.artisandailyrewards.core.ClaimHistory;
+import com.github.ibanetchep.artisandailyrewards.core.DayPlaytime;
 import com.github.ibanetchep.artisandailyrewards.core.Durations;
 import com.github.ibanetchep.artisandailyrewards.core.GameClock;
 import com.github.ibanetchep.artisandailyrewards.core.Milestone;
@@ -48,7 +49,7 @@ import java.util.logging.Logger;
 public final class DailyService {
 
     /** How far back the calendar menu can show: the claims read at join. */
-    public static final int HISTORY_DAYS = 35;
+    public static final int HISTORY_DAYS = 42;
     /** How far ahead the calendar menu can show. */
     public static final int MAX_FUTURE_DAYS = 366;
 
@@ -68,7 +69,8 @@ public final class DailyService {
 
     private final Map<UUID, PlayerState> cache = new ConcurrentHashMap<>();
     private final Map<UUID, ClaimHistory> history = new ConcurrentHashMap<>();
-    private final Map<UUID, Long> sessionStart = new ConcurrentHashMap<>();
+    /** The time each online player has played today, earlier sessions included ({@link DayPlaytime}). */
+    private final Map<UUID, DayPlaytime> played = new ConcurrentHashMap<>();
     private final Set<UUID> claiming = ConcurrentHashMap.newKeySet();
     private final Set<UUID> checkingIn = ConcurrentHashMap.newKeySet();
     /** Players whose open calendar is opened again at each minute of the playtime left ({@link #countdown}). */
@@ -168,10 +170,13 @@ public final class DailyService {
 
     public void join(Player player) {
         UUID uuid = player.getUniqueId();
-        sessionStart.put(uuid, System.currentTimeMillis());
+        long joinedDay = clock.today();
+        played.put(uuid, DayPlaytime.joined(joinedDay, System.currentTimeMillis()));
         scheduler.runAsync(() -> {
             List<DailyRepository.Reward> pending;
             try {
+                long before = repository.playtime(uuid, joinedDay);
+                played.computeIfPresent(uuid, (id, p) -> p.day() == joinedDay ? p.withBefore(before) : p);
                 cache.put(uuid, repository.load(uuid));
                 history.put(uuid, repository.history(uuid, clock.today() - HISTORY_DAYS));
                 pending = repository.undelivered(uuid);
@@ -187,9 +192,14 @@ public final class DailyService {
     }
 
     public void quit(Player player) {
+        UUID uuid = player.getUniqueId();
+        DayPlaytime ended = played.remove(uuid);
+        if (ended != null && waitsForPlaytime(uuid, ended.day())) {
+            long ms = ended.running(System.currentTimeMillis());
+            scheduler.runAsync(() -> storePlaytime(uuid, ended.day(), ms));
+        }
         cache.remove(player.getUniqueId());
         history.remove(player.getUniqueId());
-        sessionStart.remove(player.getUniqueId());
         claiming.remove(player.getUniqueId());
         checkingIn.remove(player.getUniqueId());
         countingDown.remove(player.getUniqueId());
@@ -372,10 +382,27 @@ public final class DailyService {
     private Duration playtimeLeft(UUID uuid) {
         int minutes = settings.minPlaytimeMinutes();
         if (minutes <= 0) return Duration.ZERO;
-        long start = sessionStart.getOrDefault(uuid, System.currentTimeMillis());
-        Duration played = Duration.ofMillis(System.currentTimeMillis() - start);
-        Duration left = Duration.ofMinutes(minutes).minus(played);
+        DayPlaytime day = played.get(uuid);
+        long now = System.currentTimeMillis();
+        // A day the reset has not rolled yet counts only from the session's start.
+        long ms = day == null ? 0 : day.day() == clock.today() ? day.played(now) : day.running(now);
+        Duration left = Duration.ofMinutes(minutes).minus(Duration.ofMillis(ms));
         return left.isNegative() ? Duration.ZERO : left;
+    }
+
+    /** {@code day} not counted yet for an online player while a minimum playtime is set: its time matters. */
+    private boolean waitsForPlaytime(UUID uuid, long day) {
+        PlayerState state = cache.get(uuid);
+        return settings.minPlaytimeMinutes() > 0 && state != null && !state.countedOn(day);
+    }
+
+    /** Off the game threads (or at shutdown): adds a session's time to its day. */
+    private void storePlaytime(UUID uuid, long day, long ms) {
+        try {
+            repository.addPlaytime(uuid, day, ms);
+        } catch (SQLException e) {
+            logger.log(Level.WARNING, "Could not keep the playtime of " + uuid + " (it counts from the next join)", e);
+        }
     }
 
     // ---- Claim
@@ -596,14 +623,36 @@ public final class DailyService {
     }
 
     private void onReset() {
+        long today = clock.today();
+        long now = System.currentTimeMillis();
         for (Player player : Bukkit.getOnlinePlayers()) {
+            UUID uuid = player.getUniqueId();
+            DayPlaytime day = played.get(uuid);
+            if (day != null && day.day() != today) {
+                if (waitsForPlaytime(uuid, day.day())) {
+                    long ms = day.running(now);
+                    scheduler.runAsync(() -> storePlaytime(uuid, day.day(), ms));
+                }
+                played.put(uuid, day.nextDay(today, now));
+            }
             scheduler.runFor(player, () -> greet(player, true));
         }
     }
 
-    /** Stops the reset loop (plugin disabled). */
+    /**
+     * Stops the reset loop and keeps the time played by those still online (plugin disabled, or
+     * the server stops): written here, the async pool may not run any more.
+     */
     public void stop() {
         resetGeneration.incrementAndGet();
+        long now = System.currentTimeMillis();
+        for (Map.Entry<UUID, DayPlaytime> entry : played.entrySet()) {
+            DayPlaytime day = entry.getValue();
+            if (!waitsForPlaytime(entry.getKey(), day.day())) continue;
+            storePlaytime(entry.getKey(), day.day(), day.running(now));
+            // Stored: a module enabled again keeps counting from here, without storing it twice.
+            entry.setValue(new DayPlaytime(day.day(), day.played(now), now));
+        }
     }
 
     private static long ticks(Duration duration) {

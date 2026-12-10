@@ -34,7 +34,7 @@ public final class SettingsModel {
                                 + "chooses with /dailyrewards autoclaim.")
                         .withDefault("off"),
                 integer("min_playtime_minutes", "Playtime before the day counts",
-                        "Minutes of the current session before the day counts for the streak and its reward can be claimed.",
+                        "Minutes played in the game day, sessions added up (a reconnection or a restart keeps them), before the day counts for the streak and its reward can be claimed.",
                         d.minPlaytimeMinutes(), 0),
                 new ModelField("notify_on_unlock", ModelFieldType.bool()).withLabel("Notify on unlock")
                         .withHelp("Tell a player when today's reward is unlocked, and remind them at join of the rewards "

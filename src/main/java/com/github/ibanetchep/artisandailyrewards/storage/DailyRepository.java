@@ -43,6 +43,7 @@ public final class DailyRepository {
     private final String claims;
     private final String ledger;
     private final String meta;
+    private final String playtime;
 
     /** Forward only: append, never edit a released step. */
     private List<String> migrations() {
@@ -82,7 +83,14 @@ public final class DailyRepository {
                 // A counted day's reward waits until it is claimed; the rows before were claimed at once.
                 "ALTER TABLE " + claims + " ADD COLUMN claimed BOOLEAN NOT NULL DEFAULT TRUE",
                 // The day also pays the milestones of its streak, decided when it is counted.
-                "ALTER TABLE " + claims + " ADD COLUMN milestone BOOLEAN NOT NULL DEFAULT FALSE");
+                "ALTER TABLE " + claims + " ADD COLUMN milestone BOOLEAN NOT NULL DEFAULT FALSE",
+                // The time played in a game day before the current session: min_playtime_minutes
+                // adds up over the day's sessions and outlives a restart.
+                "CREATE TABLE " + playtime + " ("
+                        + "uuid CHAR(36) NOT NULL, "
+                        + "game_day INT NOT NULL, "
+                        + "played_ms BIGINT NOT NULL DEFAULT 0, "
+                        + "PRIMARY KEY (uuid, game_day))");
     }
 
     private static final String STATE_COLUMNS = "streak, longest, last_day, total_claims, freezes, milestone_mark, "
@@ -99,6 +107,7 @@ public final class DailyRepository {
         this.claims = prefix + "claims";
         this.ledger = prefix + "ledger";
         this.meta = prefix + "meta";
+        this.playtime = prefix + "playtime";
     }
 
     /** The table of {@link #ZONE} and the schema step, named in messages to the admin. */
@@ -419,6 +428,54 @@ public final class DailyRepository {
             try (ResultSet r = p.executeQuery()) {
                 return r.next() ? r.getInt(1) : 0;
             }
+        }
+    }
+
+    /** The time {@code uuid} played in game day {@code day} before now, in sessions already ended. */
+    public long playtime(UUID uuid, long day) throws SQLException {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement p = c.prepareStatement("SELECT played_ms FROM " + playtime + " WHERE uuid = ? AND game_day = ?")) {
+            p.setString(1, uuid.toString());
+            p.setLong(2, day);
+            try (ResultSet r = p.executeQuery()) {
+                return r.next() ? r.getLong(1) : 0;
+            }
+        }
+    }
+
+    /**
+     * Adds {@code ms} to the time {@code uuid} played in game day {@code day}, and forgets the days
+     * before it: only the current day's is ever read.
+     */
+    public void addPlaytime(UUID uuid, long day, long ms) throws SQLException {
+        if (ms <= 0) return;
+        try (Connection c = dataSource.getConnection()) {
+            try (PreparedStatement p = c.prepareStatement("DELETE FROM " + playtime + " WHERE uuid = ? AND game_day < ?")) {
+                p.setString(1, uuid.toString());
+                p.setLong(2, day);
+                p.executeUpdate();
+            }
+            addPlaytime(c, uuid, day, ms);
+        }
+    }
+
+    private void addPlaytime(Connection c, UUID uuid, long day, long ms) throws SQLException {
+        try (PreparedStatement p = c.prepareStatement(
+                "UPDATE " + playtime + " SET played_ms = played_ms + ? WHERE uuid = ? AND game_day = ?")) {
+            p.setLong(1, ms);
+            p.setString(2, uuid.toString());
+            p.setLong(3, day);
+            if (p.executeUpdate() > 0) return;
+        }
+        try (PreparedStatement p = c.prepareStatement(
+                "INSERT INTO " + playtime + " (uuid, game_day, played_ms) VALUES (?, ?, ?)")) {
+            p.setString(1, uuid.toString());
+            p.setLong(2, day);
+            p.setLong(3, ms);
+            p.executeUpdate();
+        } catch (SQLException e) {
+            if (!isDuplicateKey(e)) throw e;
+            addPlaytime(c, uuid, day, ms); // written meanwhile by another server
         }
     }
 

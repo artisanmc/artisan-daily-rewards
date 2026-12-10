@@ -103,6 +103,8 @@ public final class CalendarData {
                 new DataSourceField("id", ModelFieldType.string(), "Always status"),
                 new DataSourceField("loaded", ModelFieldType.bool(), "The viewer's streak is loaded (false for a moment after a join)"),
                 new DataSourceField("streak", ModelFieldType.integer(), "As shown: 0 once broken"),
+                new DataSourceField("today_streak", ModelFieldType.integer(),
+                        "The streak today makes: streak once today is counted, streak + 1 while it waits (1 after a break)"),
                 new DataSourceField("longest", ModelFieldType.integer(), null),
                 new DataSourceField("total", ModelFieldType.integer(), "Days counted ever"),
                 new DataSourceField("freezes", ModelFieldType.integer(), "Freezes held"),
@@ -205,6 +207,7 @@ public final class CalendarData {
         if (state == null) {
             row.putAll(Map.of("streak", 0, "longest", 0, "total", 0, "freezes", 0, "claimed_today", false,
                     "unclaimed", 0, "can_claim", false, "at_risk", false, "broken", false, "lost", 0));
+            row.put("today_streak", 1);
             row.put("playtime_locked", false);
             row.put("playtime_left", "");
             row.put("cycle_day", 1);
@@ -216,6 +219,7 @@ public final class CalendarData {
         StreakRules.Displayed shown = service.displayed(state);
         int todayStreak = shown.countedToday() ? shown.streak() : shown.streak() + 1;
         row.put("streak", shown.streak());
+        row.put("today_streak", todayStreak);
         row.put("longest", state.longest());
         row.put("total", state.totalDays());
         row.put("freezes", StreakRules.freezesShown(state, settings));

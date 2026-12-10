@@ -7,6 +7,12 @@ sidebar:
 
 ## 1.0.0 (unreleased)
 
+- `min_playtime_minutes` adds up the day's sessions, kept in the database (table `<prefix>playtime`): a
+  reconnection or a server restart no longer starts the wait again.
+- The calendar opens on the page of today, the past week on its first row, and goes back four weeks
+  more with its previous arrow (Artisan's `iterates.start_page`; `daily:calendar` keeps 42 days back).
+- The calendar's "Day N" is the streak today makes (`daily:status` field `today_streak`): "Day 1", not
+  "Day 0", while a new streak's first day waits for its playtime.
 - Requires Artisan API 1.27.0: the Settings and Rewards screens name their models, so the folder
   no longer holds `models/settings.yaml` and `models/rewards.yaml` (untouched copies go at the next start).
 - The settings and the rewards are in `settings/settings.yml` and `settings/rewards.yml`, where Artisan

@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-A day counts after 15 minutes in the session, and its reward is claimed for the player at once.
+A day counts after 15 minutes played that day (sessions add up, a restart keeps them), and its reward is claimed for the player at once.
 
 ```yaml
 # plugins/ArtisanDailyRewards/artisan_module/settings/settings.yml
