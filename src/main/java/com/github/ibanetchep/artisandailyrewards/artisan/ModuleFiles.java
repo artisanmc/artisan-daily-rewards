@@ -23,27 +23,29 @@ public final class ModuleFiles {
     static final String ROOT = "module";
     static final String TEMPLATE = "daily_files";
     /** Raise it whenever a file of {@link #PATHS} changes: untouched copies follow, edited ones merge. */
-    static final int VERSION = 30;
+    static final int VERSION = 31;
 
     /**
      * Version 2 split {@code data/calendar} into these two files ({@link CalendarFiles#migrate}); version 25
      * moved them from {@code data/} to {@code settings/} ({@link CalendarFiles#moveToSettings}).
      */
     static final List<String> PATHS = List.of(
-            CalendarFiles.REWARDS + ".yaml",
-            CalendarFiles.SETTINGS + ".yaml",
-            "menus/calendar.yaml",
-            "menus/milestones.yaml",
+            CalendarFiles.REWARDS + ".yml",
+            CalendarFiles.SETTINGS + ".yml",
+            "menus/calendar.yml",
+            "menus/milestones.yml",
             // The "textured" variant: Java players with the resource pack (variants.yml).
             "variants.yml",
-            "variants/textured/menus/calendar.yaml",
-            "variants/textured/menus/milestones.yaml",
+            "variants/textured/menus/calendar.yml",
+            "variants/textured/menus/milestones.yml",
             // Version 26: drawn with Artisan's base library (API 1.22.0). Version 27: only the tiles of a
             // day (a list names an image, never a component); the former image names nothing named are
             // gone, Artisan deletes the untouched ones. Version 28: the base's buttons by colour
             // (`button.off`, API 1.23.0) and `stat` without its frame. Version 29: the calendar's window
             // named with its title (`kind: component`, `screen.6.list`'s `title`, API 1.24.0). Version 30:
             // no `models/*.yaml`, the screens name their models (API 1.27.0); Artisan deletes the untouched ones.
+            // Version 31: the base's images and components under their folder names
+            // (`buttons/button.off`, `boxes/stat`, `screens/screen.6.list`), no longer the former short ones.
             "components/daily_day_before.yml",
             "components/daily_day_claim.yml",
             "components/daily_day_claimed.yml",

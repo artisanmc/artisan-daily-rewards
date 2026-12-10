@@ -58,8 +58,8 @@ class ModuleFilesTest {
 
     @Test
     void theShippedCalendarReadsAsTheDefaultsWithRewards() throws Exception {
-        Map<Object, Object> calendar = new java.util.LinkedHashMap<>((Map<?, ?>) yaml("settings/settings.yaml"));
-        calendar.putAll((Map<?, ?>) yaml("settings/rewards.yaml"));
+        Map<Object, Object> calendar = new java.util.LinkedHashMap<>((Map<?, ?>) yaml("settings/settings.yml"));
+        calendar.putAll((Map<?, ?>) yaml("settings/rewards.yml"));
         CalendarSettings shipped = CalendarSettings.read(calendar);
         CalendarSettings d = CalendarSettings.DEFAULTS;
         assertEquals(new CalendarSettings(d.resetTime(), d.cycleLength(), d.autoClaim(), d.minPlaytimeMinutes(),
@@ -77,9 +77,9 @@ class ModuleFilesTest {
 
     @Test
     void eachModelNamesTheKeysOfItsFile() throws IOException {
-        assertEquals(keys(SettingsModel.declaration().getFields()), keys("settings/settings.yaml"));
-        assertEquals(keys(RewardsModel.declaration().getFields()), keys("settings/rewards.yaml"));
-        assertEquals(CalendarFiles.REWARD_KEYS, keys("settings/rewards.yaml"));
+        assertEquals(keys(SettingsModel.declaration().getFields()), keys("settings/settings.yml"));
+        assertEquals(keys(RewardsModel.declaration().getFields()), keys("settings/rewards.yml"));
+        assertEquals(CalendarFiles.REWARD_KEYS, keys("settings/rewards.yml"));
         assertEquals(net.artisanmc.modules.api.project.SettingsFiles.table(CalendarFiles.SETTINGS_ID), CalendarFiles.SETTINGS);
         assertEquals(net.artisanmc.modules.api.project.SettingsFiles.table(CalendarFiles.REWARDS_ID), CalendarFiles.REWARDS);
         assertEquals(CalendarFiles.SETTINGS, SettingsModel.TABLE);
@@ -109,17 +109,17 @@ class ModuleFilesTest {
 
     @Test
     void theMenuReadsOnlyDeclaredSourcesAndFields() throws IOException {
-        Map<?, ?> menu = (Map<?, ?>) yaml("menus/calendar.yaml");
+        Map<?, ?> menu = (Map<?, ?>) yaml("menus/calendar.yml");
         assertEquals("menu/v1", menu.get("schema"));
         assertEquals(DailyCommand.MENU, "daily:" + ModuleFiles.PATHS.stream()
-                .filter(p -> p.startsWith("menus/")).findFirst().orElseThrow().replace("menus/", "").replace(".yaml", ""));
+                .filter(p -> p.startsWith("menus/")).findFirst().orElseThrow().replace("menus/", "").replace(".yml", ""));
 
         CalendarData data = new CalendarData(null);
         Map<String, Set<String>> fields = Map.of(
                 "d", names(data.calendar().getSchema()),
                 "status[0]", names(data.status().getSchema()));
         List<String> unknown = new ArrayList<>();
-        for (String path : List.of("menus/calendar.yaml", "variants/textured/menus/calendar.yaml")) {
+        for (String path : List.of("menus/calendar.yml", "variants/textured/menus/calendar.yml")) {
             Matcher m = Pattern.compile("\\b(d|status\\[0])\\.([a-z_]+)").matcher(text(path));
             while (m.find()) {
                 if (!fields.get(m.group(1)).contains(m.group(2))) unknown.add(path + ": " + m.group());
@@ -154,13 +154,13 @@ class ModuleFilesTest {
             }
         }
         for (String menu : List.of("calendar", "milestones")) {
-            Map<?, ?> module = (Map<?, ?>) yaml("menus/" + menu + ".yaml");
-            Map<?, ?> textured = (Map<?, ?>) yaml("variants/textured/menus/" + menu + ".yaml");
+            Map<?, ?> module = (Map<?, ?>) yaml("menus/" + menu + ".yml");
+            Map<?, ?> textured = (Map<?, ?>) yaml("variants/textured/menus/" + menu + ".yml");
             assertEquals(module.get("inputs"), textured.get("inputs"), menu + ": a variant takes the menu's inputs");
             assertEquals(module.get("size"), textured.get("size"), menu);
             assertEquals(false, textured.get("vanilla_texture"), menu);
             // A name is the base's (artisan:<path>) or one of the module's components.
-            Matcher m = Pattern.compile("asset: ([\\w.:/]+)").matcher(text("variants/textured/menus/" + menu + ".yaml"));
+            Matcher m = Pattern.compile("asset: ([\\w.:/]+)").matcher(text("variants/textured/menus/" + menu + ".yml"));
             int used = 0;
             while (m.find()) {
                 String name = m.group(1);
@@ -174,8 +174,8 @@ class ModuleFilesTest {
     @Test
     void everyTitleTextareaCarriesTheFieldsTheSchemaRequires() throws IOException {
         // menu/v1: a textarea layer requires x, y, width, line_height and alignment (the editor needs them all).
-        for (String path : List.of("menus/calendar.yaml", "menus/milestones.yaml",
-                "variants/textured/menus/calendar.yaml", "variants/textured/menus/milestones.yaml")) {
+        for (String path : List.of("menus/calendar.yml", "menus/milestones.yml",
+                "variants/textured/menus/calendar.yml", "variants/textured/menus/milestones.yml")) {
             Map<?, ?> menu = (Map<?, ?>) yaml(path);
             Object title = menu.get("title");
             if (!(title instanceof List<?> layers)) continue;
@@ -192,7 +192,7 @@ class ModuleFilesTest {
     void aCentredTitleTextIsPlacedByItsCentre() throws IOException {
         // Artisan centres a textarea's lines on its x: the window's middle is 88 (176 px wide).
         for (String menu : List.of("calendar", "milestones")) {
-            Map<?, ?> textured = (Map<?, ?>) yaml("variants/textured/menus/" + menu + ".yaml");
+            Map<?, ?> textured = (Map<?, ?>) yaml("variants/textured/menus/" + menu + ".yml");
             for (Object layer : (List<?>) textured.get("title")) {
                 Map<?, ?> l = (Map<?, ?>) layer;
                 if ("center".equals(l.get("alignment"))) assertEquals(88, l.get("x"), menu + ": " + l.get("value"));
@@ -202,7 +202,7 @@ class ModuleFilesTest {
 
     @Test
     void aDayToClaimLooksNeitherClaimedNorToCome() throws IOException {
-        Map<?, ?> menu = (Map<?, ?>) yaml("menus/calendar.yaml");
+        Map<?, ?> menu = (Map<?, ?>) yaml("menus/calendar.yml");
         Map<?, ?> days = ((List<?>) menu.get("elements")).stream().map(e -> (Map<?, ?>) e)
                 .filter(e -> "days".equals(e.get("id"))).findFirst().orElseThrow();
         Map<String, Object> lookOf = new java.util.LinkedHashMap<>();
