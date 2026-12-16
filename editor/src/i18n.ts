@@ -1,4 +1,9 @@
 import { createModuleI18n } from "@artisan/editor-sdk";
+import { de } from "./locales/de";
+import { es } from "./locales/es";
+import { pl } from "./locales/pl";
+import { pt } from "./locales/pt";
+import { ru } from "./locales/ru";
 
 const en = {
   cycleLength: "Cycle length",
@@ -61,7 +66,7 @@ const en = {
   milestoneNext: "Next ones from day 1: {{list}}",
 } as const;
 
-type Key = keyof typeof en;
+export type Key = keyof typeof en;
 
 const fr: Record<Key, string> = {
   cycleLength: "Longueur du cycle",
@@ -124,4 +129,6 @@ const fr: Record<Key, string> = {
   milestoneNext: "Les prochains depuis le jour 1 : {{list}}",
 };
 
-export const useT = createModuleI18n<Key>({ en, fr });
+export const dictionaries: Record<string, Partial<Record<Key, string>>> = { en, fr, es, pt, de, ru, pl };
+
+export const useT = createModuleI18n<Key>({ en, fr, es, pt, de, ru, pl });
