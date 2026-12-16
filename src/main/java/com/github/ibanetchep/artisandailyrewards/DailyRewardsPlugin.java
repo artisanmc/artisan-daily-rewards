@@ -85,7 +85,7 @@ public final class DailyRewardsPlugin extends JavaPlugin {
      * folder they stay in this plugin's.
      */
     private MessageBundleDeclaration messageFiles(ArtisanAPI api) {
-        MessageBundleDeclaration files = MessageBundleDeclaration.files(this, Messages.NAMESPACE, "en", "fr");
+        MessageBundleDeclaration files = MessageBundleDeclaration.files(this, Messages.NAMESPACE, "en", "fr", "es", "pt", "de", "ru", "pl");
         try {
             return files.inFolder(api.getProjectRoots().pluginFolder(DailyRewardsModule.FOLDER, DailyRewardsModule.ID, moduleDir()));
         } catch (RuntimeException e) {
