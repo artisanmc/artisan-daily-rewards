@@ -45,5 +45,5 @@ reward twice. A player who leaves before the reward is handed out gets it at the
 
 ## Messages
 
-The messages are in the jar's `lang/en.yml` and `lang/fr.yml` (MiniMessage). Override a key in
+The messages are in the jar's `lang/<code>.yml` (MiniMessage; en, fr, es, pt, de, ru, pl, where pt is Brazilian Portuguese). Override a key in
 `plugins/ArtisanDailyRewards/artisan_module/lang/<code>.yml`; a new `<code>.yml` adds a language.

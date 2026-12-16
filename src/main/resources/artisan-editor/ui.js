@@ -1,183 +1,183 @@
-import { createModuleI18n as se, useProject as B, useItemTexture as le, McText as O, ItemValueInput as re, ActionChainEditor as oe, useContentLang as de, textValue as J, projectLangs as ce, injectModuleStyles as ue } from "@artisan/editor-sdk";
-import { jsxs as d, jsx as s, Fragment as V } from "react/jsx-runtime";
+import { createModuleI18n as se, useProject as V, useItemTexture as oe, McText as F, ItemValueInput as le, ActionChainEditor as re, useContentLang as de, textValue as Y, projectLangs as ce, injectModuleStyles as ue } from "@artisan/editor-sdk";
+import { jsxs as d, jsx as s, Fragment as Z } from "react/jsx-runtime";
 import { useState as me } from "react";
-const pe = 28, fe = 7, ye = "with_default_day";
-function F(e) {
+const pe = 28, ye = 7, fe = "with_default_day";
+function M(e) {
   return e.with_default_day === !0;
 }
-function G(e, t) {
-  const n = t[ye];
-  return typeof n == "boolean" ? n : F(e);
+function J(e, t) {
+  const a = t[fe];
+  return typeof a == "boolean" ? a : M(e);
 }
-function y(e) {
+function f(e) {
   return e && typeof e == "object" && !Array.isArray(e) ? e : void 0;
 }
-function R(e) {
+function D(e) {
   const t = Number(e.cycle_length);
   return Number.isInteger(t) && t >= 1 ? t : pe;
 }
-function S(e) {
+function _(e) {
   const t = /* @__PURE__ */ new Map();
-  for (const [n, i] of Object.entries(y(e.days) ?? {})) {
-    const a = Number(n);
-    Number.isInteger(a) && a >= 1 && t.set(a, y(i) ?? {});
+  for (const [a, i] of Object.entries(f(e.days) ?? {})) {
+    const n = Number(a);
+    Number.isInteger(n) && n >= 1 && t.set(n, f(i) ?? {});
   }
   return t;
 }
-function he(e) {
-  const t = R(e), n = S(e), i = y(e.default_day);
-  return Array.from({ length: t }, (a, l) => {
-    const o = l + 1, r = n.get(o), f = r !== void 0 && i !== void 0 && G(e, r);
-    return { day: o, own: r !== void 0, reward: r ?? i, stacks: f };
+function ge(e) {
+  const t = D(e), a = _(e), i = f(e.default_day);
+  return Array.from({ length: t }, (n, o) => {
+    const r = o + 1, l = a.get(r), y = l !== void 0 && i !== void 0 && J(e, l);
+    return { day: r, own: l !== void 0, reward: l ?? i, stacks: y };
   });
 }
-function ge(e) {
-  const t = R(e);
-  return [...S(e).keys()].filter((n) => n > t).sort((n, i) => n - i);
+function he(e) {
+  const t = D(e);
+  return [..._(e).keys()].filter((a) => a > t).sort((a, i) => a - i);
 }
-function be(e, t, n) {
-  const i = Object.entries(y(e.days) ?? {}).filter(([a]) => Number(a) !== t);
-  return n !== void 0 && i.push([String(t), n]), i.sort(([a], [l]) => Number(a) - Number(l)), Object.fromEntries(i);
+function be(e, t, a) {
+  const i = Object.entries(f(e.days) ?? {}).filter(([n]) => Number(n) !== t);
+  return a !== void 0 && i.push([String(t), a]), i.sort(([n], [o]) => Number(n) - Number(o)), Object.fromEntries(i);
 }
 function ve(e) {
   return e === void 0 ? e : JSON.parse(JSON.stringify(e));
 }
-function xe(e) {
+function ke(e) {
   if (typeof e == "string") return e;
-  const t = y(e), n = t?.extends ?? t?.item ?? t?.material;
-  return typeof n == "string" ? n : "";
+  const t = f(e), a = t?.extends ?? t?.item ?? t?.material;
+  return typeof a == "string" ? a : "";
 }
 function we(e) {
-  const t = y(e)?.count;
+  const t = f(e)?.count;
   return typeof t == "number" && t > 1 ? t : 1;
 }
-function Ne(e) {
+function xe(e) {
   return Array.isArray(e?.actions) ? e.actions.length : 0;
 }
-function ke(e, t, n) {
-  const i = y(e)?.title;
+function Ne(e, t, a) {
+  const i = f(e)?.title;
   if (typeof i == "string") return i;
-  const a = y(i);
-  if (!a) return "";
-  if (typeof a.key == "string") return n(a.key);
-  const l = a[t];
-  if (typeof l == "string") return l;
-  const o = Object.values(a).find((r) => typeof r == "string");
-  return typeof o == "string" ? o : "";
+  const n = f(i);
+  if (!n) return "";
+  if (typeof n.key == "string") return a(n.key);
+  const o = n[t];
+  if (typeof o == "string") return o;
+  const r = Object.values(n).find((l) => typeof l == "string");
+  return typeof r == "string" ? r : "";
 }
-function _e(e, t) {
-  const n = ve(e), i = y(n?.icon);
-  if (!i) return n;
-  for (const a of ["title", "lore"]) {
-    const l = y(i[a]);
-    l && typeof l.key == "string" && (i[a] = t(l.key));
+function Ae(e, t) {
+  const a = ve(e), i = f(a?.icon);
+  if (!i) return a;
+  for (const n of ["title", "lore"]) {
+    const o = f(i[n]);
+    o && typeof o.key == "string" && (i[n] = t(o.key));
   }
-  return n;
+  return a;
 }
-function H(e) {
+function L(e) {
   const t = Number(e);
   return Number.isInteger(t) && t >= 1 ? t : 0;
 }
-function X(e) {
+function G(e) {
   const t = e.milestones;
-  return Array.isArray(t) ? t.map((n) => y(n) ?? {}) : [];
+  return Array.isArray(t) ? t.map((a) => f(a) ?? {}) : [];
 }
-function I(e) {
-  const t = H(e.at), n = H(e.every);
+function q(e) {
+  const t = L(e.at), a = L(e.every);
   if (t > 0) return { at: t, every: 0, from: 0, icon: e.icon, actions: e.actions };
-  if (n > 0) return { at: 0, every: n, from: H(e.from) || n, icon: e.icon, actions: e.actions };
+  if (a > 0) return { at: 0, every: a, from: L(e.from) || a, icon: e.icon, actions: e.actions };
 }
-function _(e) {
-  return X(e).map(I).filter((t) => t !== void 0);
-}
-function Ae(e, t) {
-  return t < 1 ? !1 : e.every === 0 ? t === e.at : t >= e.from && (t - e.from) % e.every === 0;
-}
-function q(e, t) {
-  const n = Math.max(t, 1);
-  return e.every === 0 ? e.at >= n ? e.at : -1 : n <= e.from ? e.from : e.from + Math.ceil((n - e.from) / e.every) * e.every;
+function A(e) {
+  return G(e).map(q).filter((t) => t !== void 0);
 }
 function Te(e, t) {
-  return e.filter((n) => Ae(n, t));
+  return t < 1 ? !1 : e.every === 0 ? t === e.at : t >= e.from && (t - e.from) % e.every === 0;
 }
-function U(e, t, n) {
-  const i = [], a = e.map((l) => q(l, t));
-  for (; i.length < n; ) {
-    const l = a.filter((r) => r > 0);
-    if (l.length === 0) break;
-    const o = Math.min(...l);
-    for (let r = 0; r < a.length && i.length < n; r++) {
-      if (a[r] !== o) continue;
-      const f = e[r];
-      i.push({ streak: o, milestone: f }), a[r] = f.every > 0 ? q(f, o + 1) : -1;
+function P(e, t) {
+  const a = Math.max(t, 1);
+  return e.every === 0 ? e.at >= a ? e.at : -1 : a <= e.from ? e.from : e.from + Math.ceil((a - e.from) / e.every) * e.every;
+}
+function ze(e, t) {
+  return e.filter((a) => Te(a, t));
+}
+function B(e, t, a) {
+  const i = [], n = e.map((o) => P(o, t));
+  for (; i.length < a; ) {
+    const o = n.filter((l) => l > 0);
+    if (o.length === 0) break;
+    const r = Math.min(...o);
+    for (let l = 0; l < n.length && i.length < a; l++) {
+      if (n[l] !== r) continue;
+      const y = e[l];
+      i.push({ streak: r, milestone: y }), n[l] = y.every > 0 ? P(y, r + 1) : -1;
     }
   }
   return i;
 }
-function Se(e) {
+function _e(e) {
   return e.length > 0 && !e.some((t) => t.every > 0);
 }
 function Q(e, t) {
   return e.every === 0 ? t("milestoneAt", { at: e.at }) : e.from === e.every ? t("milestoneEvery", { every: e.every }) : t("milestoneEveryFrom", { every: e.every, from: e.from });
 }
-const Ee = "daily:calendar", K = "daily:status", W = "daily:milestones", je = 28, Re = 200, A = 5, De = "settings/rewards", Ce = "rewards", Le = 7, He = 20, Y = 42, $ = { material: "PAPER" }, Z = 864e5;
+const He = "daily:calendar", $ = "daily:status", K = "daily:milestones", Se = 28, De = 200, T = 5, je = "settings/rewards", Ee = "rewards", Re = 7, Le = 20, W = 42, I = { material: "PAPER" }, X = 864e5;
 function ee(e) {
-  const t = e?.dataSources, n = t?.find((i) => String(i.id) === De) ?? t?.find((i) => String(i.id) === Ce);
-  if (!(!n || n.shape !== "config"))
-    return y(n.value);
+  const t = e?.dataSources, a = t?.find((i) => String(i.id) === je) ?? t?.find((i) => String(i.id) === Ee);
+  if (!(!a || a.shape !== "config"))
+    return f(a.value);
 }
-function Me(e) {
+function Ce(e) {
   if (ee(e)) return !0;
   const t = e;
   return t?.ownerModule === "daily" || String(t?.id ?? "") === "daily" || String(t?.id ?? "").endsWith(":daily");
 }
-function T(e, t) {
+function z(e, t) {
   return e < 1 ? 1 : (e - 1) % t + 1;
 }
-function D(e) {
-  const t = y(e);
+function j(e) {
+  const t = f(e);
   if (!t || !("title" in t) || !te(t.title)) return e;
-  const { title: n, ...i } = t;
+  const { title: a, ...i } = t;
   return i;
 }
 function te(e) {
   if (e == null) return !0;
   if (typeof e == "string") return e.trim() === "";
-  const t = y(e);
+  const t = f(e);
   return t !== void 0 && Object.values(t).every(te);
 }
-function Fe(e, t, n) {
+function Me(e, t, a) {
   if (!t) return e;
-  const i = (r, f) => {
-    const m = y(r), u = y(m?.icon);
-    if (!m || !u || y(u.title)) return r;
-    const c = `${f}.icon.title`, h = {};
-    typeof u.title == "string" && u.title.trim() !== "" && (h[n] = u.title);
-    for (const [x, N] of Object.entries(t[c] ?? {}))
-      !(x in h) && N.trim() !== "" && (h[x] = N);
-    const { title: g, ...b } = u;
-    return { ...m, icon: Object.keys(h).length > 0 ? { ...b, title: h } : b };
-  }, a = { ...e }, l = "sources.rewards";
-  e.default_day !== void 0 && (a.default_day = i(e.default_day, `${l}.default_day`));
-  const o = y(e.days);
-  return o && (a.days = Object.fromEntries(
-    Object.entries(o).map(([r, f]) => [r, i(f, `${l}.days.${r.trim().toLowerCase()}`)])
-  )), Array.isArray(e.milestones) && (a.milestones = e.milestones.map((r, f) => i(r, `${l}.milestones${f === 0 ? "" : `_${f + 1}`}`))), a;
+  const i = (l, y) => {
+    const m = f(l), u = f(m?.icon);
+    if (!m || !u || f(u.title)) return l;
+    const c = `${y}.icon.title`, g = {};
+    typeof u.title == "string" && u.title.trim() !== "" && (g[a] = u.title);
+    for (const [k, x] of Object.entries(t[c] ?? {}))
+      !(k in g) && x.trim() !== "" && (g[k] = x);
+    const { title: h, ...b } = u;
+    return { ...m, icon: Object.keys(g).length > 0 ? { ...b, title: g } : b };
+  }, n = { ...e }, o = "sources.rewards";
+  e.default_day !== void 0 && (n.default_day = i(e.default_day, `${o}.default_day`));
+  const r = f(e.days);
+  return r && (n.days = Object.fromEntries(
+    Object.entries(r).map(([l, y]) => [l, i(y, `${o}.days.${l.trim().toLowerCase()}`)])
+  )), Array.isArray(e.milestones) && (n.milestones = e.milestones.map((l, y) => i(l, `${o}.milestones${y === 0 ? "" : `_${y + 1}`}`))), n;
 }
-function ne(e, t) {
+function ae(e, t) {
   if (!(t < 1))
-    return S(e).get(t) ?? y(e.default_day);
+    return _(e).get(t) ?? f(e.default_day);
 }
-function E(e, t, n) {
+function H(e, t, a) {
   const i = e?.[t];
-  if (i === void 0) return n;
-  const a = Number.parseInt(String(i).trim(), 10);
-  return Number.isNaN(a) ? n : a;
+  if (i === void 0) return a;
+  const n = Number.parseInt(String(i).trim(), 10);
+  return Number.isNaN(n) ? a : n;
 }
-function Oe(e, t) {
+function Fe(e, t) {
   return t < 2 ? 0 : (e - 1) % t;
 }
-function Ie(e, t, n) {
+function qe(e, t, a) {
   const i = [
     { status: "claimed", streak: 1 },
     { status: "missed", streak: 0 },
@@ -186,32 +186,32 @@ function Ie(e, t, n) {
     { status: "claimed", streak: 3 },
     { status: "covered", streak: 0 },
     { status: "available", streak: 4 }
-  ], a = [];
-  for (let o = -e; o < 0; o++) {
-    const r = i[i.length + o];
-    a.push(
-      r ? {
-        offset: o,
-        status: r.status,
-        cycleDay: r.streak > 0 ? T(r.streak, n) : 0,
-        streak: r.streak
-      } : { offset: o, status: "before", cycleDay: 0, streak: 0 }
+  ], n = [];
+  for (let r = -e; r < 0; r++) {
+    const l = i[i.length + r];
+    n.push(
+      l ? {
+        offset: r,
+        status: l.status,
+        cycleDay: l.streak > 0 ? z(l.streak, a) : 0,
+        streak: l.streak
+      } : { offset: r, status: "before", cycleDay: 0, streak: 0 }
     );
   }
-  const l = A;
-  a.push({ offset: 0, status: "available", cycleDay: T(l, n), streak: l });
-  for (let o = 1; o <= t; o++)
-    a.push({ offset: o, status: "upcoming", cycleDay: T(l + o, n), streak: l + o });
-  return a;
+  const o = T;
+  n.push({ offset: 0, status: "available", cycleDay: z(o, a), streak: o });
+  for (let r = 1; r <= t; r++)
+    n.push({ offset: r, status: "upcoming", cycleDay: z(o + r, a), streak: o + r });
+  return n;
 }
-function k(e) {
+function N(e) {
   return String(e).padStart(2, "0");
 }
-function Ue(e, t, n) {
-  const i = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) + e.offset * Z), a = ne(t, e.cycleDay), l = a?.icon != null ? D(a.icon) : $;
+function Be(e, t, a) {
+  const i = new Date(Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) + e.offset * X), n = ae(t, e.cycleDay), o = n?.icon != null ? j(n.icon) : I;
   return {
-    id: `${i.getUTCFullYear()}-${k(i.getUTCMonth() + 1)}-${k(i.getUTCDate())}`,
-    date: `${k(i.getUTCDate())}/${k(i.getUTCMonth() + 1)}`,
+    id: `${i.getUTCFullYear()}-${N(i.getUTCMonth() + 1)}-${N(i.getUTCDate())}`,
+    date: `${N(i.getUTCDate())}/${N(i.getUTCMonth() + 1)}`,
     offset: e.offset,
     status: e.status,
     is_today: e.offset === 0,
@@ -222,43 +222,43 @@ function Ue(e, t, n) {
     is_available: e.status === "available",
     is_upcoming: e.status === "upcoming",
     cycle_day: e.cycleDay,
-    has_reward: a !== void 0,
-    icon: l,
+    has_reward: n !== void 0,
+    icon: o,
     // The sample player's streak never broke: each streak that a milestone matches pays it.
-    ...ae(_(t), e.streak, e.streak > 0, l)
+    ...ne(A(t), e.streak, e.streak > 0, o)
   };
 }
-function ae(e, t, n, i) {
-  const a = n ? Te(e, t) : [];
+function ne(e, t, a, i) {
+  const n = a ? ze(e, t) : [];
   return {
     streak: t,
-    is_milestone: a.length > 0,
-    milestone_count: a.length,
-    milestone_icon: D(a.find((l) => l.icon != null)?.icon) ?? i
+    is_milestone: n.length > 0,
+    milestone_count: n.length,
+    milestone_icon: j(n.find((o) => o.icon != null)?.icon) ?? i
   };
 }
-function $e(e, t, n) {
-  const i = _(e);
-  return U(i, A, t).map(({ streak: a, milestone: l }) => {
-    const o = a - A, r = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) + o * Z);
+function Ie(e, t, a) {
+  const i = A(e);
+  return B(i, T, t).map(({ streak: n, milestone: o }) => {
+    const r = n - T, l = new Date(Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) + r * X);
     return {
-      id: `${a}-${i.indexOf(l) + 1}`,
-      streak: a,
-      offset: o,
-      date: `${k(r.getUTCDate())}/${k(r.getUTCMonth() + 1)}`,
-      is_today: o === 0,
-      repeats: l.every > 0,
-      every: l.every,
-      icon: l.icon != null ? D(l.icon) : $
+      id: `${n}-${i.indexOf(o) + 1}`,
+      streak: n,
+      offset: r,
+      date: `${N(l.getUTCDate())}/${N(l.getUTCMonth() + 1)}`,
+      is_today: r === 0,
+      repeats: o.every > 0,
+      every: o.every,
+      icon: o.icon != null ? j(o.icon) : I
     };
   });
 }
-function ze(e, t) {
-  const n = ne(t, Number(e.cycle_day) || 0), i = n?.icon != null ? D(n.icon) : $, a = ae(_(t), Number(e.streak) || 0, e.is_milestone === !0, i);
-  return { ...e, has_reward: n !== void 0, icon: i, ...a, is_milestone: e.is_milestone === !0 };
+function Oe(e, t) {
+  const a = ae(t, Number(e.cycle_day) || 0), i = a?.icon != null ? j(a.icon) : I, n = ne(A(t), Number(e.streak) || 0, e.is_milestone === !0, i);
+  return { ...e, has_reward: a !== void 0, icon: i, ...n, is_milestone: e.is_milestone === !0 };
 }
-function Pe(e, t = {}) {
-  const n = U(_(t), A, 1)[0];
+function Ue(e, t = {}) {
+  const a = B(A(t), T, 1)[0];
   return {
     id: "status",
     loaded: !0,
@@ -277,33 +277,328 @@ function Pe(e, t = {}) {
     at_risk: !1,
     broken: !1,
     lost: 0,
-    cycle_day: T(5, e),
+    cycle_day: z(5, e),
     cycle_length: e,
     until_reset: "3h 12m",
     playtime_locked: !1,
     playtime_left: "",
-    has_milestones: _(t).length > 0,
-    next_milestone: n ? n.streak : 0,
-    next_milestone_in: n ? n.streak - A : -1
+    has_milestones: A(t).length > 0,
+    next_milestone: a ? a.streak : 0,
+    next_milestone_in: a ? a.streak - T : -1
   };
 }
-function qe(e, t, n, i = /* @__PURE__ */ new Date()) {
-  if (t !== Ee && t !== K && t !== W || !Me(e)) return null;
-  const a = e, l = Fe(ee(e) ?? {}, a?.i18nKeys, a?.defaultLang ?? "en"), o = R(l), r = n?.serverRows;
+function Pe(e, t, a, i = /* @__PURE__ */ new Date()) {
+  if (t !== He && t !== $ && t !== K || !Ce(e)) return null;
+  const n = e, o = Me(ee(e) ?? {}, n?.i18nKeys, n?.defaultLang ?? "en"), r = D(o), l = a?.serverRows;
+  if (t === $) {
+    const c = l?.filter((g) => g.loaded === !0) ?? [];
+    return c.length > 0 ? c.map((g) => ({ ...g, cycle_length: r })) : [Ue(r, o)];
+  }
   if (t === K) {
-    const c = r?.filter((h) => h.loaded === !0) ?? [];
-    return c.length > 0 ? c.map((h) => ({ ...h, cycle_length: o })) : [Pe(o, l)];
+    if (l && l.length > 0) return l;
+    const c = Math.max(0, Math.min(De, H(a?.params, "count", Se)));
+    return Ie(o, c, i);
   }
-  if (t === W) {
-    if (r && r.length > 0) return r;
-    const c = Math.max(0, Math.min(Re, E(n?.params, "count", je)));
-    return $e(l, c, i);
-  }
-  if (r && r.length > 0) return r.map((c) => ze(c, l));
-  const f = Math.max(0, Math.min(Y, E(n?.params, "past", Le))), m = Math.max(0, E(n?.params, "future", He)), u = Math.min(Oe(T(A, o), E(n?.params, "week", 0)), m, Y - f);
-  return Ie(f + u, m - u, o).map((c) => Ue(c, l, i));
+  if (l && l.length > 0) return l.map((c) => Oe(c, o));
+  const y = Math.max(0, Math.min(W, H(a?.params, "past", Re))), m = Math.max(0, H(a?.params, "future", Le)), u = Math.min(Fe(z(T, r), H(a?.params, "week", 0)), m, W - y);
+  return qe(y + u, m - u, r).map((c) => Be(c, o, i));
 }
-const Ke = {
+const $e = {
+  cycleLength: "Zykluslänge",
+  cycleHint: "Tage, bevor die Belohnungen wieder bei Tag 1 beginnen. Die Serie läuft weiter.",
+  days: "{{count}} Tage",
+  legendTitle: "Legende",
+  legendOwn: "Eigene Belohnung",
+  legendDefault: "Belohnung der übrigen Tage",
+  defaultTitle: "Die übrigen Tage",
+  defaultHint: "Was ein Tag ohne eigene Belohnung gibt.",
+  defaultNone: "Keine: an diesen Tagen gibt es nichts.",
+  defaultAdd: "Belohnung für die übrigen Tage hinzufügen",
+  defaultRemove: "Keine Belohnung an den übrigen Tagen",
+  day: "Tag {{day}}",
+  ownHint: "Eigene Belohnung, anstelle der der übrigen Tage.",
+  ownStackHint: "Eigene Belohnung, zusätzlich zu der der übrigen Tage.",
+  stackLabel: "Mit der Belohnung der übrigen Tage",
+  stackFollow: "Standard ({{mode}})",
+  stackReplace: "Ersetzt sie",
+  stackAdd: "Kommt hinzu",
+  stackAllLabel: "Ein Tag mit eigener Belohnung",
+  stackAllHint: "Ersetzt diese Belohnung oder gibt sie zusätzlich (diese zuerst). Jeder Tag kann es anders festlegen.",
+  stackBadge: "Gibt auch die Belohnung der übrigen Tage",
+  legendStack: "Gibt auch die Belohnung der übrigen Tage",
+  inheritHint: "Dieser Tag gibt die Belohnung der übrigen Tage.",
+  customize: "Diesem Tag eine eigene Belohnung geben",
+  editDefault: "Belohnung der übrigen Tage bearbeiten",
+  reset: "Zurück zur Belohnung der übrigen Tage",
+  icon: "Symbol",
+  iconHint: "Im Kalendermenü angezeigt: benenne es nach der Belohnung.",
+  actions: "Aktionen",
+  actionsHint: "Werden beim Abholen des Tages ausgeführt: give_item, give_money, ein Befehl… ({streak}, {cycle_day}, {cycle_length}).",
+  steps: "{{count}} Schritt(e)",
+  noActions: "keine Aktion",
+  outsideTitle: "Tage außerhalb des Zyklus",
+  outsideHint: "Das Plugin lehnt die Datei ab, solange diese Tage aufgeführt sind: verlängere den Zyklus oder entferne sie.",
+  remove: "Tag {{day}} entfernen",
+  pickTitle: "Nichts ausgewählt",
+  pick: "Klicke auf einen Tag, auf „Die übrigen Tage“ oder auf einen Meilenstein: seine Belohnung öffnet sich hier.",
+  milestonesTitle: "Serien-Meilensteine",
+  milestonesHint: "Boni zusätzlich zur Tagesbelohnung, wenn die Serie sie erreicht. Eine Unterbrechung setzt sie zurück.",
+  milestonesNone: "Noch kein Meilenstein.",
+  milestoneAddAt: "+ Einmal pro Serie",
+  milestoneAddEvery: "+ Immer wieder",
+  milestoneAt: "Bei {{at}} Tagen",
+  milestoneEvery: "Alle {{every}} Tage",
+  milestoneEveryFrom: "Alle {{every}} Tage ab {{from}}",
+  milestoneInvalid: "Weder at noch every: das Plugin lehnt die Datei ab",
+  milestoneNoRepeat: "Kein Meilenstein wiederholt sich: nach dem letzten verdient ein Spieler mehr, wenn er seine Serie abbricht, als wenn er weitermacht. Schließe mit einem „Immer wieder“-Meilenstein ab.",
+  milestoneKind: "Ausgezahlt",
+  milestoneOnce: "Einmal pro Serie",
+  milestoneRepeat: "Immer wieder",
+  milestoneAtLabel: "Bei Serie",
+  milestoneEveryLabel: "Alle (Serientage)",
+  milestoneFromLabel: "Ab Serie",
+  milestoneFromHint: "Die erste Serie, bei der er zahlt. Leer: wie „alle“.",
+  milestoneIconHint: "Im Meilenstein-Menü angezeigt: benenne es nach dem Bonus.",
+  milestoneActionsHint: "Werden mit dem Abholen des Tages ausgeführt, der ihn erreicht ({streak}, {cycle_day}, {cycle_length}).",
+  milestoneRemove: "Diesen Meilenstein entfernen",
+  milestoneNext: "Die nächsten ab Tag 1: {{list}}"
+}, Ke = {
+  cycleLength: "Duración del ciclo",
+  cycleHint: "Días antes de que las recompensas vuelvan a empezar en el día 1. La racha continúa.",
+  days: "{{count}} días",
+  legendTitle: "Leyenda",
+  legendOwn: "Su propia recompensa",
+  legendDefault: "Recompensa de los demás días",
+  defaultTitle: "Los demás días",
+  defaultHint: "Lo que da un día sin recompensa propia.",
+  defaultNone: "Ninguna: esos días no hay recompensa.",
+  defaultAdd: "Añadir una recompensa para los demás días",
+  defaultRemove: "Sin recompensa los demás días",
+  day: "Día {{day}}",
+  ownHint: "Su propia recompensa, en lugar de la de los demás días.",
+  ownStackHint: "Su propia recompensa, dada además de la de los demás días.",
+  stackLabel: "Con la recompensa de los demás días",
+  stackFollow: "Por defecto ({{mode}})",
+  stackReplace: "La sustituye",
+  stackAdd: "Se suma",
+  stackAllLabel: "Un día con recompensa propia",
+  stackAllHint: "Sustituye esta recompensa o la da también (esta primero). Cada día puede decidir otra cosa.",
+  stackBadge: "También da la recompensa de los demás días",
+  legendStack: "También da la recompensa de los demás días",
+  inheritHint: "Este día da la recompensa de los demás días.",
+  customize: "Dar a este día su propia recompensa",
+  editDefault: "Editar la recompensa de los demás días",
+  reset: "Volver a la recompensa de los demás días",
+  icon: "Icono",
+  iconHint: "Se muestra en el menú del calendario: ponle el nombre de la recompensa.",
+  actions: "Acciones",
+  actionsHint: "Se ejecutan al reclamar el día: give_item, give_money, un comando… ({streak}, {cycle_day}, {cycle_length}).",
+  steps: "{{count}} paso(s)",
+  noActions: "ninguna acción",
+  outsideTitle: "Días fuera del ciclo",
+  outsideHint: "El plugin rechaza el archivo mientras estos días estén en la lista: alarga el ciclo o quítalos.",
+  remove: "Quitar el día {{day}}",
+  pickTitle: "Nada seleccionado",
+  pick: "Haz clic en un día, en «Los demás días» o en un hito: su recompensa se abre aquí.",
+  milestonesTitle: "Hitos de racha",
+  milestonesHint: "Bonificaciones además de la recompensa del día, cuando la racha las alcanza. Una interrupción las reinicia.",
+  milestonesNone: "Todavía no hay hitos.",
+  milestoneAddAt: "+ Una vez por racha",
+  milestoneAddEvery: "+ Una y otra vez",
+  milestoneAt: "A los {{at}} días",
+  milestoneEvery: "Cada {{every}} días",
+  milestoneEveryFrom: "Cada {{every}} días desde {{from}}",
+  milestoneInvalid: "Ni at ni every: el plugin rechaza el archivo",
+  milestoneNoRepeat: "Ningún hito se repite: pasado el último, un jugador gana más rompiendo su racha que continuándola. Termina con un hito «una y otra vez».",
+  milestoneKind: "Se da",
+  milestoneOnce: "Una vez por racha",
+  milestoneRepeat: "Una y otra vez",
+  milestoneAtLabel: "Con una racha de",
+  milestoneEveryLabel: "Cada (días de racha)",
+  milestoneFromLabel: "Desde la racha",
+  milestoneFromHint: "La primera racha que lo da. Vacío: igual que «cada».",
+  milestoneIconHint: "Se muestra en el menú de hitos: ponle el nombre de la bonificación.",
+  milestoneActionsHint: "Se ejecutan al reclamar el día que lo alcanza ({streak}, {cycle_day}, {cycle_length}).",
+  milestoneRemove: "Quitar este hito",
+  milestoneNext: "Próximos desde el día 1: {{list}}"
+}, We = {
+  cycleLength: "Długość cyklu",
+  cycleHint: "Liczba dni, po której nagrody znów zaczynają się od dnia 1. Seria trwa dalej.",
+  days: "Dni: {{count}}",
+  legendTitle: "Legenda",
+  legendOwn: "Własna nagroda",
+  legendDefault: "Nagroda pozostałych dni",
+  defaultTitle: "Pozostałe dni",
+  defaultHint: "Co daje dzień bez własnej nagrody.",
+  defaultNone: "Brak: w te dni nie ma nagrody.",
+  defaultAdd: "Dodaj nagrodę dla pozostałych dni",
+  defaultRemove: "Brak nagrody w pozostałe dni",
+  day: "Dzień {{day}}",
+  ownHint: "Własna nagroda zamiast nagrody pozostałych dni.",
+  ownStackHint: "Własna nagroda, wypłacana oprócz nagrody pozostałych dni.",
+  stackLabel: "Z nagrodą pozostałych dni",
+  stackFollow: "Domyślnie ({{mode}})",
+  stackReplace: "Zastępuje ją",
+  stackAdd: "Dodaje się do niej",
+  stackAllLabel: "Dzień z własną nagrodą",
+  stackAllHint: "Zastępuje tę nagrodę albo wypłaca ją też (najpierw tę). Każdy dzień może ustalić inaczej.",
+  stackBadge: "Wypłaca też nagrodę pozostałych dni",
+  legendStack: "Wypłaca też nagrodę pozostałych dni",
+  inheritHint: "Ten dzień wypłaca nagrodę pozostałych dni.",
+  customize: "Daj temu dniowi własną nagrodę",
+  editDefault: "Edytuj nagrodę pozostałych dni",
+  reset: "Wróć do nagrody pozostałych dni",
+  icon: "Ikona",
+  iconHint: "Widoczna w menu kalendarza: nazwij ją od nagrody.",
+  actions: "Akcje",
+  actionsHint: "Uruchamiane przy odbiorze dnia: give_item, give_money, komenda… ({streak}, {cycle_day}, {cycle_length}).",
+  steps: "Kroki: {{count}}",
+  noActions: "brak akcji",
+  outsideTitle: "Dni poza cyklem",
+  outsideHint: "Plugin odrzuca plik, dopóki te dni są na liście: wydłuż cykl albo je usuń.",
+  remove: "Usuń dzień {{day}}",
+  pickTitle: "Nic nie wybrano",
+  pick: "Kliknij dzień, „Pozostałe dni” albo próg: jego nagroda otworzy się tutaj.",
+  milestonesTitle: "Progi serii",
+  milestonesHint: "Bonusy oprócz nagrody dnia, gdy seria je osiągnie. Przerwa zaczyna je od nowa.",
+  milestonesNone: "Brak progów.",
+  milestoneAddAt: "+ Raz na serię",
+  milestoneAddEvery: "+ Raz za razem",
+  milestoneAt: "Po {{at}} dniach",
+  milestoneEvery: "Co {{every}} dni",
+  milestoneEveryFrom: "Co {{every}} dni od {{from}}",
+  milestoneInvalid: "Ani at, ani every: plugin odrzuca plik",
+  milestoneNoRepeat: "Żaden próg się nie powtarza: po ostatnim gracz zyskuje więcej, przerywając serię, niż ją kontynuując. Zakończ progiem „raz za razem”.",
+  milestoneKind: "Wypłacany",
+  milestoneOnce: "Raz na serię",
+  milestoneRepeat: "Raz za razem",
+  milestoneAtLabel: "Przy serii",
+  milestoneEveryLabel: "Co (dni serii)",
+  milestoneFromLabel: "Od serii",
+  milestoneFromHint: "Pierwsza seria, przy której jest wypłacany. Puste: tak samo jak „co”.",
+  milestoneIconHint: "Widoczna w menu progów: nazwij ją od bonusu.",
+  milestoneActionsHint: "Uruchamiane przy odbiorze dnia, który go osiąga ({streak}, {cycle_day}, {cycle_length}).",
+  milestoneRemove: "Usuń ten próg",
+  milestoneNext: "Następne od dnia 1: {{list}}"
+}, Ve = {
+  cycleLength: "Duração do ciclo",
+  cycleHint: "Dias até as recompensas recomeçarem no dia 1. A sequência continua.",
+  days: "{{count}} dias",
+  legendTitle: "Legenda",
+  legendOwn: "Recompensa própria",
+  legendDefault: "Recompensa dos outros dias",
+  defaultTitle: "Os outros dias",
+  defaultHint: "O que um dia sem recompensa própria dá.",
+  defaultNone: "Nenhuma: sem recompensa nesses dias.",
+  defaultAdd: "Adicionar uma recompensa para os outros dias",
+  defaultRemove: "Sem recompensa nos outros dias",
+  day: "Dia {{day}}",
+  ownHint: "Recompensa própria, no lugar da dos outros dias.",
+  ownStackHint: "Recompensa própria, dada além da dos outros dias.",
+  stackLabel: "Com a recompensa dos outros dias",
+  stackFollow: "Padrão ({{mode}})",
+  stackReplace: "Substitui",
+  stackAdd: "Soma",
+  stackAllLabel: "Um dia com recompensa própria",
+  stackAllHint: "Substitui esta recompensa ou dá ela também (esta primeiro). Cada dia pode decidir diferente.",
+  stackBadge: "Também dá a recompensa dos outros dias",
+  legendStack: "Também dá a recompensa dos outros dias",
+  inheritHint: "Este dia dá a recompensa dos outros dias.",
+  customize: "Dar a este dia uma recompensa própria",
+  editDefault: "Editar a recompensa dos outros dias",
+  reset: "Voltar à recompensa dos outros dias",
+  icon: "Ícone",
+  iconHint: "Mostrado no menu do calendário: dê a ele o nome da recompensa.",
+  actions: "Ações",
+  actionsHint: "Executadas quando o dia é resgatado: give_item, give_money, um comando… ({streak}, {cycle_day}, {cycle_length}).",
+  steps: "{{count}} etapa(s)",
+  noActions: "nenhuma ação",
+  outsideTitle: "Dias fora do ciclo",
+  outsideHint: "O plugin recusa o arquivo enquanto esses dias estiverem listados: aumente o ciclo ou remova-os.",
+  remove: "Remover o dia {{day}}",
+  pickTitle: "Nada selecionado",
+  pick: 'Clique em um dia, em "Os outros dias" ou em um marco: a recompensa dele abre aqui.',
+  milestonesTitle: "Marcos de sequência",
+  milestonesHint: "Bônus além da recompensa do dia, quando a sequência chega a eles. Uma quebra os recomeça.",
+  milestonesNone: "Nenhum marco ainda.",
+  milestoneAddAt: "+ Uma vez por sequência",
+  milestoneAddEvery: "+ De novo e de novo",
+  milestoneAt: "Aos {{at}} dias",
+  milestoneEvery: "A cada {{every}} dias",
+  milestoneEveryFrom: "A cada {{every}} dias a partir de {{from}}",
+  milestoneInvalid: "Nem at nem every: o plugin recusa o arquivo",
+  milestoneNoRepeat: 'Nenhum marco se repete: depois do último, o jogador ganha mais quebrando a sequência do que continuando. Termine com um marco "de novo e de novo".',
+  milestoneKind: "Dado",
+  milestoneOnce: "Uma vez por sequência",
+  milestoneRepeat: "De novo e de novo",
+  milestoneAtLabel: "Na sequência",
+  milestoneEveryLabel: "A cada (dias de sequência)",
+  milestoneFromLabel: "A partir da sequência",
+  milestoneFromHint: 'A primeira sequência que ele paga. Vazio: igual ao "a cada".',
+  milestoneIconHint: "Mostrado no menu de marcos: dê a ele o nome do bônus.",
+  milestoneActionsHint: "Executadas com o resgate do dia que o alcança ({streak}, {cycle_day}, {cycle_length}).",
+  milestoneRemove: "Remover este marco",
+  milestoneNext: "Próximos a partir do dia 1: {{list}}"
+}, Ye = {
+  cycleLength: "Длина цикла",
+  cycleHint: "Сколько дней до того, как награды снова начнутся с 1-го дня. Серия продолжается.",
+  days: "Дней: {{count}}",
+  legendTitle: "Обозначения",
+  legendOwn: "Своя награда",
+  legendDefault: "Награда остальных дней",
+  defaultTitle: "Остальные дни",
+  defaultHint: "Что даёт день без своей награды.",
+  defaultNone: "Ничего: в эти дни награды нет.",
+  defaultAdd: "Добавить награду для остальных дней",
+  defaultRemove: "Без награды в остальные дни",
+  day: "День {{day}}",
+  ownHint: "Своя награда вместо награды остальных дней.",
+  ownStackHint: "Своя награда в дополнение к награде остальных дней.",
+  stackLabel: "С наградой остальных дней",
+  stackFollow: "По умолчанию ({{mode}})",
+  stackReplace: "Заменяет её",
+  stackAdd: "Добавляется к ней",
+  stackAllLabel: "День со своей наградой",
+  stackAllHint: "Заменяет эту награду или выдаёт её тоже (сначала эту). Каждый день может решить иначе.",
+  stackBadge: "Выдаёт и награду остальных дней",
+  legendStack: "Выдаёт и награду остальных дней",
+  inheritHint: "Этот день выдаёт награду остальных дней.",
+  customize: "Дать этому дню свою награду",
+  editDefault: "Изменить награду остальных дней",
+  reset: "Вернуть награду остальных дней",
+  icon: "Иконка",
+  iconHint: "Показывается в меню календаря: назови её по награде.",
+  actions: "Действия",
+  actionsHint: "Выполняются, когда день забирают: give_item, give_money, команда… ({streak}, {cycle_day}, {cycle_length}).",
+  steps: "Шагов: {{count}}",
+  noActions: "нет действий",
+  outsideTitle: "Дни за пределами цикла",
+  outsideHint: "Плагин отклоняет файл, пока эти дни в списке: удлини цикл или удали их.",
+  remove: "Удалить день {{day}}",
+  pickTitle: "Ничего не выбрано",
+  pick: "Нажми на день, на «Остальные дни» или на рубеж: его награда откроется здесь.",
+  milestonesTitle: "Рубежи серии",
+  milestonesHint: "Бонусы сверх награды дня, когда серия их достигает. Перерыв начинает их заново.",
+  milestonesNone: "Рубежей пока нет.",
+  milestoneAddAt: "+ Один раз за серию",
+  milestoneAddEvery: "+ Снова и снова",
+  milestoneAt: "На {{at}}-й день",
+  milestoneEvery: "Каждые {{every}} дн.",
+  milestoneEveryFrom: "Каждые {{every}} дн., начиная с {{from}}",
+  milestoneInvalid: "Нет ни at, ни every: плагин отклоняет файл",
+  milestoneNoRepeat: "Ни один рубеж не повторяется: после последнего игроку выгоднее прервать серию, чем продолжать. Заверши рубежом «снова и снова».",
+  milestoneKind: "Выдаётся",
+  milestoneOnce: "Один раз за серию",
+  milestoneRepeat: "Снова и снова",
+  milestoneAtLabel: "При серии",
+  milestoneEveryLabel: "Каждые (дней серии)",
+  milestoneFromLabel: "Начиная с серии",
+  milestoneFromHint: "Первая серия, на которой он выдаётся. Пусто: то же, что «каждые».",
+  milestoneIconHint: "Показывается в меню рубежей: назови её по бонусу.",
+  milestoneActionsHint: "Выполняются, когда забирают день, достигающий его ({streak}, {cycle_day}, {cycle_length}).",
+  milestoneRemove: "Удалить этот рубеж",
+  milestoneNext: "Следующие с 1-го дня: {{list}}"
+}, Ze = {
   cycleLength: "Cycle length",
   cycleHint: "Days before the rewards start again at day 1. The streak goes on.",
   days: "{{count}} days",
@@ -362,7 +657,7 @@ const Ke = {
   milestoneActionsHint: "Run with the claim of the day that reaches it ({streak}, {cycle_day}, {cycle_length}).",
   milestoneRemove: "Remove this milestone",
   milestoneNext: "Next ones from day 1: {{list}}"
-}, We = {
+}, Je = {
   cycleLength: "Longueur du cycle",
   cycleHint: "Jours avant que les récompenses reprennent au jour 1. Le streak continue.",
   days: "{{count}} jours",
@@ -421,59 +716,59 @@ const Ke = {
   milestoneActionsHint: "Exécutées avec la réclamation du jour qui l'atteint ({streak}, {cycle_day}, {cycle_length}).",
   milestoneRemove: "Supprimer ce palier",
   milestoneNext: "Les prochains depuis le jour 1 : {{list}}"
-}, w = se({ en: Ke, fr: We });
-function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
-  const a = w(), l = y(t) ?? {}, o = he(l), r = ge(l), f = y(l.default_day), [m, u] = me(null), c = B(e), h = (p) => c ? J(c, p, ce(c)[0] ?? "en") : "", g = (p, v) => n(["days"], be(l, p, v)), b = X(l), x = (p) => n(["milestones"], p.length > 0 ? p : void 0), N = (p) => {
-    x([...b, p]), u({ milestone: b.length });
-  }, L = typeof m == "object" && m !== null ? m.milestone : -1;
+}, w = se({ en: Ze, fr: Je, es: Ke, pt: Ve, de: $e, ru: Ye, pl: We });
+function Ge({ projectId: e, value: t, set: a, readOnly: i }) {
+  const n = w(), o = f(t) ?? {}, r = ge(o), l = he(o), y = f(o.default_day), [m, u] = me(null), c = V(e), g = (p) => c ? Y(c, p, ce(c)[0] ?? "en") : "", h = (p, v) => a(["days"], be(o, p, v)), b = G(o), k = (p) => a(["milestones"], p.length > 0 ? p : void 0), x = (p) => {
+    k([...b, p]), u({ milestone: b.length });
+  }, R = typeof m == "object" && m !== null ? m.milestone : -1;
   return /* @__PURE__ */ d("div", { className: "daily-rewards", children: [
     /* @__PURE__ */ d("div", { className: "daily-toolbar", children: [
       /* @__PURE__ */ d("label", { className: "daily-cycle", children: [
-        /* @__PURE__ */ s("span", { className: "field-label", children: a("cycleLength") }),
+        /* @__PURE__ */ s("span", { className: "field-label", children: n("cycleLength") }),
         /* @__PURE__ */ s(
           "input",
           {
             className: "input daily-cycle-input",
             type: "number",
             min: 1,
-            value: R(l),
+            value: D(o),
             disabled: i,
             onChange: (p) => {
               const v = Number.parseInt(p.target.value, 10);
-              Number.isInteger(v) && v >= 1 && n(["cycle_length"], v);
+              Number.isInteger(v) && v >= 1 && a(["cycle_length"], v);
             }
           }
         ),
-        /* @__PURE__ */ s("span", { className: "daily-faint", children: a("cycleHint") })
+        /* @__PURE__ */ s("span", { className: "daily-faint", children: n("cycleHint") })
       ] }),
-      /* @__PURE__ */ d("div", { className: "daily-legend", role: "note", "aria-label": a("legendTitle"), children: [
-        /* @__PURE__ */ s("span", { className: "daily-legend-title", children: a("legendTitle") }),
+      /* @__PURE__ */ d("div", { className: "daily-legend", role: "note", "aria-label": n("legendTitle"), children: [
+        /* @__PURE__ */ s("span", { className: "daily-legend-title", children: n("legendTitle") }),
         /* @__PURE__ */ d("span", { className: "daily-legend-item", children: [
           /* @__PURE__ */ s("span", { className: "daily-legend-swatch is-own", "aria-hidden": "true" }),
-          a("legendOwn")
+          n("legendOwn")
         ] }),
         /* @__PURE__ */ d("span", { className: "daily-legend-item", children: [
           /* @__PURE__ */ s("span", { className: "daily-legend-swatch is-default", "aria-hidden": "true" }),
-          a("legendDefault")
+          n("legendDefault")
         ] }),
-        o.some((p) => p.stacks) && /* @__PURE__ */ d("span", { className: "daily-legend-item", children: [
+        r.some((p) => p.stacks) && /* @__PURE__ */ d("span", { className: "daily-legend-item", children: [
           /* @__PURE__ */ s("span", { className: "daily-legend-swatch is-own", "aria-hidden": "true", children: /* @__PURE__ */ s("span", { className: "daily-legend-plus", children: "+" }) }),
-          a("legendStack")
+          n("legendStack")
         ] })
       ] })
     ] }),
-    r.length > 0 && /* @__PURE__ */ d("div", { className: "daily-outside", role: "alert", children: [
-      /* @__PURE__ */ s("strong", { children: a("outsideTitle") }),
-      /* @__PURE__ */ s("span", { children: a("outsideHint") }),
-      /* @__PURE__ */ s("div", { className: "daily-outside-days", children: r.map((p) => /* @__PURE__ */ d(
+    l.length > 0 && /* @__PURE__ */ d("div", { className: "daily-outside", role: "alert", children: [
+      /* @__PURE__ */ s("strong", { children: n("outsideTitle") }),
+      /* @__PURE__ */ s("span", { children: n("outsideHint") }),
+      /* @__PURE__ */ s("div", { className: "daily-outside-days", children: l.map((p) => /* @__PURE__ */ d(
         "button",
         {
           type: "button",
           className: "chip",
           disabled: i,
-          onClick: () => g(p, void 0),
+          onClick: () => h(p, void 0),
           children: [
-            a("remove", { day: p }),
+            n("remove", { day: p }),
             " ×"
           ]
         },
@@ -489,16 +784,16 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
             className: `daily-default${m === "default" ? " is-selected" : ""}`,
             onClick: () => u("default"),
             children: [
-              /* @__PURE__ */ s(C, { reward: f }),
+              /* @__PURE__ */ s(E, { reward: y }),
               /* @__PURE__ */ d("span", { className: "daily-default-text", children: [
-                /* @__PURE__ */ s("span", { className: "daily-default-title", children: a("defaultTitle") }),
-                /* @__PURE__ */ s("span", { className: "daily-faint", children: a(f ? "defaultHint" : "defaultNone") })
+                /* @__PURE__ */ s("span", { className: "daily-default-title", children: n("defaultTitle") }),
+                /* @__PURE__ */ s("span", { className: "daily-faint", children: n(y ? "defaultHint" : "defaultNone") })
               ] })
             ]
           }
         ),
-        /* @__PURE__ */ s("div", { className: "daily-grid", style: { gridTemplateColumns: `repeat(${fe}, minmax(0, 1fr))` }, children: o.map((p) => /* @__PURE__ */ s(
-          Je,
+        /* @__PURE__ */ s("div", { className: "daily-grid", style: { gridTemplateColumns: `repeat(${ye}, minmax(0, 1fr))` }, children: r.map((p) => /* @__PURE__ */ s(
+          Xe,
           {
             cell: p,
             projectId: e,
@@ -508,53 +803,53 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
           p.day
         )) }),
         /* @__PURE__ */ s(
-          Ge,
+          tt,
           {
-            rewards: l,
+            rewards: o,
             entries: b,
             projectId: e,
-            selected: L,
+            selected: R,
             readOnly: i,
             onSelect: (p) => u({ milestone: p }),
-            onAdd: N
+            onAdd: x
           }
         )
       ] }),
       /* @__PURE__ */ s("aside", { className: `daily-panel${m === null ? " is-empty" : ""}`, children: m === null ? /* @__PURE__ */ d("div", { className: "daily-panel-empty", children: [
-        /* @__PURE__ */ s("span", { className: "daily-panel-empty-title", children: a("pickTitle") }),
-        /* @__PURE__ */ s("span", { className: "daily-faint", children: a("pick") })
+        /* @__PURE__ */ s("span", { className: "daily-panel-empty-title", children: n("pickTitle") }),
+        /* @__PURE__ */ s("span", { className: "daily-faint", children: n("pick") })
       ] }) : typeof m == "object" ? b[m.milestone] ? /* @__PURE__ */ s(
-        Qe,
+        nt,
         {
           projectId: e,
           entry: b[m.milestone],
           readOnly: i,
-          onChange: (p) => x(b.map((v, ie) => ie === m.milestone ? p : v)),
+          onChange: (p) => k(b.map((v, ie) => ie === m.milestone ? p : v)),
           onRemove: () => {
-            x(b.filter((p, v) => v !== m.milestone)), u(null);
+            k(b.filter((p, v) => v !== m.milestone)), u(null);
           }
         }
-      ) : /* @__PURE__ */ s("p", { className: "daily-faint", children: a("pick") }) : m === "default" ? /* @__PURE__ */ s(j, { title: a("defaultTitle"), hint: a(f ? "defaultHint" : "defaultNone"), children: f ? /* @__PURE__ */ d(V, { children: [
+      ) : /* @__PURE__ */ s("p", { className: "daily-faint", children: n("pick") }) : m === "default" ? /* @__PURE__ */ s(S, { title: n("defaultTitle"), hint: n(y ? "defaultHint" : "defaultNone"), children: y ? /* @__PURE__ */ d(Z, { children: [
         /* @__PURE__ */ s(
-          P,
+          U,
           {
             projectId: e,
-            reward: f,
+            reward: y,
             readOnly: i,
-            onChange: (p, v) => n(["default_day", ...p], v)
+            onChange: (p, v) => a(["default_day", ...p], v)
           }
         ),
         /* @__PURE__ */ s("div", { className: "daily-fields", children: /* @__PURE__ */ d("div", { children: [
-          /* @__PURE__ */ s("div", { className: "field-label", children: a("stackAllLabel") }),
-          /* @__PURE__ */ s("div", { className: "daily-faint", children: a("stackAllHint") }),
+          /* @__PURE__ */ s("div", { className: "field-label", children: n("stackAllLabel") }),
+          /* @__PURE__ */ s("div", { className: "daily-faint", children: n("stackAllHint") }),
           /* @__PURE__ */ s("div", { className: "daily-milestone-kind", children: [!1, !0].map((p) => /* @__PURE__ */ s(
             "button",
             {
               type: "button",
-              className: `chip${F(l) === p ? " is-active" : ""}`,
+              className: `chip${M(o) === p ? " is-active" : ""}`,
               disabled: i,
-              onClick: () => n(["with_default_day"], p),
-              children: a(p ? "stackAdd" : "stackReplace")
+              onClick: () => a(["with_default_day"], p),
+              children: n(p ? "stackAdd" : "stackReplace")
             },
             String(p)
           )) })
@@ -565,8 +860,8 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
             type: "button",
             className: "btn btn-ghost btn-sm",
             disabled: i,
-            onClick: () => n(["default_day"], void 0),
-            children: a("defaultRemove")
+            onClick: () => a(["default_day"], void 0),
+            children: n("defaultRemove")
           }
         )
       ] }) : /* @__PURE__ */ s(
@@ -575,176 +870,176 @@ function Ye({ projectId: e, value: t, set: n, readOnly: i }) {
           type: "button",
           className: "btn btn-sm",
           disabled: i,
-          onClick: () => n(["default_day"], { icon: { material: "BREAD" }, actions: [] }),
-          children: a("defaultAdd")
+          onClick: () => a(["default_day"], { icon: { material: "BREAD" }, actions: [] }),
+          children: n("defaultAdd")
         }
       ) }) : /* @__PURE__ */ s(
-        Ve,
+        et,
         {
           day: m,
           projectId: e,
-          own: S(l).get(m),
-          fallback: f,
-          stacksAll: F(l),
-          stacks: G(l, S(l).get(m) ?? {}),
+          own: _(o).get(m),
+          fallback: y,
+          stacksAll: M(o),
+          stacks: J(o, _(o).get(m) ?? {}),
           readOnly: i,
-          onCustomize: () => g(m, _e(f, h) ?? { icon: { material: "CHEST" }, actions: [] }),
-          onReset: () => g(m, void 0),
-          onChange: (p, v) => n(["days", Be(l, m), ...p], v),
+          onCustomize: () => h(m, Ae(y, g) ?? { icon: { material: "CHEST" }, actions: [] }),
+          onReset: () => h(m, void 0),
+          onChange: (p, v) => a(["days", Qe(o, m), ...p], v),
           onEditDefault: () => u("default")
         }
       ) })
     ] })
   ] });
 }
-function Be(e, t) {
-  return Object.keys(y(e.days) ?? {}).find((n) => Number(n) === t) ?? String(t);
+function Qe(e, t) {
+  return Object.keys(f(e.days) ?? {}).find((a) => Number(a) === t) ?? String(t);
 }
-function Je({
+function Xe({
   cell: e,
   projectId: t,
-  selected: n,
+  selected: a,
   onSelect: i
 }) {
-  const a = w(), l = z(t, e.reward?.icon), o = ["daily-cell", e.own ? "is-own" : "is-default", n ? "is-selected" : ""];
-  return /* @__PURE__ */ d("button", { type: "button", className: o.join(" "), onClick: i, title: a("day", { day: e.day }), children: [
+  const n = w(), o = O(t, e.reward?.icon), r = ["daily-cell", e.own ? "is-own" : "is-default", a ? "is-selected" : ""];
+  return /* @__PURE__ */ d("button", { type: "button", className: r.join(" "), onClick: i, title: n("day", { day: e.day }), children: [
     /* @__PURE__ */ s("span", { className: "daily-cell-day", children: e.day }),
-    e.stacks && /* @__PURE__ */ s("span", { className: "daily-cell-stack", title: a("stackBadge"), "aria-label": a("stackBadge"), children: "+" }),
-    /* @__PURE__ */ s(C, { reward: e.reward }),
-    e.own && l && /* @__PURE__ */ s("span", { className: "daily-cell-title", children: /* @__PURE__ */ s(O, { source: l, maxLines: 2, align: "center", scale: 1 }) })
+    e.stacks && /* @__PURE__ */ s("span", { className: "daily-cell-stack", title: n("stackBadge"), "aria-label": n("stackBadge"), children: "+" }),
+    /* @__PURE__ */ s(E, { reward: e.reward }),
+    e.own && o && /* @__PURE__ */ s("span", { className: "daily-cell-title", children: /* @__PURE__ */ s(F, { source: o, maxLines: 2, align: "center", scale: 1 }) })
   ] });
 }
-function C({ reward: e }) {
-  const t = e?.icon, n = xe(t), i = le(n), a = we(t);
+function E({ reward: e }) {
+  const t = e?.icon, a = ke(t), i = oe(a), n = we(t);
   return /* @__PURE__ */ d("span", { className: "daily-slot", children: [
-    i ? /* @__PURE__ */ s("img", { src: i, alt: n, draggable: !1 }) : /* @__PURE__ */ s("span", { className: "daily-slot-name", children: n ? n.slice(0, 3) : "—" }),
-    a > 1 && /* @__PURE__ */ s("span", { className: "daily-slot-count", children: a })
+    i ? /* @__PURE__ */ s("img", { src: i, alt: a, draggable: !1 }) : /* @__PURE__ */ s("span", { className: "daily-slot-name", children: a ? a.slice(0, 3) : "—" }),
+    n > 1 && /* @__PURE__ */ s("span", { className: "daily-slot-count", children: n })
   ] });
 }
-function z(e, t) {
-  const n = B(e), i = de();
-  return ke(t, i, (a) => n ? J(n, a, i) : "");
+function O(e, t) {
+  const a = V(e), i = de();
+  return Ne(t, i, (n) => a ? Y(a, n, i) : "");
 }
-function j({ title: e, hint: t, children: n }) {
+function S({ title: e, hint: t, children: a }) {
   return /* @__PURE__ */ d("div", { className: "daily-panel-body", children: [
     /* @__PURE__ */ d("div", { children: [
       /* @__PURE__ */ s("div", { className: "daily-panel-title", children: e }),
       /* @__PURE__ */ s("div", { className: "daily-faint", children: t })
     ] }),
-    n
+    a
   ] });
 }
-function Ve({
+function et({
   day: e,
   projectId: t,
-  own: n,
+  own: a,
   fallback: i,
-  stacksAll: a,
-  stacks: l,
-  readOnly: o,
-  onCustomize: r,
-  onReset: f,
+  stacksAll: n,
+  stacks: o,
+  readOnly: r,
+  onCustomize: l,
+  onReset: y,
   onChange: m,
   onEditDefault: u
 }) {
-  const c = w(), h = z(t, (n ?? i)?.icon);
-  if (!n) {
-    const g = Ne(i);
-    return /* @__PURE__ */ d(j, { title: c("day", { day: e }), hint: c("inheritHint"), children: [
+  const c = w(), g = O(t, (a ?? i)?.icon);
+  if (!a) {
+    const h = xe(i);
+    return /* @__PURE__ */ d(S, { title: c("day", { day: e }), hint: c("inheritHint"), children: [
       /* @__PURE__ */ d("div", { className: "daily-inherited", children: [
-        /* @__PURE__ */ s(C, { reward: i }),
+        /* @__PURE__ */ s(E, { reward: i }),
         /* @__PURE__ */ d("span", { className: "daily-inherited-text", children: [
-          h ? /* @__PURE__ */ s(O, { source: h, scale: 1 }) : /* @__PURE__ */ s("span", { className: "daily-faint", children: c("defaultNone") }),
-          /* @__PURE__ */ s("span", { className: "daily-faint", children: g > 0 ? c("steps", { count: g }) : c("noActions") })
+          g ? /* @__PURE__ */ s(F, { source: g, scale: 1 }) : /* @__PURE__ */ s("span", { className: "daily-faint", children: c("defaultNone") }),
+          /* @__PURE__ */ s("span", { className: "daily-faint", children: h > 0 ? c("steps", { count: h }) : c("noActions") })
         ] })
       ] }),
-      /* @__PURE__ */ s("button", { type: "button", className: "btn btn-sm", disabled: o, onClick: r, children: c("customize") }),
+      /* @__PURE__ */ s("button", { type: "button", className: "btn btn-sm", disabled: r, onClick: l, children: c("customize") }),
       /* @__PURE__ */ s("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: u, children: c("editDefault") })
     ] });
   }
-  return /* @__PURE__ */ d(j, { title: c("day", { day: e }), hint: c(i && l ? "ownStackHint" : "ownHint"), children: [
-    /* @__PURE__ */ s(P, { projectId: t, reward: n, readOnly: o, onChange: m }),
-    i && /* @__PURE__ */ s("fieldset", { className: "daily-fields", disabled: o, children: /* @__PURE__ */ d("div", { children: [
+  return /* @__PURE__ */ d(S, { title: c("day", { day: e }), hint: c(i && o ? "ownStackHint" : "ownHint"), children: [
+    /* @__PURE__ */ s(U, { projectId: t, reward: a, readOnly: r, onChange: m }),
+    i && /* @__PURE__ */ s("fieldset", { className: "daily-fields", disabled: r, children: /* @__PURE__ */ d("div", { children: [
       /* @__PURE__ */ s("div", { className: "field-label", children: c("stackLabel") }),
-      /* @__PURE__ */ s("div", { className: "daily-milestone-kind", children: [void 0, !1, !0].map((g) => /* @__PURE__ */ s(
+      /* @__PURE__ */ s("div", { className: "daily-milestone-kind", children: [void 0, !1, !0].map((h) => /* @__PURE__ */ s(
         "button",
         {
           type: "button",
-          className: `chip${n.with_default_day === g ? " is-active" : ""}`,
-          onClick: () => m(["with_default_day"], g),
-          children: g === void 0 ? c("stackFollow", { mode: c(a ? "stackAdd" : "stackReplace") }) : c(g ? "stackAdd" : "stackReplace")
+          className: `chip${a.with_default_day === h ? " is-active" : ""}`,
+          onClick: () => m(["with_default_day"], h),
+          children: h === void 0 ? c("stackFollow", { mode: c(n ? "stackAdd" : "stackReplace") }) : c(h ? "stackAdd" : "stackReplace")
         },
-        String(g)
+        String(h)
       )) })
     ] }) }),
-    /* @__PURE__ */ s("button", { type: "button", className: "btn btn-ghost btn-sm", disabled: o, onClick: f, children: c("reset") })
+    /* @__PURE__ */ s("button", { type: "button", className: "btn btn-ghost btn-sm", disabled: r, onClick: y, children: c("reset") })
   ] });
 }
-function P({
+function U({
   projectId: e,
   reward: t,
-  readOnly: n,
+  readOnly: a,
   iconHint: i,
-  actionsHint: a,
-  onChange: l
+  actionsHint: n,
+  onChange: o
 }) {
-  const o = w();
-  return /* @__PURE__ */ d("fieldset", { className: "daily-fields", disabled: n, children: [
+  const r = w();
+  return /* @__PURE__ */ d("fieldset", { className: "daily-fields", disabled: a, children: [
     /* @__PURE__ */ d("div", { children: [
-      /* @__PURE__ */ s("div", { className: "field-label", children: o("icon") }),
-      /* @__PURE__ */ s("div", { className: "daily-faint", children: i ?? o("iconHint") }),
-      /* @__PURE__ */ s(re, { projectId: e, value: t.icon, onChange: (r) => l(["icon"], r) })
+      /* @__PURE__ */ s("div", { className: "field-label", children: r("icon") }),
+      /* @__PURE__ */ s("div", { className: "daily-faint", children: i ?? r("iconHint") }),
+      /* @__PURE__ */ s(le, { projectId: e, value: t.icon, onChange: (l) => o(["icon"], l) })
     ] }),
     /* @__PURE__ */ d("div", { children: [
-      /* @__PURE__ */ s("div", { className: "field-label", children: o("actions") }),
-      /* @__PURE__ */ s("div", { className: "daily-faint", children: a ?? o("actionsHint") }),
+      /* @__PURE__ */ s("div", { className: "field-label", children: r("actions") }),
+      /* @__PURE__ */ s("div", { className: "daily-faint", children: n ?? r("actionsHint") }),
       /* @__PURE__ */ s(
-        oe,
+        re,
         {
           projectId: e,
           value: Array.isArray(t.actions) ? t.actions : [],
-          onChange: (r) => l(["actions"], r)
+          onChange: (l) => o(["actions"], l)
         }
       )
     ] })
   ] });
 }
-function Ge({
+function tt({
   rewards: e,
   entries: t,
-  projectId: n,
+  projectId: a,
   selected: i,
-  readOnly: a,
-  onSelect: l,
-  onAdd: o
+  readOnly: n,
+  onSelect: o,
+  onAdd: r
 }) {
-  const r = w(), f = _(e), m = U(f, 1, 8).map((u) => u.streak);
+  const l = w(), y = A(e), m = B(y, 1, 8).map((u) => u.streak);
   return /* @__PURE__ */ d("section", { className: "daily-milestones", children: [
     /* @__PURE__ */ d("div", { children: [
-      /* @__PURE__ */ s("div", { className: "daily-panel-title", children: r("milestonesTitle") }),
-      /* @__PURE__ */ s("div", { className: "daily-faint", children: r("milestonesHint") })
+      /* @__PURE__ */ s("div", { className: "daily-panel-title", children: l("milestonesTitle") }),
+      /* @__PURE__ */ s("div", { className: "daily-faint", children: l("milestonesHint") })
     ] }),
-    Se(f) && /* @__PURE__ */ s("div", { className: "daily-outside", role: "alert", children: r("milestoneNoRepeat") }),
-    t.length === 0 ? /* @__PURE__ */ s("span", { className: "daily-faint", children: r("milestonesNone") }) : /* @__PURE__ */ s("div", { className: "daily-milestone-list", children: t.map((u, c) => /* @__PURE__ */ s(
-      Xe,
+    _e(y) && /* @__PURE__ */ s("div", { className: "daily-outside", role: "alert", children: l("milestoneNoRepeat") }),
+    t.length === 0 ? /* @__PURE__ */ s("span", { className: "daily-faint", children: l("milestonesNone") }) : /* @__PURE__ */ s("div", { className: "daily-milestone-list", children: t.map((u, c) => /* @__PURE__ */ s(
+      at,
       {
         entry: u,
-        projectId: n,
+        projectId: a,
         selected: i === c,
-        onSelect: () => l(c)
+        onSelect: () => o(c)
       },
       c
     )) }),
-    m.length > 0 && /* @__PURE__ */ s("span", { className: "daily-faint", children: r("milestoneNext", { list: m.join(", ") }) }),
+    m.length > 0 && /* @__PURE__ */ s("span", { className: "daily-faint", children: l("milestoneNext", { list: m.join(", ") }) }),
     /* @__PURE__ */ d("div", { className: "daily-milestone-add", children: [
       /* @__PURE__ */ s(
         "button",
         {
           type: "button",
           className: "btn btn-sm",
-          disabled: a,
-          onClick: () => o({ at: 30, icon: { material: "NETHER_STAR" }, actions: [] }),
-          children: r("milestoneAddAt")
+          disabled: n,
+          onClick: () => r({ at: 30, icon: { material: "NETHER_STAR" }, actions: [] }),
+          children: l("milestoneAddAt")
         }
       ),
       /* @__PURE__ */ s(
@@ -752,64 +1047,64 @@ function Ge({
         {
           type: "button",
           className: "btn btn-sm",
-          disabled: a,
-          onClick: () => o({ every: 50, icon: { material: "NETHER_STAR" }, actions: [] }),
-          children: r("milestoneAddEvery")
+          disabled: n,
+          onClick: () => r({ every: 50, icon: { material: "NETHER_STAR" }, actions: [] }),
+          children: l("milestoneAddEvery")
         }
       )
     ] })
   ] });
 }
-function Xe({
+function at({
   entry: e,
   projectId: t,
-  selected: n,
+  selected: a,
   onSelect: i
 }) {
-  const a = w(), l = z(t, e.icon), o = I(e);
-  return /* @__PURE__ */ d("button", { type: "button", className: ["daily-default", "daily-milestone", n ? "is-selected" : "", o ? "" : "is-invalid"].join(" "), onClick: i, children: [
-    /* @__PURE__ */ s(C, { reward: e }),
+  const n = w(), o = O(t, e.icon), r = q(e);
+  return /* @__PURE__ */ d("button", { type: "button", className: ["daily-default", "daily-milestone", a ? "is-selected" : "", r ? "" : "is-invalid"].join(" "), onClick: i, children: [
+    /* @__PURE__ */ s(E, { reward: e }),
     /* @__PURE__ */ d("span", { className: "daily-default-text", children: [
-      /* @__PURE__ */ s("span", { className: "daily-default-title", children: o ? Q(o, a) : a("milestoneInvalid") }),
-      l && /* @__PURE__ */ s(O, { source: l, maxLines: 1, scale: 1 })
+      /* @__PURE__ */ s("span", { className: "daily-default-title", children: r ? Q(r, n) : n("milestoneInvalid") }),
+      o && /* @__PURE__ */ s(F, { source: o, maxLines: 1, scale: 1 })
     ] })
   ] });
 }
-function M(e) {
+function C(e) {
   const t = Number.parseInt(e, 10);
   return Number.isInteger(t) && t >= 1 ? t : void 0;
 }
-function Qe({
+function nt({
   projectId: e,
   entry: t,
-  readOnly: n,
+  readOnly: a,
   onChange: i,
-  onRemove: a
+  onRemove: n
 }) {
-  const l = w(), o = I(t), r = t.at === void 0 && t.every !== void 0, f = (u, c) => {
-    const h = { ...t, [u]: c };
-    c === void 0 && delete h[u];
-    const { at: g, every: b, from: x, ...N } = h;
+  const o = w(), r = q(t), l = t.at === void 0 && t.every !== void 0, y = (u, c) => {
+    const g = { ...t, [u]: c };
+    c === void 0 && delete g[u];
+    const { at: h, every: b, from: k, ...x } = g;
     return Object.fromEntries(
-      Object.entries({ at: g, every: b, from: x, ...N }).filter(([, L]) => L !== void 0)
+      Object.entries({ at: h, every: b, from: k, ...x }).filter(([, R]) => R !== void 0)
     );
   }, m = (u) => {
-    if (u === r) return;
-    const { at: c, every: h, from: g, ...b } = t, x = Number(c) || Number(h) || 30;
-    i(u ? { every: x, ...b } : { at: x, ...b });
+    if (u === l) return;
+    const { at: c, every: g, from: h, ...b } = t, k = Number(c) || Number(g) || 30;
+    i(u ? { every: k, ...b } : { at: k, ...b });
   };
-  return /* @__PURE__ */ d(j, { title: o ? Q(o, l) : l("milestoneInvalid"), hint: l("milestonesHint"), children: [
-    /* @__PURE__ */ d("fieldset", { className: "daily-fields", disabled: n, children: [
+  return /* @__PURE__ */ d(S, { title: r ? Q(r, o) : o("milestoneInvalid"), hint: o("milestonesHint"), children: [
+    /* @__PURE__ */ d("fieldset", { className: "daily-fields", disabled: a, children: [
       /* @__PURE__ */ d("div", { children: [
-        /* @__PURE__ */ s("div", { className: "field-label", children: l("milestoneKind") }),
+        /* @__PURE__ */ s("div", { className: "field-label", children: o("milestoneKind") }),
         /* @__PURE__ */ d("div", { className: "daily-milestone-kind", children: [
-          /* @__PURE__ */ s("button", { type: "button", className: `chip${r ? "" : " is-active"}`, onClick: () => m(!1), children: l("milestoneOnce") }),
-          /* @__PURE__ */ s("button", { type: "button", className: `chip${r ? " is-active" : ""}`, onClick: () => m(!0), children: l("milestoneRepeat") })
+          /* @__PURE__ */ s("button", { type: "button", className: `chip${l ? "" : " is-active"}`, onClick: () => m(!1), children: o("milestoneOnce") }),
+          /* @__PURE__ */ s("button", { type: "button", className: `chip${l ? " is-active" : ""}`, onClick: () => m(!0), children: o("milestoneRepeat") })
         ] })
       ] }),
-      r ? /* @__PURE__ */ d(V, { children: [
+      l ? /* @__PURE__ */ d(Z, { children: [
         /* @__PURE__ */ d("label", { children: [
-          /* @__PURE__ */ s("span", { className: "field-label", children: l("milestoneEveryLabel") }),
+          /* @__PURE__ */ s("span", { className: "field-label", children: o("milestoneEveryLabel") }),
           /* @__PURE__ */ s(
             "input",
             {
@@ -817,13 +1112,13 @@ function Qe({
               type: "number",
               min: 1,
               value: String(t.every ?? ""),
-              onChange: (u) => i(f("every", M(u.target.value)))
+              onChange: (u) => i(y("every", C(u.target.value)))
             }
           )
         ] }),
         /* @__PURE__ */ d("label", { children: [
-          /* @__PURE__ */ s("span", { className: "field-label", children: l("milestoneFromLabel") }),
-          /* @__PURE__ */ s("span", { className: "daily-faint", children: l("milestoneFromHint") }),
+          /* @__PURE__ */ s("span", { className: "field-label", children: o("milestoneFromLabel") }),
+          /* @__PURE__ */ s("span", { className: "daily-faint", children: o("milestoneFromHint") }),
           /* @__PURE__ */ s(
             "input",
             {
@@ -832,12 +1127,12 @@ function Qe({
               min: 1,
               value: String(t.from ?? ""),
               placeholder: String(t.every ?? ""),
-              onChange: (u) => i(f("from", M(u.target.value)))
+              onChange: (u) => i(y("from", C(u.target.value)))
             }
           )
         ] })
       ] }) : /* @__PURE__ */ d("label", { children: [
-        /* @__PURE__ */ s("span", { className: "field-label", children: l("milestoneAtLabel") }),
+        /* @__PURE__ */ s("span", { className: "field-label", children: o("milestoneAtLabel") }),
         /* @__PURE__ */ s(
           "input",
           {
@@ -845,26 +1140,26 @@ function Qe({
             type: "number",
             min: 1,
             value: String(t.at ?? ""),
-            onChange: (u) => i(f("at", M(u.target.value)))
+            onChange: (u) => i(y("at", C(u.target.value)))
           }
         )
       ] })
     ] }),
     /* @__PURE__ */ s(
-      P,
+      U,
       {
         projectId: e,
         reward: t,
-        readOnly: n,
-        iconHint: l("milestoneIconHint"),
-        actionsHint: l("milestoneActionsHint"),
-        onChange: (u, c) => i(f(u[0], c))
+        readOnly: a,
+        iconHint: o("milestoneIconHint"),
+        actionsHint: o("milestoneActionsHint"),
+        onChange: (u, c) => i(y(u[0], c))
       }
     ),
-    /* @__PURE__ */ s("button", { type: "button", className: "btn btn-ghost btn-sm", disabled: n, onClick: a, children: l("milestoneRemove") })
+    /* @__PURE__ */ s("button", { type: "button", className: "btn btn-ghost btn-sm", disabled: a, onClick: n, children: o("milestoneRemove") })
   ] });
 }
-const Ze = `
+const it = `
 .daily-rewards { display: flex; flex-direction: column; gap: 16px; }
 .daily-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .daily-cycle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -935,17 +1230,17 @@ const Ze = `
 .daily-milestone-kind { display: flex; flex-wrap: wrap; gap: 6px; }
 .daily-fields label { display: flex; flex-direction: column; gap: 6px; }
 `;
-ue("daily", Ze);
-const et = {
+ue("daily", it);
+const st = {
   id: "daily",
   displayName: "Daily rewards",
   schemaVersion: "daily/v1",
   sidebar: { icon: () => null, label: "Daily rewards", to: "/m/daily" },
   routes: [],
-  screens: { rewards: Ye },
+  screens: { rewards: Ge },
   // The calendar menu previewed in the editor: its days, from the rewards draft.
-  localPreviewRows: qe
-}, it = { ...et, sdk: "1.20.0" };
+  localPreviewRows: Pe
+}, dt = { ...st, sdk: "1.20.0" };
 export {
-  it as default
+  dt as default
 };
