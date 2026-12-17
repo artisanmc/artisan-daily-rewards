@@ -5,12 +5,12 @@ sidebar:
   order: 1
 ---
 
-1. Install [Artisan](../../artisan/getting-started/install-admin/) 1.0.0 or newer.
+1. Install [Artisan](../../artisan/getting-started/install-admin/) 1.2.0 or newer (API 1.28.0).
 2. Drop `ArtisanDailyRewards-<version>.jar` into `plugins/`.
 3. Start the server. The console names the time zone of the game day:
 
    ```text
-   [ArtisanDailyRewards] Enabled in Europe/Paris (Artisan API 1.0.0).
+   [ArtisanDailyRewards] Enabled in Europe/Paris (Artisan API 1.28.0).
    ```
 
 4. Join, type `/dailyrewards`: the calendar opens, today's reward waits. A click on today claims it.
