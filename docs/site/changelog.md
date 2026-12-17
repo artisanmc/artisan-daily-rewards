@@ -5,16 +5,20 @@ sidebar:
   order: 6
 ---
 
-## 1.0.0 (unreleased)
+## 1.1.0 (2026-12-17)
 
+- Requires Artisan API 1.28.0 (Artisan 1.2.0 or later).
+- Player messages, shipped menus, dialogs, templates and the editor are translated into Spanish,
+  Brazilian Portuguese, German, Russian and Polish, alongside English and French (`lang/*.yml`);
+  a `pt_br` client reads `pt`.
 - `min_playtime_minutes` adds up the day's sessions, kept in the database (table `<prefix>playtime`): a
   reconnection or a server restart no longer starts the wait again.
 - The calendar opens on the page of today, the past week on its first row, and goes back four weeks
   more with its previous arrow (Artisan's `iterates.start_page`; `daily:calendar` keeps 42 days back).
 - The calendar's "Day N" is the streak today makes (`daily:status` field `today_streak`): "Day 1", not
   "Day 0", while a new streak's first day waits for its playtime.
-- Requires Artisan API 1.27.0: the Settings and Rewards screens name their models, so the folder
-  no longer holds `models/settings.yaml` and `models/rewards.yaml` (untouched copies go at the next start).
+- The Settings and Rewards screens name their models (Artisan API 1.27.0), so the folder no longer
+  holds `models/settings.yaml` and `models/rewards.yaml` (untouched copies go at the next start).
 - The settings and the rewards are in `settings/settings.yml` and `settings/rewards.yml`, where Artisan
   now keeps a module's settings: a server's `data/settings.yml` and `data/rewards.yml` move there once
   at start, values kept, before the shipped files are synced.
@@ -78,3 +82,9 @@ sidebar:
 - The streak's tooltip no longer says "Missed days: your freezes cover them" (the `/daily` message stays),
   nor the days played: only the current streak and the longest (and the milestones on the trophy).
 - Not yet: paid restore, tiers, `daily:*` actions, placeholders.
+
+## 1.0.0 (2026-11-18)
+
+- First public release: daily claim, streaks, freezes, one reward per day of the cycle, streak
+  milestones, calendar and milestones menus, auto-claim and the editor Settings and Rewards screens.
+  Requires Artisan API 1.1.0 or later.
