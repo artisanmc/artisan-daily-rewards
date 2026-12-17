@@ -5,6 +5,11 @@ sidebar:
   order: 6
 ---
 
+## Unreleased
+
+- The shipped menus' texts are keys of the lang files (`daily.<menu>.<button>.<field>`), the same for
+  the menu and its textured version.
+
 ## 1.1.0 (2026-12-17)
 
 - Requires Artisan API 1.28.0 (Artisan 1.2.0 or later).
