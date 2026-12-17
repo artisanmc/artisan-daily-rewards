@@ -50,3 +50,142 @@ admin:
 command:
   player_not_found: "<red>Aucun joueur nommé <white><player></white> n'est venu sur ce serveur."
   error: "<red>La base de données est injoignable, voir la console."
+daily:
+  calendar:
+    claim:
+      states:
+        "0":
+          lore: "<dark_gray>Continue à jouer : elle se débloque alors"
+          title: <gray>Débloquée dans <white>{status[0].playtime_left}
+        "1":
+          lore: '{status[0].unclaimed > 1 ? "<gray>" + status[0].unclaimed + " récompenses en attente" : ""}'
+          title: <green>Réclamer tes récompenses
+        "2":
+          lore: |-
+            <gray>Reviens demain
+            <gray>Prochaine récompense dans <white>{status[0].until_reset}
+          title: <gray>✔ Récompense réclamée
+      title: <gray>Chargement…
+    days:
+      lore: |-
+        
+        <gray>Le {d.date} <dark_gray>· jour {d.cycle_day}
+        <dark_gray>Si tu viens chaque jour d'ici là
+      states:
+        "0":
+          lore: |-
+            <yellow>Aujourd'hui <gray>· jour {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ bonus de streak : " + d.streak + " jours" : ""}
+            <green>Cliquer pour réclamer
+          title: <green>Récompense à réclamer
+        "1":
+          lore: |-
+            <yellow>{d.date} <gray>· jour {d.cycle_day}
+            <gray>Tu étais là : pas encore réclamée
+            {d.is_milestone ? "<light_purple>+ bonus de streak : " + d.streak + " jours" : ""}
+            <green>Cliquer pour réclamer
+        "2":
+          lore: |-
+            <yellow>Aujourd'hui <gray>· jour {d.cycle_day}
+            <gray>Prochaine récompense dans <white>{status[0].until_reset}
+            {d.is_milestone ? "<light_purple>+ bonus de streak : " + d.streak + " jours" : ""}
+          title: <gray>✔ Réclamée
+        "3":
+          lore: |-
+            <gray>{d.date} · jour {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ bonus de streak : " + d.streak + " jours" : ""}
+        "4":
+          lore: |-
+            <gray>{d.date} : jour manqué
+            <gray>Un gel l'a couvert : le streak et
+            <gray>les récompenses ont été mis en pause.
+          title: <aqua>✚ Gel utilisé
+        "5":
+          lore: "<gray>{d.date} : tu n'étais pas là"
+          title: <red>✘ Manquée
+        "7":
+          lore: |-
+            
+            <gray>Le {d.date} <dark_gray>· jour {d.cycle_day}
+            <light_purple>+ bonus de streak : {d.streak} jours
+            <dark_gray>Si tu viens chaque jour d'ici là
+    freezes:
+      lore: |-
+        <gray>Un gel permet de couvrir un jour manqué.
+        <gray>Le streak et les récompenses sont alors
+        <gray>mis en pause : rien n'est perdu.
+        <gray>Avec plus de jours manqués que de gels,
+        <gray>le streak repart de zéro.
+
+        {status[0].next_freeze_in > 1 ? "<aqua>Prochain gel dans <white>" + status[0].next_freeze_in + "</white> jours de streak" : ""}
+        {status[0].next_freeze_in == 1 ? "<aqua>Prochain gel demain" : ""}
+        {status[0].next_freeze_in == 0 ? "<aqua>Prochain gel aujourd'hui" : ""}
+        {status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? "<dark_gray>Stock plein : aucun gagné avant d'en utiliser un" : ""}
+      title: "<aqua>Gels : <white>{status[0].freezes}/{status[0].freeze_max}"
+    milestones:
+      lore: |-
+        {status[0].next_milestone > 0 ? "<gray>Prochain : <white>" + status[0].next_milestone + " jours</white> de streak" : "<gray>Plus aucun palier"}
+        {status[0].next_milestone_in == 0 ? "<yellow>Aujourd'hui" : ""}
+        {status[0].next_milestone_in > 0 ? "<gray>Dans <white>" + status[0].next_milestone_in + "</white> jours" : ""}
+
+        <green>Cliquer pour tous les voir
+      states:
+        "0":
+          lore: |-
+            <gray>Actuel : <white>{status[0].streak}
+            <gray>Record : <white>{status[0].longest}
+            {status[0].broken ? "<red>Streak perdu : il repart à 1 aujourd'hui" : ""}
+
+            {status[0].next_milestone > 0 ? "<gray>Prochain palier : <white>" + status[0].next_milestone + " jours</white> de streak" : "<gray>Plus aucun palier"}
+            {status[0].next_milestone_in == 0 ? "<yellow>Aujourd'hui" : ""}
+            {status[0].next_milestone_in > 0 ? "<gray>Dans <white>" + status[0].next_milestone_in + "</white> jours" : ""}
+
+            <green>Cliquer pour voir les paliers
+      title: <light_purple>Paliers de streak
+    next:
+      title: <yellow>Jours suivants
+    previous:
+      title: <yellow>Jours précédents
+    streak:
+      lore: |-
+        <gray>Actuel : <white>{status[0].streak}
+        <gray>Record : <white>{status[0].longest}
+        {status[0].broken ? "<red>Streak perdu : il repart à 1 aujourd'hui" : ""}
+      title: <gold>Streak
+    title: <dark_gray>Récompenses quotidiennes
+  common:
+    close: <red>Fermer
+    streak_day: Jour {status[0].today_streak}
+  milestones:
+    back:
+      title: <yellow>Retour au calendrier
+    empty:
+      lore: <dark_gray>Le serveur n'a plus de palier à venir.
+      title: <gray>Plus aucun palier
+    milestones:
+      lore: |-
+        
+        <light_purple>{m.streak} jours de streak
+        <gray>Dans {m.offset} jours <dark_gray>· le {m.date}
+        {m.repeats ? "<dark_gray>Puis tous les " + m.every + " jours" : "<dark_gray>Une fois par streak"}
+        <dark_gray>Si tu viens chaque jour d'ici là
+      states:
+        "0":
+          lore: |-
+            
+            <light_purple>{m.streak} jours de streak <yellow>· aujourd'hui
+            {m.repeats ? "<dark_gray>Puis tous les " + m.every + " jours" : "<dark_gray>Une fois par streak"}
+    next:
+      title: <yellow>Paliers suivants
+    previous:
+      title: <yellow>Paliers précédents
+    streak:
+      lore: |-
+        <gray>Record : <white>{status[0].longest}
+
+        <gray>Un palier est payé avec le jour qui l'atteint,
+        <gray>en plus de la récompense du jour.
+        <gray>Un streak cassé les fait recommencer.
+      title: "<gold>Streak : <white>{status[0].streak}"
+    title: <dark_gray>Paliers de streak
+    title_textured: Paliers de streak

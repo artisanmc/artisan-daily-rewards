@@ -47,3 +47,5 @@ reward twice. A player who leaves before the reward is handed out gets it at the
 
 The messages are in the jar's `lang/<code>.yml` (MiniMessage; en, fr, es, pt, de, ru, pl, where pt is Brazilian Portuguese). Override a key in
 `plugins/ArtisanDailyRewards/artisan_module/lang/<code>.yml`; a new `<code>.yml` adds a language.
+The calendar's and milestones' texts are keys there too, under `daily.` (`daily.calendar.title`,
+`daily.common.close`…): the menu and its textured version name the same keys.

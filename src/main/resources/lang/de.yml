@@ -50,3 +50,142 @@ admin:
 command:
   player_not_found: "<red>Kein Spieler namens <white><player></white> war auf diesem Server."
   error: "<red>Die Datenbank ist nicht erreichbar, siehe Konsole."
+daily:
+  calendar:
+    claim:
+      states:
+        "0":
+          lore: "<dark_gray>Spiel weiter: dann wird die Belohnung freigeschaltet"
+          title: <gray>Freigeschaltet in <white>{status[0].playtime_left}
+        "1":
+          lore: '{status[0].unclaimed > 1 ? "<gray>" + status[0].unclaimed + " Belohnungen warten" : ""}'
+          title: <green>Hol deine Belohnungen ab
+        "2":
+          lore: |-
+            <gray>Komm morgen wieder
+            <gray>Nächste Belohnung in <white>{status[0].until_reset}
+          title: <gray>✔ Belohnung abgeholt
+      title: <gray>Lädt…
+    days:
+      lore: |-
+        
+        <gray>Am {d.date} <dark_gray>· Tag {d.cycle_day}
+        <dark_gray>Wenn du bis dahin jeden Tag kommst
+      states:
+        "0":
+          lore: |-
+            <yellow>Heute <gray>· Tag {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ Serienbonus: " + d.streak + " Tage" : ""}
+            <green>Klicken zum Abholen
+          title: <green>Belohnung abholbereit
+        "1":
+          lore: |-
+            <yellow>{d.date} <gray>· Tag {d.cycle_day}
+            <gray>Du warst da: noch nicht abgeholt
+            {d.is_milestone ? "<light_purple>+ Serienbonus: " + d.streak + " Tage" : ""}
+            <green>Klicken zum Abholen
+        "2":
+          lore: |-
+            <yellow>Heute <gray>· Tag {d.cycle_day}
+            <gray>Nächste Belohnung in <white>{status[0].until_reset}
+            {d.is_milestone ? "<light_purple>+ Serienbonus: " + d.streak + " Tage" : ""}
+          title: <gray>✔ Abgeholt
+        "3":
+          lore: |-
+            <gray>{d.date} · Tag {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ Serienbonus: " + d.streak + " Tage" : ""}
+        "4":
+          lore: |-
+            <gray>{d.date}: verpasster Tag
+            <gray>Ein Freeze hat ihn abgedeckt: Serie und
+            <gray>Belohnungen pausierten, nichts geht verloren.
+          title: <aqua>✚ Freeze verwendet
+        "5":
+          lore: "<gray>{d.date}: du warst nicht da"
+          title: <red>✘ Verpasst
+        "7":
+          lore: |-
+            
+            <gray>Am {d.date} <dark_gray>· Tag {d.cycle_day}
+            <light_purple>+ Serienbonus: {d.streak} Tage
+            <dark_gray>Wenn du bis dahin jeden Tag kommst
+    freezes:
+      lore: |-
+        <gray>Ein Freeze deckt einen verpassten Tag ab.
+        <gray>Serie und Belohnungen werden dann
+        <gray>pausiert: nichts geht verloren.
+        <gray>Mit mehr verpassten Tagen als Freezes
+        <gray>beginnt die Serie von vorn.
+
+        {status[0].next_freeze_in > 1 ? "<aqua>Nächster Freeze in <white>" + status[0].next_freeze_in + "</white> Serientagen" : ""}
+        {status[0].next_freeze_in == 1 ? "<aqua>Nächster Freeze morgen" : ""}
+        {status[0].next_freeze_in == 0 ? "<aqua>Nächster Freeze heute" : ""}
+        {status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? "<dark_gray>Vorrat voll: keiner verdient, bis einer verwendet wird" : ""}
+      title: "<aqua>Freezes: <white>{status[0].freezes}/{status[0].freeze_max}"
+    milestones:
+      lore: |-
+        {status[0].next_milestone > 0 ? "<gray>Nächster: <white>" + status[0].next_milestone + " Tage</white> Serie" : "<gray>Kein Meilenstein mehr"}
+        {status[0].next_milestone_in == 0 ? "<yellow>Heute" : ""}
+        {status[0].next_milestone_in > 0 ? "<gray>In <white>" + status[0].next_milestone_in + "</white> Tagen" : ""}
+
+        <green>Klicken, um alle zu sehen
+      states:
+        "0":
+          lore: |-
+            <gray>Aktuell: <white>{status[0].streak}
+            <gray>Rekord: <white>{status[0].longest}
+            {status[0].broken ? "<red>Serie verloren: sie beginnt heute wieder bei 1" : ""}
+
+            {status[0].next_milestone > 0 ? "<gray>Nächster Meilenstein: <white>" + status[0].next_milestone + " Tage</white> Serie" : "<gray>Kein Meilenstein mehr"}
+            {status[0].next_milestone_in == 0 ? "<yellow>Heute" : ""}
+            {status[0].next_milestone_in > 0 ? "<gray>In <white>" + status[0].next_milestone_in + "</white> Tagen" : ""}
+
+            <green>Klicken, um die Meilensteine zu sehen
+      title: <light_purple>Serien-Meilensteine
+    next:
+      title: <yellow>Nächste Tage
+    previous:
+      title: <yellow>Vorherige Tage
+    streak:
+      lore: |-
+        <gray>Aktuell: <white>{status[0].streak}
+        <gray>Rekord: <white>{status[0].longest}
+        {status[0].broken ? "<red>Serie verloren: sie beginnt heute wieder bei 1" : ""}
+      title: <gold>Serie
+    title: <dark_gray>Tägliche Belohnungen
+  common:
+    close: <red>Schließen
+    streak_day: Tag {status[0].today_streak}
+  milestones:
+    back:
+      title: <yellow>Zurück zum Kalender
+    empty:
+      lore: <dark_gray>Der Server hat keine kommenden Meilensteine.
+      title: <gray>Kein Meilenstein mehr
+    milestones:
+      lore: |-
+        
+        <light_purple>{m.streak} Tage Serie
+        <gray>In {m.offset} Tagen <dark_gray>· am {m.date}
+        {m.repeats ? "<dark_gray>Erneut alle " + m.every + " Tage" : "<dark_gray>Einmal pro Serie"}
+        <dark_gray>Wenn du bis dahin jeden Tag kommst
+      states:
+        "0":
+          lore: |-
+            
+            <light_purple>{m.streak} Tage Serie <yellow>· heute
+            {m.repeats ? "<dark_gray>Erneut alle " + m.every + " Tage" : "<dark_gray>Einmal pro Serie"}
+    next:
+      title: <yellow>Nächste Meilensteine
+    previous:
+      title: <yellow>Vorherige Meilensteine
+    streak:
+      lore: |-
+        <gray>Rekord: <white>{status[0].longest}
+
+        <gray>Ein Meilenstein wird mit dem Tag ausgezahlt, der ihn erreicht,
+        <gray>zusätzlich zur Tagesbelohnung.
+        <gray>Eine gerissene Serie startet sie neu.
+      title: "<gold>Serie: <white>{status[0].streak}"
+    title: <dark_gray>Serien-Meilensteine
+    title_textured: Serien-Meilensteine

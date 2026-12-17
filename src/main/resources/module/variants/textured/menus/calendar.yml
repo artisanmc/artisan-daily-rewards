@@ -15,7 +15,7 @@ title:
       name: artisan:screens/screen.6.list
       title: { en: "Daily rewards", fr: "Récompenses quotidiennes", es: "Recompensas diarias", pt: "Recompensas diárias", de: "Tägliche Belohnungen", ru: "Ежедневные награды", pl: "Codzienne nagrody" }
   - kind: textarea
-    value: { en: "Day {status[0].today_streak}", fr: "Jour {status[0].today_streak}", es: "Día {status[0].today_streak}", pt: "Dia {status[0].today_streak}", de: "Tag {status[0].today_streak}", ru: "День {status[0].today_streak}", pl: "Dzień {status[0].today_streak}" }
+    value: "{i18n:daily.common.streak_day}"
     x: 88
     y: 20
     width: 168
@@ -38,11 +38,8 @@ elements:
   # area under it that shows the streak on hover, as the trophy does.
   - id: streak
     positions: "2-6"
-    title: { en: "<gold>Streak", fr: "<gold>Streak", es: "<gold>Racha", pt: "<gold>Sequência", de: "<gold>Serie", ru: "<gold>Серия", pl: "<gold>Seria" }
-    lore:
-      - { en: "<gray>Current: <white>{status[0].streak}", fr: "<gray>Actuel : <white>{status[0].streak}", es: "<gray>Actual: <white>{status[0].streak}", pt: "<gray>Atual: <white>{status[0].streak}", de: "<gray>Aktuell: <white>{status[0].streak}", ru: "<gray>Текущая: <white>{status[0].streak}", pl: "<gray>Obecna: <white>{status[0].streak}" }
-      - { en: "<gray>Longest: <white>{status[0].longest}", fr: "<gray>Record : <white>{status[0].longest}", es: "<gray>Récord: <white>{status[0].longest}", pt: "<gray>Recorde: <white>{status[0].longest}", de: "<gray>Rekord: <white>{status[0].longest}", ru: "<gray>Рекорд: <white>{status[0].longest}", pl: "<gray>Rekord: <white>{status[0].longest}" }
-      - { en: "{status[0].broken ? \"<red>Streak lost: it starts again at 1 today\" : \"\"}", fr: "{status[0].broken ? \"<red>Streak perdu : il repart à 1 aujourd'hui\" : \"\"}", es: "{status[0].broken ? \"<red>Racha perdida: hoy vuelve a empezar en 1\" : \"\"}", pt: "{status[0].broken ? \"<red>Sequência perdida: ela recomeça em 1 hoje\" : \"\"}", de: "{status[0].broken ? \"<red>Serie verloren: sie beginnt heute wieder bei 1\" : \"\"}", ru: "{status[0].broken ? \"<red>Серия потеряна: сегодня она снова начинается с 1\" : \"\"}", pl: "{status[0].broken ? \"<red>Seria utracona: dzisiaj zaczyna się od 1\" : \"\"}" }
+    title: "{i18n:daily.calendar.streak.title}"
+    lore: "{i18n:daily.calendar.streak.lore}"
   - id: days
     positions: "10-16,19-25,28-34,37-43"
     # Opens on the page of today (its row second, after the past week); the four weeks
@@ -54,11 +51,8 @@ elements:
           - expression: d.is_available
           - expression: d.is_today
         image: { asset: daily_day_claim, fit: native }
-        title: { en: "<green>Reward to claim", fr: "<green>Récompense à réclamer", es: "<green>Recompensa por reclamar", pt: "<green>Recompensa para resgatar", de: "<green>Belohnung abholbereit", ru: "<green>Награда ждёт", pl: "<green>Nagroda do odebrania" }
-        lore:
-          - { en: "<yellow>Today <gray>· day {d.cycle_day}", fr: "<yellow>Aujourd'hui <gray>· jour {d.cycle_day}", es: "<yellow>Hoy <gray>· día {d.cycle_day}", pt: "<yellow>Hoje <gray>· dia {d.cycle_day}", de: "<yellow>Heute <gray>· Tag {d.cycle_day}", ru: "<yellow>Сегодня <gray>· день {d.cycle_day}", pl: "<yellow>Dzisiaj <gray>· dzień {d.cycle_day}" }
-          - { en: "{d.is_milestone ? \"<light_purple>+ streak bonus: \" + d.streak + \" days\" : \"\"}", fr: "{d.is_milestone ? \"<light_purple>+ bonus de streak : \" + d.streak + \" jours\" : \"\"}", es: "{d.is_milestone ? \"<light_purple>+ bonus de racha: \" + d.streak + \" días\" : \"\"}", pt: "{d.is_milestone ? \"<light_purple>+ bônus de sequência: \" + d.streak + \" dias\" : \"\"}", de: "{d.is_milestone ? \"<light_purple>+ Serienbonus: \" + d.streak + \" Tage\" : \"\"}", ru: "{d.is_milestone ? \"<light_purple>+ бонус серии: \" + d.streak + \" дн.\" : \"\"}", pl: "{d.is_milestone ? \"<light_purple>+ bonus serii: \" + d.streak + \" dni\" : \"\"}" }
-          - { en: "<green>Click to claim", fr: "<green>Cliquer pour réclamer", es: "<green>Haz clic para reclamar", pt: "<green>Clique para resgatar", de: "<green>Klicken zum Abholen", ru: "<green>Нажмите, чтобы забрать", pl: "<green>Kliknij, aby odebrać" }
+        title: "{i18n:daily.calendar.days.states.0.title}"
+        lore: "{i18n:daily.calendar.days.states.0.lore}"
         click:
           left:
             - module_command: { command: "daily:claim" }
@@ -66,12 +60,8 @@ elements:
       - if:
           - expression: d.is_available
         image: { asset: daily_day_claim, fit: native }
-        title: { en: "<green>Reward to claim", fr: "<green>Récompense à réclamer", es: "<green>Recompensa por reclamar", pt: "<green>Recompensa para resgatar", de: "<green>Belohnung abholbereit", ru: "<green>Награда ждёт", pl: "<green>Nagroda do odebrania" }
-        lore:
-          - { en: "<yellow>{d.date} <gray>· day {d.cycle_day}", fr: "<yellow>{d.date} <gray>· jour {d.cycle_day}", es: "<yellow>{d.date} <gray>· día {d.cycle_day}", pt: "<yellow>{d.date} <gray>· dia {d.cycle_day}", de: "<yellow>{d.date} <gray>· Tag {d.cycle_day}", ru: "<yellow>{d.date} <gray>· день {d.cycle_day}", pl: "<yellow>{d.date} <gray>· dzień {d.cycle_day}" }
-          - { en: "<gray>You were there: not claimed yet", fr: "<gray>Tu étais là : pas encore réclamée", es: "<gray>Estuviste: aún sin reclamar", pt: "<gray>Você esteve aqui: ainda não resgatada", de: "<gray>Du warst da: noch nicht abgeholt", ru: "<gray>Вы были здесь: ещё не забрано", pl: "<gray>Byłeś: jeszcze nieodebrana" }
-          - { en: "{d.is_milestone ? \"<light_purple>+ streak bonus: \" + d.streak + \" days\" : \"\"}", fr: "{d.is_milestone ? \"<light_purple>+ bonus de streak : \" + d.streak + \" jours\" : \"\"}", es: "{d.is_milestone ? \"<light_purple>+ bonus de racha: \" + d.streak + \" días\" : \"\"}", pt: "{d.is_milestone ? \"<light_purple>+ bônus de sequência: \" + d.streak + \" dias\" : \"\"}", de: "{d.is_milestone ? \"<light_purple>+ Serienbonus: \" + d.streak + \" Tage\" : \"\"}", ru: "{d.is_milestone ? \"<light_purple>+ бонус серии: \" + d.streak + \" дн.\" : \"\"}", pl: "{d.is_milestone ? \"<light_purple>+ bonus serii: \" + d.streak + \" dni\" : \"\"}" }
-          - { en: "<green>Click to claim", fr: "<green>Cliquer pour réclamer", es: "<green>Haz clic para reclamar", pt: "<green>Clique para resgatar", de: "<green>Klicken zum Abholen", ru: "<green>Нажмите, чтобы забрать", pl: "<green>Kliknij, aby odebrać" }
+        title: "{i18n:daily.calendar.days.states.0.title}"
+        lore: "{i18n:daily.calendar.days.states.1.lore}"
         click:
           left:
             - module_command: { command: "daily:claim" }
@@ -79,71 +69,44 @@ elements:
       - if:
           - expression: d.is_today
         image: { asset: daily_day_today_claimed, fit: native }
-        title: { en: "<gray>✔ Claimed", fr: "<gray>✔ Réclamée", es: "<gray>✔ Reclamada", pt: "<gray>✔ Resgatada", de: "<gray>✔ Abgeholt", ru: "<gray>✔ Получено", pl: "<gray>✔ Odebrana" }
-        lore:
-          - { en: "<yellow>Today <gray>· day {d.cycle_day}", fr: "<yellow>Aujourd'hui <gray>· jour {d.cycle_day}", es: "<yellow>Hoy <gray>· día {d.cycle_day}", pt: "<yellow>Hoje <gray>· dia {d.cycle_day}", de: "<yellow>Heute <gray>· Tag {d.cycle_day}", ru: "<yellow>Сегодня <gray>· день {d.cycle_day}", pl: "<yellow>Dzisiaj <gray>· dzień {d.cycle_day}" }
-          - { en: "<gray>Next reward in <white>{status[0].until_reset}", fr: "<gray>Prochaine récompense dans <white>{status[0].until_reset}", es: "<gray>Próxima recompensa en <white>{status[0].until_reset}", pt: "<gray>Próxima recompensa em <white>{status[0].until_reset}", de: "<gray>Nächste Belohnung in <white>{status[0].until_reset}", ru: "<gray>Следующая награда через <white>{status[0].until_reset}", pl: "<gray>Następna nagroda za <white>{status[0].until_reset}" }
-          - { en: "{d.is_milestone ? \"<light_purple>+ streak bonus: \" + d.streak + \" days\" : \"\"}", fr: "{d.is_milestone ? \"<light_purple>+ bonus de streak : \" + d.streak + \" jours\" : \"\"}", es: "{d.is_milestone ? \"<light_purple>+ bonus de racha: \" + d.streak + \" días\" : \"\"}", pt: "{d.is_milestone ? \"<light_purple>+ bônus de sequência: \" + d.streak + \" dias\" : \"\"}", de: "{d.is_milestone ? \"<light_purple>+ Serienbonus: \" + d.streak + \" Tage\" : \"\"}", ru: "{d.is_milestone ? \"<light_purple>+ бонус серии: \" + d.streak + \" дн.\" : \"\"}", pl: "{d.is_milestone ? \"<light_purple>+ bonus serii: \" + d.streak + \" dni\" : \"\"}" }
+        title: "{i18n:daily.calendar.days.states.2.title}"
+        lore: "{i18n:daily.calendar.days.states.2.lore}"
       # A day before, claimed: the check.
       - if:
           - expression: d.is_claimed
         image: { asset: daily_day_claimed, fit: native }
-        title: { en: "<gray>✔ Claimed", fr: "<gray>✔ Réclamée", es: "<gray>✔ Reclamada", pt: "<gray>✔ Resgatada", de: "<gray>✔ Abgeholt", ru: "<gray>✔ Получено", pl: "<gray>✔ Odebrana" }
-        lore:
-          - { en: "<gray>{d.date} · day {d.cycle_day}", fr: "<gray>{d.date} · jour {d.cycle_day}", es: "<gray>{d.date} · día {d.cycle_day}", pt: "<gray>{d.date} · dia {d.cycle_day}", de: "<gray>{d.date} · Tag {d.cycle_day}", ru: "<gray>{d.date} · день {d.cycle_day}", pl: "<gray>{d.date} · dzień {d.cycle_day}" }
-          - { en: "{d.is_milestone ? \"<light_purple>+ streak bonus: \" + d.streak + \" days\" : \"\"}", fr: "{d.is_milestone ? \"<light_purple>+ bonus de streak : \" + d.streak + \" jours\" : \"\"}", es: "{d.is_milestone ? \"<light_purple>+ bonus de racha: \" + d.streak + \" días\" : \"\"}", pt: "{d.is_milestone ? \"<light_purple>+ bônus de sequência: \" + d.streak + \" dias\" : \"\"}", de: "{d.is_milestone ? \"<light_purple>+ Serienbonus: \" + d.streak + \" Tage\" : \"\"}", ru: "{d.is_milestone ? \"<light_purple>+ бонус серии: \" + d.streak + \" дн.\" : \"\"}", pl: "{d.is_milestone ? \"<light_purple>+ bonus serii: \" + d.streak + \" dni\" : \"\"}" }
+        title: "{i18n:daily.calendar.days.states.2.title}"
+        lore: "{i18n:daily.calendar.days.states.3.lore}"
       # Missed, but a freeze kept the streak: the rewards paused that day (the next one came the day after).
       - if:
           - expression: d.is_covered
         image: { asset: daily_day_freeze, fit: native }
-        title: { en: "<aqua>✚ Freeze used", fr: "<aqua>✚ Gel utilisé", es: "<aqua>✚ Congelación usada", pt: "<aqua>✚ Congelamento usado", de: "<aqua>✚ Freeze verwendet", ru: "<aqua>✚ Использована заморозка", pl: "<aqua>✚ Użyto zamrożenia" }
-        lore:
-          - { en: "<gray>{d.date}: missed day", fr: "<gray>{d.date} : jour manqué", es: "<gray>{d.date}: día perdido", pt: "<gray>{d.date}: dia perdido", de: "<gray>{d.date}: verpasster Tag", ru: "<gray>{d.date}: пропущенный день", pl: "<gray>{d.date}: opuszczony dzień" }
-          - { en: "<gray>A freeze covered it: the streak and", fr: "<gray>Un gel l'a couvert : le streak et", es: "<gray>Una congelación lo cubrió: la racha y", pt: "<gray>Um congelamento cobriu: a sequência e", de: "<gray>Ein Freeze hat ihn abgedeckt: Serie und", ru: "<gray>Его покрыла заморозка: серия и", pl: "<gray>Pokryło go zamrożenie: seria i" }
-          - { en: "<gray>the rewards were paused, nothing is lost.", fr: "<gray>les récompenses ont été mis en pause.", es: "<gray>las recompensas se pausaron, no se pierde nada.", pt: "<gray>as recompensas pausaram, nada se perde.", de: "<gray>Belohnungen pausierten, nichts geht verloren.", ru: "<gray>награды на паузе, ничего не потеряно.", pl: "<gray>nagrody wstrzymane, nic nie przepada." }
+        title: "{i18n:daily.calendar.days.states.4.title}"
+        lore: "{i18n:daily.calendar.days.states.4.lore}"
       - if:
           - expression: d.is_missed
         image: { asset: daily_day_missed, fit: native }
-        title: { en: "<red>✘ Missed", fr: "<red>✘ Manquée", es: "<red>✘ Perdido", pt: "<red>✘ Perdido", de: "<red>✘ Verpasst", ru: "<red>✘ Пропущен", pl: "<red>✘ Opuszczony" }
-        lore:
-          - { en: "<gray>{d.date}: you were not there", fr: "<gray>{d.date} : tu n'étais pas là", es: "<gray>{d.date}: no estuviste", pt: "<gray>{d.date}: você não esteve aqui", de: "<gray>{d.date}: du warst nicht da", ru: "<gray>{d.date}: вас не было", pl: "<gray>{d.date}: nie było cię" }
+        title: "{i18n:daily.calendar.days.states.5.title}"
+        lore: "{i18n:daily.calendar.days.states.5.lore}"
       - if:
           - expression: d.is_before
         image: { asset: daily_day_before, fit: native }
-        title: { en: "<gray>{d.date}", fr: "<gray>{d.date}", es: "<gray>{d.date}", pt: "<gray>{d.date}", de: "<gray>{d.date}", ru: "<gray>{d.date}", pl: "<gray>{d.date}" }
+        title: <gray>{d.date}
       # A day to come that reaches a milestone: its icon glows (an item: no image for it).
       - if:
           - expression: d.is_milestone
         item: "{d.milestone_icon}"
         enchanted: true
-        lore:
-          - ""
-          - { en: "<gray>On {d.date} <dark_gray>· day {d.cycle_day}", fr: "<gray>Le {d.date} <dark_gray>· jour {d.cycle_day}", es: "<gray>El {d.date} <dark_gray>· día {d.cycle_day}", pt: "<gray>Em {d.date} <dark_gray>· dia {d.cycle_day}", de: "<gray>Am {d.date} <dark_gray>· Tag {d.cycle_day}", ru: "<gray>{d.date} <dark_gray>· день {d.cycle_day}", pl: "<gray>{d.date} <dark_gray>· dzień {d.cycle_day}" }
-          - { en: "<light_purple>+ streak bonus: {d.streak} days", fr: "<light_purple>+ bonus de streak : {d.streak} jours", es: "<light_purple>+ bonus de racha: {d.streak} días", pt: "<light_purple>+ bônus de sequência: {d.streak} dias", de: "<light_purple>+ Serienbonus: {d.streak} Tage", ru: "<light_purple>+ бонус серии: {d.streak} дн.", pl: "<light_purple>+ bonus serii: {d.streak} dni" }
-          - { en: "<dark_gray>If you come every day until then", fr: "<dark_gray>Si tu viens chaque jour d'ici là", es: "<dark_gray>Si vienes cada día hasta entonces", pt: "<dark_gray>Se você vier todo dia até lá", de: "<dark_gray>Wenn du bis dahin jeden Tag kommst", ru: "<dark_gray>Если будете заходить каждый день до тех пор", pl: "<dark_gray>Jeśli będziesz przychodzić codziennie do tego czasu" }
+        lore: "{i18n:daily.calendar.days.states.7.lore}"
     # A day to come: the reward's own item (no image).
     item: "{d.icon}"
-    lore:
-      - ""
-      - { en: "<gray>On {d.date} <dark_gray>· day {d.cycle_day}", fr: "<gray>Le {d.date} <dark_gray>· jour {d.cycle_day}", es: "<gray>El {d.date} <dark_gray>· día {d.cycle_day}", pt: "<gray>Em {d.date} <dark_gray>· dia {d.cycle_day}", de: "<gray>Am {d.date} <dark_gray>· Tag {d.cycle_day}", ru: "<gray>{d.date} <dark_gray>· день {d.cycle_day}", pl: "<gray>{d.date} <dark_gray>· dzień {d.cycle_day}" }
-      - { en: "<dark_gray>If you come every day until then", fr: "<dark_gray>Si tu viens chaque jour d'ici là", es: "<dark_gray>Si vienes cada día hasta entonces", pt: "<dark_gray>Se você vier todo dia até lá", de: "<dark_gray>Wenn du bis dahin jeden Tag kommst", ru: "<dark_gray>Если будете заходить каждый день до тех пор", pl: "<dark_gray>Jeśli będziesz przychodzić codziennie do tego czasu" }
+    lore: "{i18n:daily.calendar.days.lore}"
   # The box at the bottom left: the snowflake box is the image, the count its label (right of the flake).
   - id: freezes
     positions: "45-46"
     component: { name: boxes/stat, icon: icons/small/snowflake, text: "<aqua>{status[0].freezes}/{status[0].freeze_max}" }
-    title: { en: "<aqua>Freezes: <white>{status[0].freezes}/{status[0].freeze_max}", fr: "<aqua>Gels : <white>{status[0].freezes}/{status[0].freeze_max}", es: "<aqua>Congelaciones: <white>{status[0].freezes}/{status[0].freeze_max}", pt: "<aqua>Congelamentos: <white>{status[0].freezes}/{status[0].freeze_max}", de: "<aqua>Freezes: <white>{status[0].freezes}/{status[0].freeze_max}", ru: "<aqua>Заморозки: <white>{status[0].freezes}/{status[0].freeze_max}", pl: "<aqua>Zamrożenia: <white>{status[0].freezes}/{status[0].freeze_max}" }
-    lore:
-      - { en: "<gray>A freeze covers one missed day.", fr: "<gray>Un gel permet de couvrir un jour manqué.", es: "<gray>Una congelación cubre un día perdido.", pt: "<gray>Um congelamento cobre um dia perdido.", de: "<gray>Ein Freeze deckt einen verpassten Tag ab.", ru: "<gray>Заморозка покрывает один пропущенный день.", pl: "<gray>Zamrożenie pokrywa jeden opuszczony dzień." }
-      - { en: "<gray>The streak and the rewards are then", fr: "<gray>Le streak et les récompenses sont alors", es: "<gray>La racha y las recompensas quedan", pt: "<gray>A sequência e as recompensas ficam", de: "<gray>Serie und Belohnungen werden dann", ru: "<gray>Серия и награды при этом", pl: "<gray>Seria i nagrody są wtedy" }
-      - { en: "<gray>paused: nothing is lost.", fr: "<gray>mis en pause : rien n'est perdu.", es: "<gray>en pausa: no se pierde nada.", pt: "<gray>pausadas: nada se perde.", de: "<gray>pausiert: nichts geht verloren.", ru: "<gray>на паузе: ничего не потеряно.", pl: "<gray>wstrzymane: nic nie przepada." }
-      - { en: "<gray>With more days missed than freezes,", fr: "<gray>Avec plus de jours manqués que de gels,", es: "<gray>Con más días perdidos que congelaciones,", pt: "<gray>Com mais dias perdidos que congelamentos,", de: "<gray>Mit mehr verpassten Tagen als Freezes", ru: "<gray>Если пропущено больше дней, чем заморозок,", pl: "<gray>Gdy opuszczonych dni jest więcej niż zamrożeń," }
-      - { en: "<gray>the streak starts over.", fr: "<gray>le streak repart de zéro.", es: "<gray>la racha vuelve a empezar.", pt: "<gray>a sequência recomeça.", de: "<gray>beginnt die Serie von vorn.", ru: "<gray>серия начинается заново.", pl: "<gray>seria zaczyna się od nowa." }
-      - ""
-      # The countdown to the next freeze earned: hidden when none will be (stock full, or never earned).
-      - { en: "{status[0].next_freeze_in > 1 ? \"<aqua>Next freeze in <white>\" + status[0].next_freeze_in + \"</white> days of streak\" : \"\"}", fr: "{status[0].next_freeze_in > 1 ? \"<aqua>Prochain gel dans <white>\" + status[0].next_freeze_in + \"</white> jours de streak\" : \"\"}", es: "{status[0].next_freeze_in > 1 ? \"<aqua>Próxima congelación en <white>\" + status[0].next_freeze_in + \"</white> días de racha\" : \"\"}", pt: "{status[0].next_freeze_in > 1 ? \"<aqua>Próximo congelamento em <white>\" + status[0].next_freeze_in + \"</white> dias de sequência\" : \"\"}", de: "{status[0].next_freeze_in > 1 ? \"<aqua>Nächster Freeze in <white>\" + status[0].next_freeze_in + \"</white> Serientagen\" : \"\"}", ru: "{status[0].next_freeze_in > 1 ? \"<aqua>Следующая заморозка через <white>\" + status[0].next_freeze_in + \"</white> дн. серии\" : \"\"}", pl: "{status[0].next_freeze_in > 1 ? \"<aqua>Następne zamrożenie za <white>\" + status[0].next_freeze_in + \"</white> dni serii\" : \"\"}" }
-      - { en: "{status[0].next_freeze_in == 1 ? \"<aqua>Next freeze tomorrow\" : \"\"}", fr: "{status[0].next_freeze_in == 1 ? \"<aqua>Prochain gel demain\" : \"\"}", es: "{status[0].next_freeze_in == 1 ? \"<aqua>Próxima congelación mañana\" : \"\"}", pt: "{status[0].next_freeze_in == 1 ? \"<aqua>Próximo congelamento amanhã\" : \"\"}", de: "{status[0].next_freeze_in == 1 ? \"<aqua>Nächster Freeze morgen\" : \"\"}", ru: "{status[0].next_freeze_in == 1 ? \"<aqua>Следующая заморозка завтра\" : \"\"}", pl: "{status[0].next_freeze_in == 1 ? \"<aqua>Następne zamrożenie jutro\" : \"\"}" }
-      - { en: "{status[0].next_freeze_in == 0 ? \"<aqua>Next freeze today\" : \"\"}", fr: "{status[0].next_freeze_in == 0 ? \"<aqua>Prochain gel aujourd'hui\" : \"\"}", es: "{status[0].next_freeze_in == 0 ? \"<aqua>Próxima congelación hoy\" : \"\"}", pt: "{status[0].next_freeze_in == 0 ? \"<aqua>Próximo congelamento hoje\" : \"\"}", de: "{status[0].next_freeze_in == 0 ? \"<aqua>Nächster Freeze heute\" : \"\"}", ru: "{status[0].next_freeze_in == 0 ? \"<aqua>Следующая заморозка сегодня\" : \"\"}", pl: "{status[0].next_freeze_in == 0 ? \"<aqua>Następne zamrożenie dzisiaj\" : \"\"}" }
-      - { en: "{status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? \"<dark_gray>Stock full: none earned until one is used\" : \"\"}", fr: "{status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? \"<dark_gray>Stock plein : aucun gagné avant d'en utiliser un\" : \"\"}", es: "{status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? \"<dark_gray>Reserva llena: no ganarás más hasta usar una\" : \"\"}", pt: "{status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? \"<dark_gray>Estoque cheio: nenhum ganho até usar um\" : \"\"}", de: "{status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? \"<dark_gray>Vorrat voll: keiner verdient, bis einer verwendet wird\" : \"\"}", ru: "{status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? \"<dark_gray>Запас полон: новые не начисляются, пока не потратите одну\" : \"\"}", pl: "{status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? \"<dark_gray>Zapas pełny: nowe nie przybędą, dopóki nie użyjesz jednego\" : \"\"}" }
+    title: "{i18n:daily.calendar.freezes.title}"
+    lore: "{i18n:daily.calendar.freezes.lore}"
   # The trophy, next to the close button: the streak. With milestones in settings/rewards, the next one
   # and a click that opens them all; without, no click and no word of milestones.
   - id: milestones
@@ -152,24 +115,12 @@ elements:
       - if:
           - expression: status[0].has_milestones
         image: { asset: artisan:icons/trophy, fit: native }
-        title: { en: "<gold>Streak", fr: "<gold>Streak", es: "<gold>Racha", pt: "<gold>Sequência", de: "<gold>Serie", ru: "<gold>Серия", pl: "<gold>Seria" }
-        lore:
-          - { en: "<gray>Current: <white>{status[0].streak}", fr: "<gray>Actuel : <white>{status[0].streak}", es: "<gray>Actual: <white>{status[0].streak}", pt: "<gray>Atual: <white>{status[0].streak}", de: "<gray>Aktuell: <white>{status[0].streak}", ru: "<gray>Текущая: <white>{status[0].streak}", pl: "<gray>Obecna: <white>{status[0].streak}" }
-          - { en: "<gray>Longest: <white>{status[0].longest}", fr: "<gray>Record : <white>{status[0].longest}", es: "<gray>Récord: <white>{status[0].longest}", pt: "<gray>Recorde: <white>{status[0].longest}", de: "<gray>Rekord: <white>{status[0].longest}", ru: "<gray>Рекорд: <white>{status[0].longest}", pl: "<gray>Rekord: <white>{status[0].longest}" }
-          - { en: "{status[0].broken ? \"<red>Streak lost: it starts again at 1 today\" : \"\"}", fr: "{status[0].broken ? \"<red>Streak perdu : il repart à 1 aujourd'hui\" : \"\"}", es: "{status[0].broken ? \"<red>Racha perdida: hoy vuelve a empezar en 1\" : \"\"}", pt: "{status[0].broken ? \"<red>Sequência perdida: ela recomeça em 1 hoje\" : \"\"}", de: "{status[0].broken ? \"<red>Serie verloren: sie beginnt heute wieder bei 1\" : \"\"}", ru: "{status[0].broken ? \"<red>Серия потеряна: сегодня она снова начинается с 1\" : \"\"}", pl: "{status[0].broken ? \"<red>Seria utracona: dzisiaj zaczyna się od 1\" : \"\"}" }
-          - ""
-          - { en: "{status[0].next_milestone > 0 ? \"<gray>Next milestone: <white>\" + status[0].next_milestone + \" days</white> of streak\" : \"<gray>No milestone left\"}", fr: "{status[0].next_milestone > 0 ? \"<gray>Prochain palier : <white>\" + status[0].next_milestone + \" jours</white> de streak\" : \"<gray>Plus aucun palier\"}", es: "{status[0].next_milestone > 0 ? \"<gray>Próximo hito: <white>\" + status[0].next_milestone + \" días</white> de racha\" : \"<gray>No quedan hitos\"}", pt: "{status[0].next_milestone > 0 ? \"<gray>Próximo marco: <white>\" + status[0].next_milestone + \" dias</white> de sequência\" : \"<gray>Nenhum marco restante\"}", de: "{status[0].next_milestone > 0 ? \"<gray>Nächster Meilenstein: <white>\" + status[0].next_milestone + \" Tage</white> Serie\" : \"<gray>Kein Meilenstein mehr\"}", ru: "{status[0].next_milestone > 0 ? \"<gray>Следующий рубеж: <white>\" + status[0].next_milestone + \" дн.</white> серии\" : \"<gray>Рубежей больше нет\"}", pl: "{status[0].next_milestone > 0 ? \"<gray>Następny próg: <white>\" + status[0].next_milestone + \" dni</white> serii\" : \"<gray>Nie ma już progów\"}" }
-          - { en: "{status[0].next_milestone_in == 0 ? \"<yellow>Today\" : \"\"}", fr: "{status[0].next_milestone_in == 0 ? \"<yellow>Aujourd'hui\" : \"\"}", es: "{status[0].next_milestone_in == 0 ? \"<yellow>Hoy\" : \"\"}", pt: "{status[0].next_milestone_in == 0 ? \"<yellow>Hoje\" : \"\"}", de: "{status[0].next_milestone_in == 0 ? \"<yellow>Heute\" : \"\"}", ru: "{status[0].next_milestone_in == 0 ? \"<yellow>Сегодня\" : \"\"}", pl: "{status[0].next_milestone_in == 0 ? \"<yellow>Dzisiaj\" : \"\"}" }
-          - { en: "{status[0].next_milestone_in > 0 ? \"<gray>In <white>\" + status[0].next_milestone_in + \"</white> days\" : \"\"}", fr: "{status[0].next_milestone_in > 0 ? \"<gray>Dans <white>\" + status[0].next_milestone_in + \"</white> jours\" : \"\"}", es: "{status[0].next_milestone_in > 0 ? \"<gray>En <white>\" + status[0].next_milestone_in + \"</white> días\" : \"\"}", pt: "{status[0].next_milestone_in > 0 ? \"<gray>Em <white>\" + status[0].next_milestone_in + \"</white> dias\" : \"\"}", de: "{status[0].next_milestone_in > 0 ? \"<gray>In <white>\" + status[0].next_milestone_in + \"</white> Tagen\" : \"\"}", ru: "{status[0].next_milestone_in > 0 ? \"<gray>Через <white>\" + status[0].next_milestone_in + \"</white> дн.\" : \"\"}", pl: "{status[0].next_milestone_in > 0 ? \"<gray>Za <white>\" + status[0].next_milestone_in + \"</white> dni\" : \"\"}" }
-          - ""
-          - { en: "<green>Click to see the milestones", fr: "<green>Cliquer pour voir les paliers", es: "<green>Haz clic para ver los hitos", pt: "<green>Clique para ver os marcos", de: "<green>Klicken, um die Meilensteine zu sehen", ru: "<green>Нажмите, чтобы увидеть рубежи", pl: "<green>Kliknij, aby zobaczyć progi" }
+        title: "{i18n:daily.calendar.streak.title}"
+        lore: "{i18n:daily.calendar.milestones.states.0.lore}"
         click: { left: [ { open_menu: "daily:milestones" } ] }
     image: { asset: artisan:icons/trophy, fit: native }
-    title: { en: "<gold>Streak", fr: "<gold>Streak", es: "<gold>Racha", pt: "<gold>Sequência", de: "<gold>Serie", ru: "<gold>Серия", pl: "<gold>Seria" }
-    lore:
-      - { en: "<gray>Current: <white>{status[0].streak}", fr: "<gray>Actuel : <white>{status[0].streak}", es: "<gray>Actual: <white>{status[0].streak}", pt: "<gray>Atual: <white>{status[0].streak}", de: "<gray>Aktuell: <white>{status[0].streak}", ru: "<gray>Текущая: <white>{status[0].streak}", pl: "<gray>Obecna: <white>{status[0].streak}" }
-      - { en: "<gray>Longest: <white>{status[0].longest}", fr: "<gray>Record : <white>{status[0].longest}", es: "<gray>Récord: <white>{status[0].longest}", pt: "<gray>Recorde: <white>{status[0].longest}", de: "<gray>Rekord: <white>{status[0].longest}", ru: "<gray>Рекорд: <white>{status[0].longest}", pl: "<gray>Rekord: <white>{status[0].longest}" }
-      - { en: "{status[0].broken ? \"<red>Streak lost: it starts again at 1 today\" : \"\"}", fr: "{status[0].broken ? \"<red>Streak perdu : il repart à 1 aujourd'hui\" : \"\"}", es: "{status[0].broken ? \"<red>Racha perdida: hoy vuelve a empezar en 1\" : \"\"}", pt: "{status[0].broken ? \"<red>Sequência perdida: ela recomeça em 1 hoje\" : \"\"}", de: "{status[0].broken ? \"<red>Serie verloren: sie beginnt heute wieder bei 1\" : \"\"}", ru: "{status[0].broken ? \"<red>Серия потеряна: сегодня она снова начинается с 1\" : \"\"}", pl: "{status[0].broken ? \"<red>Seria utracona: dzisiaj zaczyna się od 1\" : \"\"}" }
+    title: "{i18n:daily.calendar.streak.title}"
+    lore: "{i18n:daily.calendar.streak.lore}"
 
   # Two slots high each, on both sides of the days.
   - id: previous
@@ -180,7 +131,7 @@ elements:
         image: { asset: artisan:arrows/arrow.prev.off.1x2, fit: native }
         title: " "
     image: { asset: artisan:arrows/arrow.prev.1x2, fit: native }
-    title: { en: "<yellow>Previous days", fr: "<yellow>Jours précédents", es: "<yellow>Días anteriores", pt: "<yellow>Dias anteriores", de: "<yellow>Vorherige Tage", ru: "<yellow>Предыдущие дни", pl: "<yellow>Poprzednie dni" }
+    title: "{i18n:daily.calendar.previous.title}"
     click: { left: [ { pagination_prev: days } ] }
   - id: next
     positions: "26,35"
@@ -190,7 +141,7 @@ elements:
         image: { asset: artisan:arrows/arrow.next.off.1x2, fit: native }
         title: " "
     image: { asset: artisan:arrows/arrow.next.1x2, fit: native }
-    title: { en: "<yellow>Next days", fr: "<yellow>Jours suivants", es: "<yellow>Días siguientes", pt: "<yellow>Próximos dias", de: "<yellow>Nächste Tage", ru: "<yellow>Следующие дни", pl: "<yellow>Następne dni" }
+    title: "{i18n:daily.calendar.next.title}"
     click: { left: [ { pagination_next: days } ] }
   # Green while a reward waits, greyed otherwise, with its label.
   - id: claim
@@ -200,29 +151,25 @@ elements:
       - if:
           - expression: status[0].playtime_locked && status[0].unclaimed == 0
         component: { name: buttons/button.off, text: "{status[0].playtime_left}" }
-        title: { en: "<gray>Unlocked in <white>{status[0].playtime_left}", fr: "<gray>Débloquée dans <white>{status[0].playtime_left}", es: "<gray>Se desbloquea en <white>{status[0].playtime_left}", pt: "<gray>Desbloqueia em <white>{status[0].playtime_left}", de: "<gray>Freigeschaltet in <white>{status[0].playtime_left}", ru: "<gray>Откроется через <white>{status[0].playtime_left}", pl: "<gray>Odblokowanie za <white>{status[0].playtime_left}" }
-        lore:
-          - { en: "<dark_gray>Keep playing: the reward unlocks then", fr: "<dark_gray>Continue à jouer : elle se débloque alors", es: "<dark_gray>Sigue jugando: la recompensa se desbloqueará entonces", pt: "<dark_gray>Continue jogando: a recompensa desbloqueia então", de: "<dark_gray>Spiel weiter: dann wird die Belohnung freigeschaltet", ru: "<dark_gray>Продолжайте играть: тогда награда откроется", pl: "<dark_gray>Graj dalej: wtedy nagroda się odblokuje" }
+        title: "{i18n:daily.calendar.claim.states.0.title}"
+        lore: "{i18n:daily.calendar.claim.states.0.lore}"
       - if:
           - expression: status[0].can_claim
         component: { name: buttons/button, text: { en: Claim, fr: Réclamer, es: "Reclamar", pt: "Resgatar", de: "Abholen", ru: "Забрать", pl: "Odbierz" } }
-        title: { en: "<green>Claim your rewards", fr: "<green>Réclamer tes récompenses", es: "<green>Reclama tus recompensas", pt: "<green>Resgate suas recompensas", de: "<green>Hol deine Belohnungen ab", ru: "<green>Заберите награды", pl: "<green>Odbierz swoje nagrody" }
-        lore:
-          - { en: "{status[0].unclaimed > 1 ? \"<gray>\" + status[0].unclaimed + \" rewards waiting\" : \"\"}", fr: "{status[0].unclaimed > 1 ? \"<gray>\" + status[0].unclaimed + \" récompenses en attente\" : \"\"}", es: "{status[0].unclaimed > 1 ? \"<gray>\" + status[0].unclaimed + \" recompensas en espera\" : \"\"}", pt: "{status[0].unclaimed > 1 ? \"<gray>\" + status[0].unclaimed + \" recompensas esperando\" : \"\"}", de: "{status[0].unclaimed > 1 ? \"<gray>\" + status[0].unclaimed + \" Belohnungen warten\" : \"\"}", ru: "{status[0].unclaimed > 1 ? \"<gray>Ждут наград: \" + status[0].unclaimed : \"\"}", pl: "{status[0].unclaimed > 1 ? \"<gray>Czekające nagrody: \" + status[0].unclaimed : \"\"}" }
+        title: "{i18n:daily.calendar.claim.states.1.title}"
+        lore: "{i18n:daily.calendar.claim.states.1.lore}"
         click:
           left:
             - module_command: { command: "daily:claim" }
       - if:
           - expression: status[0].claimed_today
         component: { name: buttons/button.off, text: { en: Claim, fr: Réclamer, es: "Reclamar", pt: "Resgatar", de: "Abholen", ru: "Забрать", pl: "Odbierz" } }
-        title: { en: "<gray>✔ Reward claimed", fr: "<gray>✔ Récompense réclamée", es: "<gray>✔ Recompensa reclamada", pt: "<gray>✔ Recompensa resgatada", de: "<gray>✔ Belohnung abgeholt", ru: "<gray>✔ Награда получена", pl: "<gray>✔ Nagroda odebrana" }
-        lore:
-          - { en: "<gray>Come back tomorrow", fr: "<gray>Reviens demain", es: "<gray>Vuelve mañana", pt: "<gray>Volte amanhã", de: "<gray>Komm morgen wieder", ru: "<gray>Приходите завтра", pl: "<gray>Wróć jutro" }
-          - { en: "<gray>Next reward in <white>{status[0].until_reset}", fr: "<gray>Prochaine récompense dans <white>{status[0].until_reset}", es: "<gray>Próxima recompensa en <white>{status[0].until_reset}", pt: "<gray>Próxima recompensa em <white>{status[0].until_reset}", de: "<gray>Nächste Belohnung in <white>{status[0].until_reset}", ru: "<gray>Следующая награда через <white>{status[0].until_reset}", pl: "<gray>Następna nagroda za <white>{status[0].until_reset}" }
+        title: "{i18n:daily.calendar.claim.states.2.title}"
+        lore: "{i18n:daily.calendar.claim.states.2.lore}"
     component: { name: buttons/button.off, text: { en: Claim, fr: Réclamer, es: "Reclamar", pt: "Resgatar", de: "Abholen", ru: "Забрать", pl: "Odbierz" } }
-    title: { en: "<gray>Loading…", fr: "<gray>Chargement…", es: "<gray>Cargando…", pt: "<gray>Carregando…", de: "<gray>Lädt…", ru: "<gray>Загрузка…", pl: "<gray>Wczytywanie…" }
+    title: "{i18n:daily.calendar.claim.title}"
   - id: close
     positions: 53
     image: { asset: artisan:controls/close.1x1, fit: native }
-    title: { en: "<red>Close", fr: "<red>Fermer", es: "<red>Cerrar", pt: "<red>Fechar", de: "<red>Schließen", ru: "<red>Закрыть", pl: "<red>Zamknij" }
+    title: "{i18n:daily.common.close}"
     click: { left: [ close_menu ] }

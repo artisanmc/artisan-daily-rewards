@@ -50,3 +50,142 @@ admin:
 command:
   player_not_found: "<red>Nenhum jogador chamado <white><player></white> entrou neste servidor."
   error: "<red>Não foi possível acessar o banco de dados, veja o console."
+daily:
+  calendar:
+    claim:
+      states:
+        "0":
+          lore: "<dark_gray>Continue jogando: a recompensa desbloqueia então"
+          title: <gray>Desbloqueia em <white>{status[0].playtime_left}
+        "1":
+          lore: '{status[0].unclaimed > 1 ? "<gray>" + status[0].unclaimed + " recompensas esperando" : ""}'
+          title: <green>Resgate suas recompensas
+        "2":
+          lore: |-
+            <gray>Volte amanhã
+            <gray>Próxima recompensa em <white>{status[0].until_reset}
+          title: <gray>✔ Recompensa resgatada
+      title: <gray>Carregando…
+    days:
+      lore: |-
+        
+        <gray>Em {d.date} <dark_gray>· dia {d.cycle_day}
+        <dark_gray>Se você vier todo dia até lá
+      states:
+        "0":
+          lore: |-
+            <yellow>Hoje <gray>· dia {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ bônus de sequência: " + d.streak + " dias" : ""}
+            <green>Clique para resgatar
+          title: <green>Recompensa para resgatar
+        "1":
+          lore: |-
+            <yellow>{d.date} <gray>· dia {d.cycle_day}
+            <gray>Você esteve aqui: ainda não resgatada
+            {d.is_milestone ? "<light_purple>+ bônus de sequência: " + d.streak + " dias" : ""}
+            <green>Clique para resgatar
+        "2":
+          lore: |-
+            <yellow>Hoje <gray>· dia {d.cycle_day}
+            <gray>Próxima recompensa em <white>{status[0].until_reset}
+            {d.is_milestone ? "<light_purple>+ bônus de sequência: " + d.streak + " dias" : ""}
+          title: <gray>✔ Resgatada
+        "3":
+          lore: |-
+            <gray>{d.date} · dia {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ bônus de sequência: " + d.streak + " dias" : ""}
+        "4":
+          lore: |-
+            <gray>{d.date}: dia perdido
+            <gray>Um congelamento cobriu: a sequência e
+            <gray>as recompensas pausaram, nada se perde.
+          title: <aqua>✚ Congelamento usado
+        "5":
+          lore: "<gray>{d.date}: você não esteve aqui"
+          title: <red>✘ Perdido
+        "7":
+          lore: |-
+            
+            <gray>Em {d.date} <dark_gray>· dia {d.cycle_day}
+            <light_purple>+ bônus de sequência: {d.streak} dias
+            <dark_gray>Se você vier todo dia até lá
+    freezes:
+      lore: |-
+        <gray>Um congelamento cobre um dia perdido.
+        <gray>A sequência e as recompensas ficam
+        <gray>pausadas: nada se perde.
+        <gray>Com mais dias perdidos que congelamentos,
+        <gray>a sequência recomeça.
+
+        {status[0].next_freeze_in > 1 ? "<aqua>Próximo congelamento em <white>" + status[0].next_freeze_in + "</white> dias de sequência" : ""}
+        {status[0].next_freeze_in == 1 ? "<aqua>Próximo congelamento amanhã" : ""}
+        {status[0].next_freeze_in == 0 ? "<aqua>Próximo congelamento hoje" : ""}
+        {status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? "<dark_gray>Estoque cheio: nenhum ganho até usar um" : ""}
+      title: "<aqua>Congelamentos: <white>{status[0].freezes}/{status[0].freeze_max}"
+    milestones:
+      lore: |-
+        {status[0].next_milestone > 0 ? "<gray>Próximo: <white>" + status[0].next_milestone + " dias</white> de sequência" : "<gray>Nenhum marco restante"}
+        {status[0].next_milestone_in == 0 ? "<yellow>Hoje" : ""}
+        {status[0].next_milestone_in > 0 ? "<gray>Em <white>" + status[0].next_milestone_in + "</white> dias" : ""}
+
+        <green>Clique para ver todos
+      states:
+        "0":
+          lore: |-
+            <gray>Atual: <white>{status[0].streak}
+            <gray>Recorde: <white>{status[0].longest}
+            {status[0].broken ? "<red>Sequência perdida: ela recomeça em 1 hoje" : ""}
+
+            {status[0].next_milestone > 0 ? "<gray>Próximo marco: <white>" + status[0].next_milestone + " dias</white> de sequência" : "<gray>Nenhum marco restante"}
+            {status[0].next_milestone_in == 0 ? "<yellow>Hoje" : ""}
+            {status[0].next_milestone_in > 0 ? "<gray>Em <white>" + status[0].next_milestone_in + "</white> dias" : ""}
+
+            <green>Clique para ver os marcos
+      title: <light_purple>Marcos de sequência
+    next:
+      title: <yellow>Próximos dias
+    previous:
+      title: <yellow>Dias anteriores
+    streak:
+      lore: |-
+        <gray>Atual: <white>{status[0].streak}
+        <gray>Recorde: <white>{status[0].longest}
+        {status[0].broken ? "<red>Sequência perdida: ela recomeça em 1 hoje" : ""}
+      title: <gold>Sequência
+    title: <dark_gray>Recompensas diárias
+  common:
+    close: <red>Fechar
+    streak_day: Dia {status[0].today_streak}
+  milestones:
+    back:
+      title: <yellow>Voltar ao calendário
+    empty:
+      lore: <dark_gray>O servidor não tem mais marcos por vir.
+      title: <gray>Nenhum marco restante
+    milestones:
+      lore: |-
+        
+        <light_purple>{m.streak} dias de sequência
+        <gray>Em {m.offset} dias <dark_gray>· em {m.date}
+        {m.repeats ? "<dark_gray>De novo a cada " + m.every + " dias" : "<dark_gray>Uma vez por sequência"}
+        <dark_gray>Se você vier todo dia até lá
+      states:
+        "0":
+          lore: |-
+            
+            <light_purple>{m.streak} dias de sequência <yellow>· hoje
+            {m.repeats ? "<dark_gray>De novo a cada " + m.every + " dias" : "<dark_gray>Uma vez por sequência"}
+    next:
+      title: <yellow>Próximos marcos
+    previous:
+      title: <yellow>Marcos anteriores
+    streak:
+      lore: |-
+        <gray>Recorde: <white>{status[0].longest}
+
+        <gray>Um marco é pago com o dia que o alcança,
+        <gray>além da recompensa do dia.
+        <gray>Uma sequência quebrada os reinicia.
+      title: "<gold>Sequência: <white>{status[0].streak}"
+    title: <dark_gray>Marcos de sequência
+    title_textured: Marcos de sequência

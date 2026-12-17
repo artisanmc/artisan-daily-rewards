@@ -51,3 +51,142 @@ admin:
 command:
   player_not_found: "<red>No player named <white><player></white> has joined this server."
   error: "<red>The database could not be reached, see the console."
+daily:
+  calendar:
+    claim:
+      states:
+        "0":
+          lore: "<dark_gray>Keep playing: the reward unlocks then"
+          title: <gray>Unlocked in <white>{status[0].playtime_left}
+        "1":
+          lore: '{status[0].unclaimed > 1 ? "<gray>" + status[0].unclaimed + " rewards waiting" : ""}'
+          title: <green>Claim your rewards
+        "2":
+          lore: |-
+            <gray>Come back tomorrow
+            <gray>Next reward in <white>{status[0].until_reset}
+          title: <gray>✔ Reward claimed
+      title: <gray>Loading…
+    days:
+      lore: |-
+        
+        <gray>On {d.date} <dark_gray>· day {d.cycle_day}
+        <dark_gray>If you come every day until then
+      states:
+        "0":
+          lore: |-
+            <yellow>Today <gray>· day {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ streak bonus: " + d.streak + " days" : ""}
+            <green>Click to claim
+          title: <green>Reward to claim
+        "1":
+          lore: |-
+            <yellow>{d.date} <gray>· day {d.cycle_day}
+            <gray>You were there: not claimed yet
+            {d.is_milestone ? "<light_purple>+ streak bonus: " + d.streak + " days" : ""}
+            <green>Click to claim
+        "2":
+          lore: |-
+            <yellow>Today <gray>· day {d.cycle_day}
+            <gray>Next reward in <white>{status[0].until_reset}
+            {d.is_milestone ? "<light_purple>+ streak bonus: " + d.streak + " days" : ""}
+          title: <gray>✔ Claimed
+        "3":
+          lore: |-
+            <gray>{d.date} · day {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ streak bonus: " + d.streak + " days" : ""}
+        "4":
+          lore: |-
+            <gray>{d.date}: missed day
+            <gray>A freeze covered it: the streak and
+            <gray>the rewards were paused, nothing is lost.
+          title: <aqua>✚ Freeze used
+        "5":
+          lore: "<gray>{d.date}: you were not there"
+          title: <red>✘ Missed
+        "7":
+          lore: |-
+            
+            <gray>On {d.date} <dark_gray>· day {d.cycle_day}
+            <light_purple>+ streak bonus: {d.streak} days
+            <dark_gray>If you come every day until then
+    freezes:
+      lore: |-
+        <gray>A freeze covers one missed day.
+        <gray>The streak and the rewards are then
+        <gray>paused: nothing is lost.
+        <gray>With more days missed than freezes,
+        <gray>the streak starts over.
+
+        {status[0].next_freeze_in > 1 ? "<aqua>Next freeze in <white>" + status[0].next_freeze_in + "</white> days of streak" : ""}
+        {status[0].next_freeze_in == 1 ? "<aqua>Next freeze tomorrow" : ""}
+        {status[0].next_freeze_in == 0 ? "<aqua>Next freeze today" : ""}
+        {status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? "<dark_gray>Stock full: none earned until one is used" : ""}
+      title: "<aqua>Freezes: <white>{status[0].freezes}/{status[0].freeze_max}"
+    milestones:
+      lore: |-
+        {status[0].next_milestone > 0 ? "<gray>Next: <white>" + status[0].next_milestone + " days</white> of streak" : "<gray>No milestone left"}
+        {status[0].next_milestone_in == 0 ? "<yellow>Today" : ""}
+        {status[0].next_milestone_in > 0 ? "<gray>In <white>" + status[0].next_milestone_in + "</white> days" : ""}
+
+        <green>Click to see them all
+      states:
+        "0":
+          lore: |-
+            <gray>Current: <white>{status[0].streak}
+            <gray>Longest: <white>{status[0].longest}
+            {status[0].broken ? "<red>Streak lost: it starts again at 1 today" : ""}
+
+            {status[0].next_milestone > 0 ? "<gray>Next milestone: <white>" + status[0].next_milestone + " days</white> of streak" : "<gray>No milestone left"}
+            {status[0].next_milestone_in == 0 ? "<yellow>Today" : ""}
+            {status[0].next_milestone_in > 0 ? "<gray>In <white>" + status[0].next_milestone_in + "</white> days" : ""}
+
+            <green>Click to see the milestones
+      title: <light_purple>Streak milestones
+    next:
+      title: <yellow>Next days
+    previous:
+      title: <yellow>Previous days
+    streak:
+      lore: |-
+        <gray>Current: <white>{status[0].streak}
+        <gray>Longest: <white>{status[0].longest}
+        {status[0].broken ? "<red>Streak lost: it starts again at 1 today" : ""}
+      title: <gold>Streak
+    title: <dark_gray>Daily rewards
+  common:
+    close: <red>Close
+    streak_day: Day {status[0].today_streak}
+  milestones:
+    back:
+      title: <yellow>Back to the calendar
+    empty:
+      lore: <dark_gray>The server has no milestone to come.
+      title: <gray>No milestone left
+    milestones:
+      lore: |-
+        
+        <light_purple>{m.streak} days of streak
+        <gray>In {m.offset} days <dark_gray>· on {m.date}
+        {m.repeats ? "<dark_gray>Again every " + m.every + " days" : "<dark_gray>Once per streak"}
+        <dark_gray>If you come every day until then
+      states:
+        "0":
+          lore: |-
+            
+            <light_purple>{m.streak} days of streak <yellow>· today
+            {m.repeats ? "<dark_gray>Again every " + m.every + " days" : "<dark_gray>Once per streak"}
+    next:
+      title: <yellow>Next milestones
+    previous:
+      title: <yellow>Previous milestones
+    streak:
+      lore: |-
+        <gray>Longest: <white>{status[0].longest}
+
+        <gray>A milestone is paid with the day that reaches it,
+        <gray>on top of the day's reward.
+        <gray>A broken streak starts them again.
+      title: "<gold>Streak: <white>{status[0].streak}"
+    title: <dark_gray>Streak milestones
+    title_textured: Streak milestones
