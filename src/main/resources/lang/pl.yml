@@ -50,3 +50,142 @@ admin:
 command:
   player_not_found: "<red>Żaden gracz o nicku <white><player></white> nie dołączył do tego serwera."
   error: "<red>Brak połączenia z bazą danych, zobacz konsolę."
+daily:
+  calendar:
+    claim:
+      states:
+        "0":
+          lore: "<dark_gray>Graj dalej: wtedy nagroda się odblokuje"
+          title: <gray>Odblokowanie za <white>{status[0].playtime_left}
+        "1":
+          lore: '{status[0].unclaimed > 1 ? "<gray>Czekające nagrody: " + status[0].unclaimed : ""}'
+          title: <green>Odbierz swoje nagrody
+        "2":
+          lore: |-
+            <gray>Wróć jutro
+            <gray>Następna nagroda za <white>{status[0].until_reset}
+          title: <gray>✔ Nagroda odebrana
+      title: <gray>Wczytywanie…
+    days:
+      lore: |-
+        
+        <gray>{d.date} <dark_gray>· dzień {d.cycle_day}
+        <dark_gray>Jeśli będziesz przychodzić codziennie do tego czasu
+      states:
+        "0":
+          lore: |-
+            <yellow>Dzisiaj <gray>· dzień {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ bonus serii: " + d.streak + " dni" : ""}
+            <green>Kliknij, aby odebrać
+          title: <green>Nagroda do odebrania
+        "1":
+          lore: |-
+            <yellow>{d.date} <gray>· dzień {d.cycle_day}
+            <gray>Byłeś: jeszcze nieodebrana
+            {d.is_milestone ? "<light_purple>+ bonus serii: " + d.streak + " dni" : ""}
+            <green>Kliknij, aby odebrać
+        "2":
+          lore: |-
+            <yellow>Dzisiaj <gray>· dzień {d.cycle_day}
+            <gray>Następna nagroda za <white>{status[0].until_reset}
+            {d.is_milestone ? "<light_purple>+ bonus serii: " + d.streak + " dni" : ""}
+          title: <gray>✔ Odebrana
+        "3":
+          lore: |-
+            <gray>{d.date} · dzień {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ bonus serii: " + d.streak + " dni" : ""}
+        "4":
+          lore: |-
+            <gray>{d.date}: opuszczony dzień
+            <gray>Pokryło go zamrożenie: seria i
+            <gray>nagrody wstrzymane, nic nie przepada.
+          title: <aqua>✚ Użyto zamrożenia
+        "5":
+          lore: "<gray>{d.date}: nie było cię"
+          title: <red>✘ Opuszczony
+        "7":
+          lore: |-
+            
+            <gray>{d.date} <dark_gray>· dzień {d.cycle_day}
+            <light_purple>+ bonus serii: {d.streak} dni
+            <dark_gray>Jeśli będziesz przychodzić codziennie do tego czasu
+    freezes:
+      lore: |-
+        <gray>Zamrożenie pokrywa jeden opuszczony dzień.
+        <gray>Seria i nagrody są wtedy
+        <gray>wstrzymane: nic nie przepada.
+        <gray>Gdy opuszczonych dni jest więcej niż zamrożeń,
+        <gray>seria zaczyna się od nowa.
+
+        {status[0].next_freeze_in > 1 ? "<aqua>Następne zamrożenie za <white>" + status[0].next_freeze_in + "</white> dni serii" : ""}
+        {status[0].next_freeze_in == 1 ? "<aqua>Następne zamrożenie jutro" : ""}
+        {status[0].next_freeze_in == 0 ? "<aqua>Następne zamrożenie dzisiaj" : ""}
+        {status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? "<dark_gray>Zapas pełny: nowe nie przybędą, dopóki nie użyjesz jednego" : ""}
+      title: "<aqua>Zamrożenia: <white>{status[0].freezes}/{status[0].freeze_max}"
+    milestones:
+      lore: |-
+        {status[0].next_milestone > 0 ? "<gray>Następny: <white>" + status[0].next_milestone + " dni</white> serii" : "<gray>Nie ma już progów"}
+        {status[0].next_milestone_in == 0 ? "<yellow>Dzisiaj" : ""}
+        {status[0].next_milestone_in > 0 ? "<gray>Za <white>" + status[0].next_milestone_in + "</white> dni" : ""}
+
+        <green>Kliknij, aby zobaczyć wszystkie
+      states:
+        "0":
+          lore: |-
+            <gray>Obecna: <white>{status[0].streak}
+            <gray>Rekord: <white>{status[0].longest}
+            {status[0].broken ? "<red>Seria utracona: dzisiaj zaczyna się od 1" : ""}
+
+            {status[0].next_milestone > 0 ? "<gray>Następny próg: <white>" + status[0].next_milestone + " dni</white> serii" : "<gray>Nie ma już progów"}
+            {status[0].next_milestone_in == 0 ? "<yellow>Dzisiaj" : ""}
+            {status[0].next_milestone_in > 0 ? "<gray>Za <white>" + status[0].next_milestone_in + "</white> dni" : ""}
+
+            <green>Kliknij, aby zobaczyć progi
+      title: <light_purple>Progi serii
+    next:
+      title: <yellow>Następne dni
+    previous:
+      title: <yellow>Poprzednie dni
+    streak:
+      lore: |-
+        <gray>Obecna: <white>{status[0].streak}
+        <gray>Rekord: <white>{status[0].longest}
+        {status[0].broken ? "<red>Seria utracona: dzisiaj zaczyna się od 1" : ""}
+      title: <gold>Seria
+    title: <dark_gray>Codzienne nagrody
+  common:
+    close: <red>Zamknij
+    streak_day: Dzień {status[0].today_streak}
+  milestones:
+    back:
+      title: <yellow>Wróć do kalendarza
+    empty:
+      lore: <dark_gray>Serwer nie ma więcej nadchodzących progów.
+      title: <gray>Nie ma już progów
+    milestones:
+      lore: |-
+        
+        <light_purple>{m.streak} dni serii
+        <gray>Za {m.offset} dni <dark_gray>· {m.date}
+        {m.repeats ? "<dark_gray>Ponownie co " + m.every + " dni" : "<dark_gray>Raz na serię"}
+        <dark_gray>Jeśli będziesz przychodzić codziennie do tego czasu
+      states:
+        "0":
+          lore: |-
+            
+            <light_purple>{m.streak} dni serii <yellow>· dzisiaj
+            {m.repeats ? "<dark_gray>Ponownie co " + m.every + " dni" : "<dark_gray>Raz na serię"}
+    next:
+      title: <yellow>Następne progi
+    previous:
+      title: <yellow>Poprzednie progi
+    streak:
+      lore: |-
+        <gray>Rekord: <white>{status[0].longest}
+
+        <gray>Próg jest wypłacany w dniu, który go osiąga,
+        <gray>oprócz nagrody dnia.
+        <gray>Przerwana seria zaczyna je od nowa.
+      title: "<gold>Seria: <white>{status[0].streak}"
+    title: <dark_gray>Progi serii
+    title_textured: Progi serii

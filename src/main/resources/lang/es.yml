@@ -50,3 +50,142 @@ admin:
 command:
   player_not_found: "<red>Ningún jugador llamado <white><player></white> ha entrado en este servidor."
   error: "<red>No se ha podido acceder a la base de datos, mira la consola."
+daily:
+  calendar:
+    claim:
+      states:
+        "0":
+          lore: "<dark_gray>Sigue jugando: la recompensa se desbloqueará entonces"
+          title: <gray>Se desbloquea en <white>{status[0].playtime_left}
+        "1":
+          lore: '{status[0].unclaimed > 1 ? "<gray>" + status[0].unclaimed + " recompensas en espera" : ""}'
+          title: <green>Reclama tus recompensas
+        "2":
+          lore: |-
+            <gray>Vuelve mañana
+            <gray>Próxima recompensa en <white>{status[0].until_reset}
+          title: <gray>✔ Recompensa reclamada
+      title: <gray>Cargando…
+    days:
+      lore: |-
+        
+        <gray>El {d.date} <dark_gray>· día {d.cycle_day}
+        <dark_gray>Si vienes cada día hasta entonces
+      states:
+        "0":
+          lore: |-
+            <yellow>Hoy <gray>· día {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ bonus de racha: " + d.streak + " días" : ""}
+            <green>Haz clic para reclamar
+          title: <green>Recompensa por reclamar
+        "1":
+          lore: |-
+            <yellow>{d.date} <gray>· día {d.cycle_day}
+            <gray>Estuviste: aún sin reclamar
+            {d.is_milestone ? "<light_purple>+ bonus de racha: " + d.streak + " días" : ""}
+            <green>Haz clic para reclamar
+        "2":
+          lore: |-
+            <yellow>Hoy <gray>· día {d.cycle_day}
+            <gray>Próxima recompensa en <white>{status[0].until_reset}
+            {d.is_milestone ? "<light_purple>+ bonus de racha: " + d.streak + " días" : ""}
+          title: <gray>✔ Reclamada
+        "3":
+          lore: |-
+            <gray>{d.date} · día {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ bonus de racha: " + d.streak + " días" : ""}
+        "4":
+          lore: |-
+            <gray>{d.date}: día perdido
+            <gray>Una congelación lo cubrió: la racha y
+            <gray>las recompensas se pausaron, no se pierde nada.
+          title: <aqua>✚ Congelación usada
+        "5":
+          lore: "<gray>{d.date}: no estuviste"
+          title: <red>✘ Perdido
+        "7":
+          lore: |-
+            
+            <gray>El {d.date} <dark_gray>· día {d.cycle_day}
+            <light_purple>+ bonus de racha: {d.streak} días
+            <dark_gray>Si vienes cada día hasta entonces
+    freezes:
+      lore: |-
+        <gray>Una congelación cubre un día perdido.
+        <gray>La racha y las recompensas quedan
+        <gray>en pausa: no se pierde nada.
+        <gray>Con más días perdidos que congelaciones,
+        <gray>la racha vuelve a empezar.
+
+        {status[0].next_freeze_in > 1 ? "<aqua>Próxima congelación en <white>" + status[0].next_freeze_in + "</white> días de racha" : ""}
+        {status[0].next_freeze_in == 1 ? "<aqua>Próxima congelación mañana" : ""}
+        {status[0].next_freeze_in == 0 ? "<aqua>Próxima congelación hoy" : ""}
+        {status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? "<dark_gray>Reserva llena: no ganarás más hasta usar una" : ""}
+      title: "<aqua>Congelaciones: <white>{status[0].freezes}/{status[0].freeze_max}"
+    milestones:
+      lore: |-
+        {status[0].next_milestone > 0 ? "<gray>Próximo: <white>" + status[0].next_milestone + " días</white> de racha" : "<gray>No quedan hitos"}
+        {status[0].next_milestone_in == 0 ? "<yellow>Hoy" : ""}
+        {status[0].next_milestone_in > 0 ? "<gray>En <white>" + status[0].next_milestone_in + "</white> días" : ""}
+
+        <green>Haz clic para verlos todos
+      states:
+        "0":
+          lore: |-
+            <gray>Actual: <white>{status[0].streak}
+            <gray>Récord: <white>{status[0].longest}
+            {status[0].broken ? "<red>Racha perdida: hoy vuelve a empezar en 1" : ""}
+
+            {status[0].next_milestone > 0 ? "<gray>Próximo hito: <white>" + status[0].next_milestone + " días</white> de racha" : "<gray>No quedan hitos"}
+            {status[0].next_milestone_in == 0 ? "<yellow>Hoy" : ""}
+            {status[0].next_milestone_in > 0 ? "<gray>En <white>" + status[0].next_milestone_in + "</white> días" : ""}
+
+            <green>Haz clic para ver los hitos
+      title: <light_purple>Hitos de racha
+    next:
+      title: <yellow>Días siguientes
+    previous:
+      title: <yellow>Días anteriores
+    streak:
+      lore: |-
+        <gray>Actual: <white>{status[0].streak}
+        <gray>Récord: <white>{status[0].longest}
+        {status[0].broken ? "<red>Racha perdida: hoy vuelve a empezar en 1" : ""}
+      title: <gold>Racha
+    title: <dark_gray>Recompensas diarias
+  common:
+    close: <red>Cerrar
+    streak_day: Día {status[0].today_streak}
+  milestones:
+    back:
+      title: <yellow>Volver al calendario
+    empty:
+      lore: <dark_gray>El servidor no tiene más hitos por venir.
+      title: <gray>No quedan hitos
+    milestones:
+      lore: |-
+        
+        <light_purple>{m.streak} días de racha
+        <gray>En {m.offset} días <dark_gray>· el {m.date}
+        {m.repeats ? "<dark_gray>De nuevo cada " + m.every + " días" : "<dark_gray>Una vez por racha"}
+        <dark_gray>Si vienes cada día hasta entonces
+      states:
+        "0":
+          lore: |-
+            
+            <light_purple>{m.streak} días de racha <yellow>· hoy
+            {m.repeats ? "<dark_gray>De nuevo cada " + m.every + " días" : "<dark_gray>Una vez por racha"}
+    next:
+      title: <yellow>Hitos siguientes
+    previous:
+      title: <yellow>Hitos anteriores
+    streak:
+      lore: |-
+        <gray>Récord: <white>{status[0].longest}
+
+        <gray>Un hito se paga con el día que lo alcanza,
+        <gray>además de la recompensa del día.
+        <gray>Una racha rota los reinicia.
+      title: "<gold>Racha: <white>{status[0].streak}"
+    title: <dark_gray>Hitos de racha
+    title_textured: Hitos de racha

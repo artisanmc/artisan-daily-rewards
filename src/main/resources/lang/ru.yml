@@ -50,3 +50,142 @@ admin:
 command:
   player_not_found: "<red>Игрок с именем <white><player></white> никогда не заходил на этот сервер."
   error: "<red>Нет доступа к базе данных, см. консоль."
+daily:
+  calendar:
+    claim:
+      states:
+        "0":
+          lore: "<dark_gray>Продолжайте играть: тогда награда откроется"
+          title: <gray>Откроется через <white>{status[0].playtime_left}
+        "1":
+          lore: '{status[0].unclaimed > 1 ? "<gray>Ждут наград: " + status[0].unclaimed : ""}'
+          title: <green>Заберите награды
+        "2":
+          lore: |-
+            <gray>Приходите завтра
+            <gray>Следующая награда через <white>{status[0].until_reset}
+          title: <gray>✔ Награда получена
+      title: <gray>Загрузка…
+    days:
+      lore: |-
+        
+        <gray>{d.date} <dark_gray>· день {d.cycle_day}
+        <dark_gray>Если будете заходить каждый день до тех пор
+      states:
+        "0":
+          lore: |-
+            <yellow>Сегодня <gray>· день {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ бонус серии: " + d.streak + " дн." : ""}
+            <green>Нажмите, чтобы забрать
+          title: <green>Награда ждёт
+        "1":
+          lore: |-
+            <yellow>{d.date} <gray>· день {d.cycle_day}
+            <gray>Вы были здесь: ещё не забрано
+            {d.is_milestone ? "<light_purple>+ бонус серии: " + d.streak + " дн." : ""}
+            <green>Нажмите, чтобы забрать
+        "2":
+          lore: |-
+            <yellow>Сегодня <gray>· день {d.cycle_day}
+            <gray>Следующая награда через <white>{status[0].until_reset}
+            {d.is_milestone ? "<light_purple>+ бонус серии: " + d.streak + " дн." : ""}
+          title: <gray>✔ Получено
+        "3":
+          lore: |-
+            <gray>{d.date} · день {d.cycle_day}
+            {d.is_milestone ? "<light_purple>+ бонус серии: " + d.streak + " дн." : ""}
+        "4":
+          lore: |-
+            <gray>{d.date}: пропущенный день
+            <gray>Его покрыла заморозка: серия и
+            <gray>награды на паузе, ничего не потеряно.
+          title: <aqua>✚ Использована заморозка
+        "5":
+          lore: "<gray>{d.date}: вас не было"
+          title: <red>✘ Пропущен
+        "7":
+          lore: |-
+            
+            <gray>{d.date} <dark_gray>· день {d.cycle_day}
+            <light_purple>+ бонус серии: {d.streak} дн.
+            <dark_gray>Если будете заходить каждый день до тех пор
+    freezes:
+      lore: |-
+        <gray>Заморозка покрывает один пропущенный день.
+        <gray>Серия и награды при этом
+        <gray>на паузе: ничего не потеряно.
+        <gray>Если пропущено больше дней, чем заморозок,
+        <gray>серия начинается заново.
+
+        {status[0].next_freeze_in > 1 ? "<aqua>Следующая заморозка через <white>" + status[0].next_freeze_in + "</white> дн. серии" : ""}
+        {status[0].next_freeze_in == 1 ? "<aqua>Следующая заморозка завтра" : ""}
+        {status[0].next_freeze_in == 0 ? "<aqua>Следующая заморозка сегодня" : ""}
+        {status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? "<dark_gray>Запас полон: новые не начисляются, пока не потратите одну" : ""}
+      title: "<aqua>Заморозки: <white>{status[0].freezes}/{status[0].freeze_max}"
+    milestones:
+      lore: |-
+        {status[0].next_milestone > 0 ? "<gray>Следующий: <white>" + status[0].next_milestone + " дн.</white> серии" : "<gray>Рубежей больше нет"}
+        {status[0].next_milestone_in == 0 ? "<yellow>Сегодня" : ""}
+        {status[0].next_milestone_in > 0 ? "<gray>Через <white>" + status[0].next_milestone_in + "</white> дн." : ""}
+
+        <green>Нажмите, чтобы увидеть все
+      states:
+        "0":
+          lore: |-
+            <gray>Текущая: <white>{status[0].streak}
+            <gray>Рекорд: <white>{status[0].longest}
+            {status[0].broken ? "<red>Серия потеряна: сегодня она снова начинается с 1" : ""}
+
+            {status[0].next_milestone > 0 ? "<gray>Следующий рубеж: <white>" + status[0].next_milestone + " дн.</white> серии" : "<gray>Рубежей больше нет"}
+            {status[0].next_milestone_in == 0 ? "<yellow>Сегодня" : ""}
+            {status[0].next_milestone_in > 0 ? "<gray>Через <white>" + status[0].next_milestone_in + "</white> дн." : ""}
+
+            <green>Нажмите, чтобы увидеть рубежи
+      title: <light_purple>Рубежи серии
+    next:
+      title: <yellow>Следующие дни
+    previous:
+      title: <yellow>Предыдущие дни
+    streak:
+      lore: |-
+        <gray>Текущая: <white>{status[0].streak}
+        <gray>Рекорд: <white>{status[0].longest}
+        {status[0].broken ? "<red>Серия потеряна: сегодня она снова начинается с 1" : ""}
+      title: <gold>Серия
+    title: <dark_gray>Ежедневные награды
+  common:
+    close: <red>Закрыть
+    streak_day: День {status[0].today_streak}
+  milestones:
+    back:
+      title: <yellow>Назад к календарю
+    empty:
+      lore: <dark_gray>На сервере больше нет предстоящих рубежей.
+      title: <gray>Рубежей больше нет
+    milestones:
+      lore: |-
+        
+        <light_purple>{m.streak} дн. серии
+        <gray>Через {m.offset} дн. <dark_gray>· {m.date}
+        {m.repeats ? "<dark_gray>Снова каждые " + m.every + " дн." : "<dark_gray>Один раз за серию"}
+        <dark_gray>Если будете заходить каждый день до тех пор
+      states:
+        "0":
+          lore: |-
+            
+            <light_purple>{m.streak} дн. серии <yellow>· сегодня
+            {m.repeats ? "<dark_gray>Снова каждые " + m.every + " дн." : "<dark_gray>Один раз за серию"}
+    next:
+      title: <yellow>Следующие рубежи
+    previous:
+      title: <yellow>Предыдущие рубежи
+    streak:
+      lore: |-
+        <gray>Рекорд: <white>{status[0].longest}
+
+        <gray>Рубеж выдаётся в день, когда он достигнут,
+        <gray>вдобавок к награде дня.
+        <gray>Прерванная серия начинает их заново.
+      title: "<gold>Серия: <white>{status[0].streak}"
+    title: <dark_gray>Рубежи серии
+    title_textured: Рубежи серии
