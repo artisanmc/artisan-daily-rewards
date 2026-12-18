@@ -19,7 +19,7 @@ sidebar:
 
 Artisan keeps these files in `plugins/Artisan/modules/installed/daily/`:
 
-| Path | What |
+| Path | Contents |
 |---|---|
 | `settings/settings.yml` | [Settings](../configuration/settings/): reset time, auto-claim, playtime, reminder, freezes |
 | `settings/rewards.yml` | [Rewards](../configuration/rewards/): the cycle and the reward of each day |
@@ -31,7 +31,8 @@ an edited one stays yours until **Reset** in the editor.
 
 ## Coming from an older version
 
-Before version 2 of these files, everything was in `data/calendar.yml`. At start, an edited
-`data/calendar.yml` is split into `settings.yml` and `rewards.yml`; the old one is copied to
-`plugins/ArtisanDailyRewards/calendar-<date>.yml`, then removed. When both new files already exist, it
-is left as is and no longer read.
+On startup, Artisan splits a customized `data/calendar.yml` into `settings.yml`
+and `rewards.yml`. It backs up the old file as
+`plugins/ArtisanDailyRewards/calendar-<date>.yml` before removing it.
+
+If both new files exist, Artisan leaves the old file in place and ignores it.
