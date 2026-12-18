@@ -2,7 +2,7 @@
 title: settings.yml
 description: When the game day ends, auto-claim, playtime, the join reminder and the freezes.
 sidebar:
-  order: 1
+  order: 2
 ---
 
 `plugins/Artisan/modules/installed/daily/settings/settings.yml` sets how days count. Edit it in the editor (the
@@ -42,6 +42,8 @@ when they cover every missed day: 3 days missed with 2 freezes break the streak 
 
 A claim is recorded in the database before the actions run, so two servers on one database never pay one
 reward twice. A player who leaves before the reward is handed out gets it at their next join.
+
+See [how to claim rewards automatically after 15 minutes of play](../../recipes/min-playtime/).
 
 ## Messages
 

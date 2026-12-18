@@ -1,8 +1,9 @@
 ---
 title: Play before claiming
 description: Count a day only after 15 minutes of play, and claim automatically.
+topic: daily-rewards
 sidebar:
-  order: 2
+  hidden: true
 ---
 
 A day counts after 15 minutes played that day (sessions add up, a restart keeps them), and its reward is claimed for the player at once.

@@ -2,7 +2,7 @@
 title: Commands and permissions
 description: /dailyrewards, /dailyadmin and the permissions.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 | Command | Permission | Effect | Example |
