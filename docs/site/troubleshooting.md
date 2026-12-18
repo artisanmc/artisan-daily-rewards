@@ -7,7 +7,7 @@ sidebar:
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| The plugin disables itself: `Artisan is required but its API is not available` or `Artisan API … is too old` | Artisan is missing or older than API 1.28.0. | Install or update Artisan. |
+| The plugin disables itself: `Artisan is required but its API is not available` or `Artisan API … is too old` | Artisan is missing or older than API 1.30.0. | Install or update Artisan. |
 | `Play … more to claim today's reward.` | `min_playtime_minutes` is not reached today (sessions add up). | Wait, or lower the setting. |
 | `Your streak changed at the same time elsewhere, please try again.` | Two servers on one database claimed at the same moment. | Claim again: one of the two claims went through. |
 | `Daily rewards are paused on this server, ask an administrator.` | This server's time zone differs from the one recorded in the shared database: claiming would pay a day twice. The console names both zones. | Run every server on the shared database in the same time zone (`-Duser.timezone=…`), then restart. |

@@ -7,6 +7,11 @@ sidebar:
 
 ## Unreleased
 
+## 1.2.0 (2026-12-18)
+
+- Requires Artisan API 1.30.0 (Artisan 1.3.0 or later).
+- Simplified Chinese (`lang/zh.yml`): player messages, shipped menus and the editor view.
+- The module's files move once, at start, to `plugins/Artisan/modules/installed/daily/`.
 - The shipped menus' texts are keys of the lang files (`daily.<menu>.<button>.<field>`), the same for
   the menu and its textured version.
 - A reward icon's inline title and lore are read in the project's source language (`source_lang`, the

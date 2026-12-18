@@ -28,7 +28,7 @@ import java.util.logging.Level;
 public final class DailyRewardsPlugin extends JavaPlugin {
 
     /** The oldest Artisan API this plugin runs on. */
-    public static final String MIN_API_VERSION = "1.28.0";
+    public static final String MIN_API_VERSION = "1.30.0";
 
     private @Nullable ArtisanAPI api;
     private @Nullable DailyService service;
