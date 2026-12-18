@@ -53,6 +53,8 @@ command:
   error: "<red>The database could not be reached, see the console."
 daily:
   calendar:
+    claim_text: "Claim"
+    title_textured: "Daily rewards"
     claim:
       states:
         "0":

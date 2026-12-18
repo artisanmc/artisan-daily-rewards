@@ -53,6 +53,8 @@ command:
   error: "<red>无法连接数据库，请查看控制台。"
 daily:
   calendar:
+    claim_text: "领取"
+    title_textured: "每日奖励"
     claim:
       states:
         "0":

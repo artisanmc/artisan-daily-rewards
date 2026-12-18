@@ -52,6 +52,8 @@ command:
   error: "<red>Brak połączenia z bazą danych, zobacz konsolę."
 daily:
   calendar:
+    claim_text: "Odbierz"
+    title_textured: "Codzienne nagrody"
     claim:
       states:
         "0":

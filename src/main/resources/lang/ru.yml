@@ -52,6 +52,8 @@ command:
   error: "<red>Нет доступа к базе данных, см. консоль."
 daily:
   calendar:
+    claim_text: "Забрать"
+    title_textured: "Ежедневные награды"
     claim:
       states:
         "0":
