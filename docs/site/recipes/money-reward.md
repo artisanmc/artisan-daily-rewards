@@ -1,8 +1,9 @@
 ---
 title: Money and a command as a reward
 description: Pay money and run a console command, using the streak in the reward.
+topic: daily-rewards
 sidebar:
-  order: 3
+  hidden: true
 ---
 
 Every day pays 100 coins and tells the player their streak; day 28 also gives a crate key through your
@@ -10,6 +11,7 @@ crates plugin.
 
 ```yaml
 # plugins/Artisan/modules/installed/daily/settings/rewards.yml
+with_default_day: true
 default_day:
   icon: { material: SUNFLOWER, count: 1, title: { en: "<yellow>100 coins" } }
   actions:

@@ -2,7 +2,7 @@
 title: settings.yml
 description: When the game day ends, auto-claim, playtime, the join reminder and the freezes.
 sidebar:
-  order: 1
+  order: 2
 ---
 
 Set the reset time, minimum playtime and freeze limits in
@@ -44,6 +44,8 @@ the player returns. Freezes only apply if they cover the entire gap.
 
 Artisan records each claim before delivery to prevent double payouts across servers.
 If a player disconnects before delivery, they receive the reward on their next join.
+
+See [how to claim rewards automatically after 15 minutes of play](../../recipes/min-playtime/).
 
 ## Messages
 
