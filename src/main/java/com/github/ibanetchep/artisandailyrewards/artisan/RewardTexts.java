@@ -122,7 +122,7 @@ final class RewardTexts {
         return false;
     }
 
-    /** A lang file's nested sections as dotted keys, {@code a: {b: x}} → {@code a.b = x}. */
+    /** A lang file's nested sections as dotted keys, {@code a: {b: x}} → {@code a.b = x}; a list is a text of several lines. */
     static Map<String, String> flatten(Map<?, ?> section) {
         Map<String, String> out = new LinkedHashMap<>();
         flatten("", section, out);
@@ -133,6 +133,7 @@ final class RewardTexts {
         for (Map.Entry<?, ?> e : section.entrySet()) {
             String key = prefix + e.getKey();
             if (e.getValue() instanceof Map<?, ?> nested) flatten(key + ".", nested, out);
+            else if (e.getValue() instanceof List<?> lines) out.put(key, String.join("\n", lines.stream().map(String::valueOf).toList()));
             else if (e.getValue() != null) out.put(key, String.valueOf(e.getValue()));
         }
     }
