@@ -2,7 +2,7 @@
 title: rewards.yml
 description: The length of the reward cycle, the reward of each day and the streak milestones.
 sidebar:
-  order: 2
+  order: 3
 ---
 
 `plugins/Artisan/modules/installed/daily/settings/rewards.yml` holds the cycle. Edit it in the editor (the **daily**
@@ -69,6 +69,11 @@ milestones:              # bonuses of the streak, on top of the day's reward
 | `milestones[].every` | integer ≥ 1 | | Paid again and again: each time the streak reaches `from`, `from + every`, `from + 2 × every`… |
 | `milestones[].from` | integer ≥ 1 | `every` | With `every` only: the first streak it pays. |
 | `milestones[].icon`, `.actions` | item, action chain | | As a day's reward; shown in the milestones menu, run with the claim of the day that reaches it. |
+
+## Examples
+
+- [Give a bigger reward every seventh day](../../recipes/weekly-cycle/).
+- [Pay coins and run a console command](../../recipes/money-reward/).
 
 ## Milestones
 

@@ -30,5 +30,3 @@ action engine that pays the rewards, the menu and the editor.
 - [Settings](configuration/settings/) (reset time, auto-claim, freezes) and
   [rewards](configuration/rewards/) (the cycle).
 - [Commands and permissions](commands/).
-- Worked cases: [a weekly cycle](recipes/weekly-cycle/), [play before claiming](recipes/min-playtime/),
-  [money and a command as a reward](recipes/money-reward/).
