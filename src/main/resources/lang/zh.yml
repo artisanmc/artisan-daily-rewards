@@ -1,0 +1,192 @@
+# ArtisanDailyRewards messages (MiniMessage). Override any key in plugins/Artisan/modules/installed/daily/lang/zh.yml;
+# add a language with plugins/Artisan/modules/installed/daily/lang/<code>.yml.
+reminder: "<gold>你的每日奖励在等你！</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>领取'><green>[领取]</green></hover></click>"
+reminder_many: "<gold>有 <count> 份每日奖励在等你！</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>全部领取'><green>[领取]</green></hover></click>"
+# Sent the first time the player counts in the game day (join or reset), unless auto-claim is on.
+unlocked: "<gold>连续签到 <white><streak></white> 天！你刚解锁了第 <white><cycle_day></white> 天的奖励。</gold> <click:run_command:/<command>><hover:show_text:'<gray>打开 /<command>'><green>[去领取]</green></hover></click>"
+unlocked_many: "<gold>连续签到 <white><streak></white> 天！你刚解锁了第 <white><cycle_day></white> 天的奖励，共有 <white><count></white> 份奖励待领取。</gold> <click:run_command:/<command>><hover:show_text:'<gray>打开 /<command>'><green>[去领取]</green></hover></click>"
+claim:
+  success: "<green>已领取每日奖励！连续签到：<white><streak></white> <gray>（第 <cycle_day>/<cycle_length> 天）"
+  success_auto: "<green>已自动领取每日奖励。连续签到：<white><streak></white> <gray>（第 <cycle_day>/<cycle_length> 天）"
+  success_many: "<green>已领取 <white><count></white> 份每日奖励！连续签到：<white><streak></white>"
+  success_many_auto: "<green>已自动领取 <white><count></white> 份每日奖励。连续签到：<white><streak></white>"
+  milestone: "<light_purple>达成连续签到里程碑：<white><streak> 天</white>！已领取额外奖励。"
+  covered: "<aqua>你的连续签到已保住：错过的日子用掉了 <white><count></white> 张补签卡。"
+  broken: "<red>你错过了一天：<white><lost></white> 天的连续签到中断了，今天重新开始。"
+  freeze_earned: "<aqua>你获得了一张补签卡！<gray>（<freezes>/<max>）"
+  freeze_given: "<aqua>你收到了 <white><amount></white> 张补签卡！<gray>（共 <freezes> 张）"
+  already: "<gray>你今天已经领取过奖励了。下一份奖励在 <white><time></white> 后。"
+  playtime: "<gray>再玩 <white><time></white> 即可领取今天的奖励。"
+  error: "<red>无法领取你的奖励，请稍后再试。"
+  conflict: "<red>你的连续签到同时在别处发生了变化，请重试。"
+  disabled: "<red>此服务器已暂停每日奖励，请联系管理员。"
+status:
+  loading: "<gray>正在加载你的连续签到，请稍后再试。"
+  line: "<gold>连续签到：<white><streak></white> <gray>| 最长 <white><longest></white> | 补签卡 <white><freezes></white>"
+  claimed: "<gray>今天的奖励已领取。下一份奖励在 <white><time></white> 后。"
+  waiting: "<green>你的每日奖励在等你：</green> <click:run_command:/<command> claim><green>[领取]</green></click>"
+  waiting_many: "<green>有 <white><count></white> 份每日奖励在等你：</green> <click:run_command:/<command> claim><green>[领取]</green></click>"
+  playtime: "<gray>再玩 <white><time></white> 即可解锁今天的奖励。"
+  at_risk: "<yellow>有错过的日子：你的补签卡会补上。"
+  broken: "<red>连续签到中断：今天从 1 重新开始。"
+autoclaim:
+  enabled: "<green>你加入时将自动领取每日奖励。"
+  disabled: "<gray>已关闭自动领取：请使用 <white>/<command> claim</white>。"
+  fixed: "<gray>自动领取由服务器设置，而不是由每位玩家设置。"
+  invalid: "<red>无效的值：<white><value></white>。请使用 <white>on</white> 或 <white>off</white>。"
+admin:
+  info:
+    header: "<gold><white><player></white> 的每日奖励"
+    state: "<gray>连续签到 <white><streak></white>（显示 <white><shown></white>），最长 <white><longest></white>，共 <white><total></white> 天，<white><freezes></white> 张补签卡，最后一天 <white><last></white>"
+    broken: "<gray>自 <white><from></white> 起中断的连续签到：<white><lost></white> 天"
+    ledger: "<dark_gray><at></dark_gray> <gray><kind></gray> <white><amount></white> <dark_gray><detail>"
+  set: "<green>已将 <white><player></white> 的 <white><field></white> 设为 <white><value></white>。"
+  set_negative: "<red>该值不能为负数。"
+  give: "<green>已给予 <white><player></white> <white><amount></white> 张补签卡：<white><freezes></white>/<max>。"
+  give_over_max: "<yellow>超过上限（<max>）：在回到上限以下之前，该玩家不会再获得补签卡。"
+  give_not_positive: "<red>至少给予 1 张补签卡。要移除一些：/dailyadmin set [player] freezes [n]。"
+  day: "<gray>此服务器的游戏日：<white><date></white>（偏移 <white><offset></white> 天）。"
+  day_usage: "<red>用法：/dailyadmin day [+n|-n|reset]"
+  day_shared: "<red>在网络共享的数据库上无法偏移游戏日：请使用一台使用 H2 的测试服务器。"
+command:
+  player_not_found: "<red>没有名为 <white><player></white> 的玩家加入过此服务器。"
+  error: "<red>无法连接数据库，请查看控制台。"
+daily:
+  calendar:
+    claim:
+      states:
+        "0":
+          lore: "<dark_gray>继续游玩：之后即可解锁奖励"
+          title: <gray>解锁剩余 <white>{status[0].playtime_left}
+        "1":
+          lore: '{status[0].unclaimed > 1 ? "<gray>" + status[0].unclaimed + " 份奖励待领取" : ""}'
+          title: <green>领取你的奖励
+        "2":
+          lore: |-
+            <gray>明天再来
+            <gray>下一份奖励在 <white>{status[0].until_reset}
+          title: <gray>✔ 已领取奖励
+      title: <gray>加载中…
+    days:
+      lore: |-
+        
+        <gray>{d.date} <dark_gray>· 第 {d.cycle_day} 天
+        <dark_gray>如果你每天都来
+      states:
+        "0":
+          lore: |-
+            <yellow>今天 <gray>· 第 {d.cycle_day} 天
+            {d.is_milestone ? "<light_purple>+ 连续签到奖励：" + d.streak + " 天" : ""}
+            <green>点击领取
+          title: <green>可领取的奖励
+        "1":
+          lore: |-
+            <yellow>{d.date} <gray>· 第 {d.cycle_day} 天
+            <gray>你那天来过：尚未领取
+            {d.is_milestone ? "<light_purple>+ 连续签到奖励：" + d.streak + " 天" : ""}
+            <green>点击领取
+        "2":
+          lore: |-
+            <yellow>今天 <gray>· 第 {d.cycle_day} 天
+            <gray>下一份奖励在 <white>{status[0].until_reset}
+            {d.is_milestone ? "<light_purple>+ 连续签到奖励：" + d.streak + " 天" : ""}
+          title: <gray>✔ 已领取
+        "3":
+          lore: |-
+            <gray>{d.date} · 第 {d.cycle_day} 天
+            {d.is_milestone ? "<light_purple>+ 连续签到奖励：" + d.streak + " 天" : ""}
+        "4":
+          lore: |-
+            <gray>{d.date}：错过的一天
+            <gray>一张补签卡补上了它：连续签到和
+            <gray>奖励都暂停了，没有任何损失。
+          title: <aqua>✚ 已使用补签卡
+        "5":
+          lore: "<gray>{d.date}：你那天没来"
+          title: <red>✘ 已错过
+        "7":
+          lore: |-
+            
+            <gray>{d.date} <dark_gray>· 第 {d.cycle_day} 天
+            <light_purple>+ 连续签到奖励：{d.streak} 天
+            <dark_gray>如果你每天都来
+    freezes:
+      lore: |-
+        <gray>一张补签卡可补上错过的一天。
+        <gray>连续签到和奖励随后
+        <gray>暂停：没有任何损失。
+        <gray>错过的天数多于补签卡时，
+        <gray>连续签到重新开始。
+
+        {status[0].next_freeze_in > 1 ? "<aqua>再连续签到 <white>" + status[0].next_freeze_in + "</white> 天获得下一张补签卡" : ""}
+        {status[0].next_freeze_in == 1 ? "<aqua>明天获得下一张补签卡" : ""}
+        {status[0].next_freeze_in == 0 ? "<aqua>今天获得下一张补签卡" : ""}
+        {status[0].freeze_max > 0 && status[0].freezes >= status[0].freeze_max ? "<dark_gray>已满：用掉一张之前不会再获得" : ""}
+      title: "<aqua>补签卡：<white>{status[0].freezes}/{status[0].freeze_max}"
+    milestones:
+      lore: |-
+        {status[0].next_milestone > 0 ? "<gray>下一个：连续签到 <white>" + status[0].next_milestone + " 天</white>" : "<gray>没有剩余的里程碑"}
+        {status[0].next_milestone_in == 0 ? "<yellow>今天" : ""}
+        {status[0].next_milestone_in > 0 ? "<gray>还有 <white>" + status[0].next_milestone_in + "</white> 天" : ""}
+
+        <green>点击查看全部
+      states:
+        "0":
+          lore: |-
+            <gray>当前：<white>{status[0].streak}
+            <gray>最长：<white>{status[0].longest}
+            {status[0].broken ? "<red>连续签到中断：今天从 1 重新开始" : ""}
+
+            {status[0].next_milestone > 0 ? "<gray>下一个里程碑：连续签到 <white>" + status[0].next_milestone + " 天</white>" : "<gray>没有剩余的里程碑"}
+            {status[0].next_milestone_in == 0 ? "<yellow>今天" : ""}
+            {status[0].next_milestone_in > 0 ? "<gray>还有 <white>" + status[0].next_milestone_in + "</white> 天" : ""}
+
+            <green>点击查看里程碑
+      title: <light_purple>连续签到里程碑
+    next:
+      title: <yellow>后面的日子
+    previous:
+      title: <yellow>前面的日子
+    streak:
+      lore: |-
+        <gray>当前：<white>{status[0].streak}
+        <gray>最长：<white>{status[0].longest}
+        {status[0].broken ? "<red>连续签到中断：今天从 1 重新开始" : ""}
+      title: <gold>连续签到
+    title: <dark_gray>每日奖励
+  common:
+    close: <red>关闭
+    streak_day: 第 {status[0].today_streak} 天
+  milestones:
+    back:
+      title: <yellow>返回日历
+    empty:
+      lore: <dark_gray>服务器没有即将到来的里程碑。
+      title: <gray>没有剩余的里程碑
+    milestones:
+      lore: |-
+        
+        <light_purple>连续签到 {m.streak} 天
+        <gray>{m.offset} 天后 <dark_gray>· {m.date}
+        {m.repeats ? "<dark_gray>之后每 " + m.every + " 天一次" : "<dark_gray>每次连续签到一次"}
+        <dark_gray>如果你每天都来
+      states:
+        "0":
+          lore: |-
+            
+            <light_purple>连续签到 {m.streak} 天 <yellow>· 今天
+            {m.repeats ? "<dark_gray>之后每 " + m.every + " 天一次" : "<dark_gray>每次连续签到一次"}
+    next:
+      title: <yellow>后面的里程碑
+    previous:
+      title: <yellow>前面的里程碑
+    streak:
+      lore: |-
+        <gray>最长：<white>{status[0].longest}
+
+        <gray>里程碑在达到它的那一天
+        <gray>随当天奖励一起发放。
+        <gray>连续签到中断后重新计算。
+      title: "<gold>连续签到：<white>{status[0].streak}"
+    title: <dark_gray>连续签到里程碑
+    title_textured: 连续签到里程碑
