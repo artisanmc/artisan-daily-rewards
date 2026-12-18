@@ -23,4 +23,4 @@ sidebar:
 | `daily.restore`, `daily.restore.free` | everyone, nobody | Declared for the paid restore of a broken streak, which is not available yet |
 
 The commands are declared to Artisan: rename them or add aliases in the command files of
-`plugins/Artisan/modules/daily/commands/`, or in the editor.
+`plugins/ArtisanDailyRewards/artisan_module/commands/`, or in the editor.
