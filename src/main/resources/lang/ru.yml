@@ -1,4 +1,4 @@
-# Сообщения ArtisanDailyRewards (MiniMessage). Измените ключ в plugins/ArtisanDailyRewards/artisan_module/lang/ru.yml.
+# Сообщения ArtisanDailyRewards (MiniMessage). Измените ключ в plugins/Artisan/modules/installed/daily/lang/ru.yml.
 reminder: "<gold>Ваша ежедневная награда ждёт!</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>Забрать'><green>[Забрать]</green></hover></click>"
 reminder_many: "<gold>Вас ждут ежедневные награды: <count>!</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>Забрать всё'><green>[Забрать]</green></hover></click>"
 # Отправляется, когда игрок впервые засчитан в игровой день (вход или сброс), если не включено автополучение.
