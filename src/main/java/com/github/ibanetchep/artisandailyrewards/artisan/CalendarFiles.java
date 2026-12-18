@@ -147,10 +147,11 @@ public final class CalendarFiles {
         return out;
     }
 
-    /** {@code default_lang} of {@code artisan-module.yml}, else {@code en}. */
+    /** {@code source_lang} of {@code artisan-module.yml} (formerly {@code default_lang}), else {@code en}. */
     static String defaultLang(File folder) {
         try {
-            Object lang = load(ownerFile(folder, MANIFEST)).get("default_lang");
+            Map<?, ?> manifest = load(ownerFile(folder, MANIFEST));
+            Object lang = manifest.containsKey("source_lang") ? manifest.get("source_lang") : manifest.get("default_lang");
             return lang == null || String.valueOf(lang).isBlank() ? "en" : String.valueOf(lang).trim();
         } catch (IOException | RuntimeException e) {
             return "en";

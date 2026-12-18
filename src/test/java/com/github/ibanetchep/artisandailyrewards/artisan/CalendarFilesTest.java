@@ -153,4 +153,15 @@ class CalendarFilesTest {
         assertEquals(Map.of("material", "APPLE"), settings.milestones().get(0).icon());
         assertEquals(Map.of("material", "STONE", "title", Map.of("fr", "Pierre")), settings.milestones().get(1).icon());
     }
+
+    @Test
+    void theInlineTextsAreInTheProjectsSourceLanguage(@TempDir Path tmp) throws Exception {
+        File folder = tmp.toFile();
+        write(tmp, "artisan-module.yml", "schema: module/v1\nsource_lang: fr\n");
+        write(tmp, "settings/rewards.yml", "days:\n  6:\n    icon: { material: DIAMOND, title: '<aqua>Diamants' }\n");
+        write(tmp, "lang/en.yml", "sources: { rewards: { days: { '6': { icon: { title: [Two, lines] } } } } }\n");
+        CalendarSettings settings = CalendarSettings.read(CalendarFiles.read(folder));
+        assertEquals(Map.of("material", "DIAMOND", "title", Map.of("fr", "<aqua>Diamants", "en", "Two\nlines")),
+                settings.reward(6).icon());
+    }
 }
