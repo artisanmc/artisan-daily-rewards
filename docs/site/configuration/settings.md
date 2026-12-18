@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-`plugins/ArtisanDailyRewards/artisan_module/settings/settings.yml` sets how days count. Edit it in the editor (the
+`plugins/Artisan/modules/installed/daily/settings/settings.yml` sets how days count. Edit it in the editor (the
 **daily** folder, **Settings**); a publish applies it.
 
 ```yaml
@@ -46,6 +46,6 @@ reward twice. A player who leaves before the reward is handed out gets it at the
 ## Messages
 
 The messages are in the jar's `lang/<code>.yml` (MiniMessage; en, fr, es, pt, de, ru, pl, where pt is Brazilian Portuguese). Override a key in
-`plugins/ArtisanDailyRewards/artisan_module/lang/<code>.yml`; a new `<code>.yml` adds a language.
+`plugins/Artisan/modules/installed/daily/lang/<code>.yml`; a new `<code>.yml` adds a language.
 The calendar's and milestones' texts are keys there too, under `daily.` (`daily.calendar.title`,
 `daily.common.close`…): the menu and its textured version name the same keys.

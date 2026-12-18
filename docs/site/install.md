@@ -17,7 +17,7 @@ sidebar:
 
 ## What the first start writes
 
-Artisan keeps these files in `plugins/ArtisanDailyRewards/artisan_module/`:
+Artisan keeps these files in `plugins/Artisan/modules/installed/daily/`:
 
 | Path | What |
 |---|---|

@@ -27,7 +27,7 @@ User docs: [`docs/site/`](docs/site/), published on
 
 ## Calendar
 
-Artisan keeps these files in `plugins/ArtisanDailyRewards/artisan_module/` (a system template: a missing file
+Artisan keeps these files in `plugins/Artisan/modules/installed/daily/` (a system template: a missing file
 is written again, an edited one stays yours until Reset in the editor):
 
 The settings and the rewards are in `settings/`, where Artisan keeps a module's settings (API 1.20.0);

@@ -10,7 +10,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.List;
 
 /**
- * The files the plugin ships for its folder {@code plugins/ArtisanDailyRewards/artisan_module/}: the calendar
+ * The files the plugin ships for its folder {@code plugins/Artisan/modules/installed/daily/}: the calendar
  * menu and the milestones menu, the settings, the rewards and their models, the {@code textured} variant of
  * both menus drawn with Artisan's base library (players with the resource pack, {@code variants.yml}), a system template Artisan keeps there
  * ({@code TemplateDeclaration.system()}). A missing file is written again, an untouched one

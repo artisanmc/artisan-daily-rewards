@@ -50,9 +50,10 @@ public final class DailyRewardsPlugin extends JavaPlugin {
             return;
         }
 
-        File moduleDir = moduleDir();
+        File legacyDir = legacyModuleDir();
+        File moduleFolder = claimFolder(api, legacyDir);
         Messages messages = new Messages(api.getTranslations().register(
-                messageFiles(api)), () -> DailyCommand.nameIn(moduleDir));
+                messageFiles(moduleFolder)), () -> DailyCommand.nameIn(moduleFolder != null ? moduleFolder : legacyDir));
         // H2 is a file of this server; MySQL/MariaDB may be shared by the network.
         boolean shared = api.getDatabase().getDialect() != DatabaseDialect.H2;
         service = new DailyService(api.getScheduler().forPlugin(this), repository, messages, getLogger(),
@@ -65,7 +66,7 @@ public final class DailyRewardsPlugin extends JavaPlugin {
 
         api.getModules().register(new DailyRewardsModule(service, List.of(
                 new DailyCommand(service, messages).declaration(),
-                new DailyAdminCommand(service, messages, getLogger()).declaration()), getLogger(), getDataFolder(), moduleDir()));
+                new DailyAdminCommand(service, messages, getLogger()).declaration()), getLogger(), getDataFolder(), legacyDir));
         getServer().getPluginManager().registerEvents(new PlayerConnectionListener(service), this);
 
         // After a reload of the plugin, players already online are loaded (and greeted) as if they joined.
@@ -80,19 +81,26 @@ public final class DailyRewardsPlugin extends JavaPlugin {
     }
 
     /**
-     * The messages, read from {@code plugins/ArtisanDailyRewards/artisan_module/lang/} beside the module's
-     * other files: Artisan moves {@code plugins/ArtisanDailyRewards/lang/*.yml} there once. Without that
-     * folder they stay in this plugin's.
+     * Claims {@code plugins/Artisan/modules/installed/daily/} (migrating {@code legacyDir} if present)
+     * before messages and commands read from it.
      */
-    private MessageBundleDeclaration messageFiles(ArtisanAPI api) {
-        MessageBundleDeclaration files = MessageBundleDeclaration.files(this, Messages.NAMESPACE, "en", "fr", "es", "pt", "de", "ru", "pl");
+    private @Nullable File claimFolder(ArtisanAPI api, File legacyDir) {
         try {
-            return files.inFolder(api.getProjectRoots().pluginFolder(DailyRewardsModule.FOLDER, DailyRewardsModule.ID, moduleDir()));
+            return api.getProjectRoots().moduleFolder(DailyRewardsModule.FOLDER, DailyRewardsModule.ID, legacyDir);
         } catch (RuntimeException e) {
-            getLogger().log(Level.WARNING, "No folder " + moduleDir().getPath()
-                    + ": the messages stay in plugins/" + getName() + "/lang/", e);
-            return files;
+            getLogger().log(Level.WARNING, "plugins/Artisan/modules/installed/" + DailyRewardsModule.FOLDER
+                    + " is not available: the messages stay in plugins/" + getName() + "/lang/", e);
+            return null;
         }
+    }
+
+    /**
+     * The messages, read from {@code plugins/Artisan/modules/installed/daily/lang/} beside the module's
+     * other files. Without that folder they stay in this plugin's.
+     */
+    private MessageBundleDeclaration messageFiles(@Nullable File moduleFolder) {
+        MessageBundleDeclaration files = MessageBundleDeclaration.files(this, Messages.NAMESPACE, "en", "fr", "es", "pt", "de", "ru", "pl");
+        return moduleFolder != null ? files.inFolder(moduleFolder) : files;
     }
 
     @Override
@@ -105,8 +113,8 @@ public final class DailyRewardsPlugin extends JavaPlugin {
         api = null;
     }
 
-    /** The module's files, in this plugin's own folder: Artisan moves a former {@code plugins/Artisan/modules/daily/} there once. */
-    private File moduleDir() {
-        return new File(getDataFolder(), DailyRewardsModule.MODULE_DIR);
+    /** Legacy module folder in this plugin's own data directory, migrated once into {@code plugins/Artisan/modules/installed/daily/}. */
+    private File legacyModuleDir() {
+        return new File(getDataFolder(), DailyRewardsModule.LEGACY_DIR);
     }
 }

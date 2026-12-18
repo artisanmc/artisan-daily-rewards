@@ -1,4 +1,4 @@
-# ArtisanDailyRewards-Nachrichten (MiniMessage). Ändere einen Schlüssel in plugins/ArtisanDailyRewards/artisan_module/lang/de.yml.
+# ArtisanDailyRewards-Nachrichten (MiniMessage). Ändere einen Schlüssel in plugins/Artisan/modules/installed/daily/lang/de.yml.
 reminder: "<gold>Deine tägliche Belohnung wartet!</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>Abholen'><green>[Abholen]</green></hover></click>"
 reminder_many: "<gold><count> tägliche Belohnungen warten auf dich!</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>Alle abholen'><green>[Abholen]</green></hover></click>"
 # Wird gesendet, wenn der Spieler zum ersten Mal im Spieltag zählt (Beitritt oder Reset), außer bei automatischem Abholen.
