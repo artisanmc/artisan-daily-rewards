@@ -99,7 +99,7 @@ public final class DailyRewardsPlugin extends JavaPlugin {
      * other files. Without that folder they stay in this plugin's.
      */
     private MessageBundleDeclaration messageFiles(@Nullable File moduleFolder) {
-        MessageBundleDeclaration files = MessageBundleDeclaration.files(this, Messages.NAMESPACE, "en", "fr", "es", "pt", "de", "ru", "pl");
+        MessageBundleDeclaration files = MessageBundleDeclaration.files(this, Messages.NAMESPACE, "en", "fr", "es", "pt", "de", "ru", "pl", "zh");
         return moduleFolder != null ? files.inFolder(moduleFolder) : files;
     }
 

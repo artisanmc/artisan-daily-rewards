@@ -6,7 +6,7 @@ default_day:
   icon:
     material: BREAD
     count: 8
-    title: { en: "<white>8 bread", fr: "<white>8 pains", es: "<white>8 panes", pt: "<white>8 pães", de: "<white>8 Brote", ru: "<white>8 хлеба", pl: "<white>8 chlebów" }
+    title: { en: "<white>8 bread", fr: "<white>8 pains", es: "<white>8 panes", pt: "<white>8 pães", de: "<white>8 Brote", ru: "<white>8 хлеба", pl: "<white>8 chlebów", zh: "<white>8 个面包" }
   actions:
     - give_item: { material: BREAD, count: 8 }
 # A day listed under days pays its own reward in place of default_day (false), or on top of it
@@ -18,28 +18,28 @@ days:
     icon:
       material: IRON_INGOT
       count: 8
-      title: { en: "<white>8 iron ingots", fr: "<white>8 lingots de fer", es: "<white>8 lingotes de hierro", pt: "<white>8 barras de ferro", de: "<white>8 Eisenbarren", ru: "<white>8 железных слитков", pl: "<white>8 sztabek żelaza" }
+      title: { en: "<white>8 iron ingots", fr: "<white>8 lingots de fer", es: "<white>8 lingotes de hierro", pt: "<white>8 barras de ferro", de: "<white>8 Eisenbarren", ru: "<white>8 железных слитков", pl: "<white>8 sztabek żelaza", zh: "<white>8 个铁锭" }
     actions:
       - give_item: { material: IRON_INGOT, count: 8 }
   14:
     icon:
       material: GOLD_INGOT
       count: 8
-      title: { en: "<gold>8 gold ingots", fr: "<gold>8 lingots d'or", es: "<gold>8 lingotes de oro", pt: "<gold>8 barras de ouro", de: "<gold>8 Goldbarren", ru: "<gold>8 золотых слитков", pl: "<gold>8 sztabek złota" }
+      title: { en: "<gold>8 gold ingots", fr: "<gold>8 lingots d'or", es: "<gold>8 lingotes de oro", pt: "<gold>8 barras de ouro", de: "<gold>8 Goldbarren", ru: "<gold>8 золотых слитков", pl: "<gold>8 sztabek złota", zh: "<gold>8 个金锭" }
     actions:
       - give_item: { material: GOLD_INGOT, count: 8 }
   21:
     icon:
       material: EMERALD
       count: 6
-      title: { en: "<green>6 emeralds", fr: "<green>6 émeraudes", es: "<green>6 esmeraldas", pt: "<green>6 esmeraldas", de: "<green>6 Smaragde", ru: "<green>6 изумрудов", pl: "<green>6 szmaragdów" }
+      title: { en: "<green>6 emeralds", fr: "<green>6 émeraudes", es: "<green>6 esmeraldas", pt: "<green>6 esmeraldas", de: "<green>6 Smaragde", ru: "<green>6 изумрудов", pl: "<green>6 szmaragdów", zh: "<green>6 颗绿宝石" }
     actions:
       - give_item: { material: EMERALD, count: 6 }
   28:
     icon:
       material: DIAMOND
       count: 3
-      title: { en: "<aqua>3 diamonds", fr: "<aqua>3 diamants", es: "<aqua>3 diamantes", pt: "<aqua>3 diamantes", de: "<aqua>3 Diamanten", ru: "<aqua>3 алмаза", pl: "<aqua>3 diamenty" }
+      title: { en: "<aqua>3 diamonds", fr: "<aqua>3 diamants", es: "<aqua>3 diamantes", pt: "<aqua>3 diamantes", de: "<aqua>3 Diamanten", ru: "<aqua>3 алмаза", pl: "<aqua>3 diamenty", zh: "<aqua>3 颗钻石" }
     actions:
       - give_item: { material: DIAMOND, count: 3 }
 # Bonuses of the streak, paid on top of the day's reward: at (once per streak) or every (again and
@@ -50,12 +50,12 @@ milestones:
   - at: 30
     icon:
       material: ENCHANTED_GOLDEN_APPLE
-      title: { en: "<light_purple>30-day streak: an enchanted golden apple", fr: "<light_purple>Streak de 30 jours : une pomme dorée enchantée", es: "<light_purple>Racha de 30 días: una manzana dorada encantada", pt: "<light_purple>Sequência de 30 dias: uma maçã dourada encantada", de: "<light_purple>30-Tage-Serie: ein verzauberter goldener Apfel", ru: "<light_purple>Серия 30 дней: зачарованное золотое яблоко", pl: "<light_purple>Seria 30 dni: zaklęte złote jabłko" }
+      title: { en: "<light_purple>30-day streak: an enchanted golden apple", fr: "<light_purple>Streak de 30 jours : une pomme dorée enchantée", es: "<light_purple>Racha de 30 días: una manzana dorada encantada", pt: "<light_purple>Sequência de 30 dias: uma maçã dourada encantada", de: "<light_purple>30-Tage-Serie: ein verzauberter goldener Apfel", ru: "<light_purple>Серия 30 дней: зачарованное золотое яблоко", pl: "<light_purple>Seria 30 dni: zaklęte złote jabłko", zh: "<light_purple>连续签到 30 天：一个附魔金苹果" }
     actions:
       - give_item: { material: ENCHANTED_GOLDEN_APPLE, count: 1 }
   - every: 50
     icon:
       material: NETHERITE_INGOT
-      title: { en: "<dark_purple>Every 50 days of streak: a netherite ingot", fr: "<dark_purple>Tous les 50 jours de streak : un lingot de netherite", es: "<dark_purple>Cada 50 días de racha: un lingote de netherita", pt: "<dark_purple>A cada 50 dias de sequência: uma barra de netherita", de: "<dark_purple>Alle 50 Serientage: ein Netheritbarren", ru: "<dark_purple>Каждые 50 дней серии: незеритовый слиток", pl: "<dark_purple>Co 50 dni serii: sztabka netherytu" }
+      title: { en: "<dark_purple>Every 50 days of streak: a netherite ingot", fr: "<dark_purple>Tous les 50 jours de streak : un lingot de netherite", es: "<dark_purple>Cada 50 días de racha: un lingote de netherita", pt: "<dark_purple>A cada 50 dias de sequência: uma barra de netherita", de: "<dark_purple>Alle 50 Serientage: ein Netheritbarren", ru: "<dark_purple>Каждые 50 дней серии: незеритовый слиток", pl: "<dark_purple>Co 50 dni serii: sztabka netherytu", zh: "<dark_purple>连续签到每满 50 天：一个下界合金锭" }
     actions:
       - give_item: { material: NETHERITE_INGOT, count: 1 }

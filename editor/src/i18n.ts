@@ -4,6 +4,7 @@ import { es } from "./locales/es";
 import { pl } from "./locales/pl";
 import { pt } from "./locales/pt";
 import { ru } from "./locales/ru";
+import { zh } from "./locales/zh";
 
 const en = {
   cycleLength: "Cycle length",
@@ -129,6 +130,6 @@ const fr: Record<Key, string> = {
   milestoneNext: "Les prochains depuis le jour 1 : {{list}}",
 };
 
-export const dictionaries: Record<string, Partial<Record<Key, string>>> = { en, fr, es, pt, de, ru, pl };
+export const dictionaries: Record<string, Partial<Record<Key, string>>> = { en, fr, es, pt, de, ru, pl, zh };
 
-export const useT = createModuleI18n<Key>({ en, fr, es, pt, de, ru, pl });
+export const useT = createModuleI18n<Key>({ en, fr, es, pt, de, ru, pl, zh });
