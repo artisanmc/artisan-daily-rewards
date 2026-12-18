@@ -23,7 +23,7 @@ public final class ModuleFiles {
     static final String ROOT = "module";
     static final String TEMPLATE = "daily_files";
     /** Raise it whenever a file of {@link #PATHS} changes: untouched copies follow, edited ones merge. */
-    static final int VERSION = 33;
+    static final int VERSION = 34;
 
     /**
      * Version 2 split {@code data/calendar} into these two files ({@link CalendarFiles#migrate}); version 25
@@ -68,16 +68,13 @@ public final class ModuleFiles {
 
     static final String MODULE_FILE = """
             schema: module/v1
-            default_lang: en
-            languages:
-              - en
-              - fr
+            source_lang: en
             """;
 
     /**
-     * The folder's languages ({@code artisan-module.yml}), which a template never ships: written
-     * when the folder has no module file under any name, so the editor offers both languages of
-     * the shipped texts. True when written.
+     * The folder's module file ({@code artisan-module.yml}), which a template never ships: written
+     * when the folder has no module file under any name, naming English as the language the plain
+     * texts are written in. True when written.
      */
     static boolean writeModuleFile(File folder) throws IOException {
         for (String name : MODULE_FILE_NAMES) {
