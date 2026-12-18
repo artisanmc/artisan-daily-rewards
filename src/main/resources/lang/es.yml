@@ -52,6 +52,8 @@ command:
   error: "<red>No se ha podido acceder a la base de datos, mira la consola."
 daily:
   calendar:
+    claim_text: "Reclamar"
+    title_textured: "Recompensas diarias"
     claim:
       states:
         "0":

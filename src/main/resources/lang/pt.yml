@@ -52,6 +52,8 @@ command:
   error: "<red>Não foi possível acessar o banco de dados, veja o console."
 daily:
   calendar:
+    claim_text: "Resgatar"
+    title_textured: "Recompensas diárias"
     claim:
       states:
         "0":
