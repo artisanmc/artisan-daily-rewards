@@ -17,7 +17,7 @@ restore of a broken streak, tiers, `daily:*` actions and placeholders are not th
 
 | | |
 |---|---|
-| Server | Paper 1.21 or newer, Folia supported |
+| Server | Paper 1.21 or newer, Folia, or Spigot 26.1 or newer (Spigot 1.21.x is not supported) |
 | Java | 21 |
 | Artisan | API 1.28.0 or newer (Artisan 1.2.0 or later) |
 
