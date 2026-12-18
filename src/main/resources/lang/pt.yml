@@ -1,4 +1,4 @@
-# Mensagens do ArtisanDailyRewards (MiniMessage). Altere uma chave em plugins/ArtisanDailyRewards/artisan_module/lang/pt.yml.
+# Mensagens do ArtisanDailyRewards (MiniMessage). Altere uma chave em plugins/Artisan/modules/installed/daily/lang/pt.yml.
 reminder: "<gold>Sua recompensa diária está esperando!</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>Resgatar'><green>[Resgatar]</green></hover></click>"
 reminder_many: "<gold><count> recompensas diárias estão esperando por você!</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>Resgatar todas'><green>[Resgatar]</green></hover></click>"
 # Enviada na primeira vez que o jogador conta no dia de jogo (entrada ou reinício), salvo com o resgate automático.

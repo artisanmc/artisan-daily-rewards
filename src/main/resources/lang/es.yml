@@ -1,4 +1,4 @@
-# Mensajes de ArtisanDailyRewards (MiniMessage). Cambia una clave en plugins/ArtisanDailyRewards/artisan_module/lang/es.yml.
+# Mensajes de ArtisanDailyRewards (MiniMessage). Cambia una clave en plugins/Artisan/modules/installed/daily/lang/es.yml.
 reminder: "<gold>¡Tu recompensa diaria te espera!</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>Reclamarla'><green>[Reclamar]</green></hover></click>"
 reminder_many: "<gold>¡Te esperan <count> recompensas diarias!</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>Reclamarlas'><green>[Reclamar]</green></hover></click>"
 # Se envía la primera vez que el jugador cuenta en el día de juego (entrada o reinicio), salvo con el reclamo automático.
