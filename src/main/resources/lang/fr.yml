@@ -52,6 +52,8 @@ command:
   error: "<red>La base de données est injoignable, voir la console."
 daily:
   calendar:
+    claim_text: "Réclamer"
+    title_textured: "Récompenses quotidiennes"
     claim:
       states:
         "0":
