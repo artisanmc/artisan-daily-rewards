@@ -1,8 +1,9 @@
 ---
 title: A weekly cycle with a big day 7
 description: Seven days that loop, a small daily reward and a bigger one at the end of each week.
+topic: daily-rewards
 sidebar:
-  order: 1
+  hidden: true
 ---
 
 Days 1 to 6 pay 500 coins, day 7 pays a diamond block, then the week starts again.
