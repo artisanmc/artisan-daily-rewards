@@ -5,8 +5,8 @@ sidebar:
   order: 1
 ---
 
-`plugins/Artisan/modules/installed/daily/settings/settings.yml` sets how days count. Edit it in the editor (the
-**daily** folder, **Settings**); a publish applies it.
+Set the reset time, minimum playtime and freeze limits in
+`plugins/Artisan/modules/installed/daily/settings/settings.yml`. Publish to apply changes.
 
 ```yaml
 reset_time: "00:00"      # when the game day ends, server time
@@ -31,21 +31,22 @@ freeze:
 
 ## How a day counts
 
-A day counts for the streak when the player is there: they join (or are online at the reset) and play
-`min_playtime_minutes`. Its reward then waits, with the day of the cycle and the streak of that day, until
-they claim: `/dailyrewards claim`, the menu or auto-claim pays every reward that waits, however old.
+Once a player meets `min_playtime_minutes`, the day counts toward their streak.
+`/dailyrewards claim`, the menu and auto-claim all pay every pending reward.
 
-A day the player was not there is missed. One freeze covers one missed day and the streak goes on; the
-covered day does not count, so the reward the player would have reached that day (its day of the cycle,
-its milestones) comes the day they are back: a big reward is delayed, never lost. Freezes are spent only
-when they cover every missed day: 3 days missed with 2 freezes break the streak and keep the 2 freezes.
+A freeze protects the streak without advancing the cycle. Rewards resume when
+the player returns. Freezes only apply if they cover the entire gap.
 
-A claim is recorded in the database before the actions run, so two servers on one database never pay one
-reward twice. A player who leaves before the reward is handed out gets it at their next join.
+| Days missed | Freezes held | Result |
+| --- | --- | --- |
+| 2 | 2 | Streak saved, no freezes left |
+| 3 | 2 | Streak broken, both freezes kept |
+
+Artisan records each claim before delivery to prevent double payouts across servers.
+If a player disconnects before delivery, they receive the reward on their next join.
 
 ## Messages
 
-The messages are in the jar's `lang/<code>.yml` (MiniMessage; en, fr, es, pt, de, ru, pl, where pt is Brazilian Portuguese). Override a key in
-`plugins/Artisan/modules/installed/daily/lang/<code>.yml`; a new `<code>.yml` adds a language.
-The calendar's and milestones' texts are keys there too, under `daily.` (`daily.calendar.title`,
-`daily.common.close`…): the menu and its textured version name the same keys.
+Override MiniMessage keys in `plugins/Artisan/modules/installed/daily/lang/<code>.yml`.
+The default and textured menus share keys such as `daily.calendar.title`.
+Create another language file to add a translation.

@@ -5,17 +5,13 @@ sidebar:
   order: 0
 ---
 
-Artisan Daily Rewards pays players for coming back: each day they play counts for their streak and
-unlocks the reward of that day of the cycle, which they claim then or later. Freezes keep a streak alive
-over a missed day.
+Reward players for returning each day. Players can claim unlocked rewards later.
 
-What works today: the daily claim, the streak, the freezes, one reward per day of the cycle, the streak
-milestones (bonuses at 30 days, every 50…), auto-claim, the calendar menu and the milestones menu. The paid
-restore of a broken streak, tiers, `daily:*` actions and placeholders are not there yet.
+A cycle sets the daily rewards. Milestones add streak bonuses, and freezes protect streaks when players miss a day.
 
 ## Requirements
 
-| | |
+| Requirement | Details |
 |---|---|
 | Server | Paper 1.21 or newer, Folia supported |
 | Java | 21 |
@@ -24,11 +20,15 @@ restore of a broken streak, tiers, `daily:*` actions and placeholders are not th
 Artisan provides the database (H2, MySQL or MariaDB, set in `plugins/Artisan/environment.yml`), the
 action engine that pays the rewards, the menu and the editor.
 
-## Where to go next
+## Set up the module
 
-- [Install it](install/).
+- [Install the module](install/).
 - [Settings](configuration/settings/) (reset time, auto-claim, freezes) and
   [rewards](configuration/rewards/) (the cycle).
 - [Commands and permissions](commands/).
-- Worked cases: [a weekly cycle](recipes/weekly-cycle/), [play before claiming](recipes/min-playtime/),
-  [money and a command as a reward](recipes/money-reward/).
+
+## Examples
+
+- [A weekly cycle](recipes/weekly-cycle/)
+- [Play before claiming](recipes/min-playtime/)
+- [Money and a command as a reward](recipes/money-reward/)
