@@ -29,6 +29,8 @@ public final class DailyRewardsPlugin extends JavaPlugin {
 
     /** The oldest Artisan API this plugin runs on. */
     public static final String MIN_API_VERSION = "1.30.0";
+    /** First Artisan release providing the required API. */
+    public static final String MIN_ARTISAN_VERSION = "1.3.0";
 
     private @Nullable ArtisanAPI api;
     private @Nullable DailyService service;
@@ -36,7 +38,10 @@ public final class DailyRewardsPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         api = Artisan.require(this, MIN_API_VERSION);
-        if (api == null) return;
+        if (api == null) {
+            getLogger().severe(getName() + " needs Artisan " + MIN_ARTISAN_VERSION + " or later.");
+            return;
+        }
 
         DailyRepository repository;
         try {
@@ -71,7 +76,7 @@ public final class DailyRewardsPlugin extends JavaPlugin {
 
         // After a reload of the plugin, players already online are loaded (and greeted) as if they joined.
         for (Player player : getServer().getOnlinePlayers()) service.join(player);
-        getLogger().info("Enabled in " + service.clock().zone().getId() + " (Artisan API " + api.getApiVersion() + ").");
+        getLogger().info("Enabled in " + service.clock().zone().getId() + ".");
     }
 
     /** Written on each claim, to tell servers apart in the history: {@code host:port}. */

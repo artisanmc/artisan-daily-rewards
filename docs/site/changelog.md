@@ -9,7 +9,7 @@ sidebar:
 
 ## 1.2.0 (2026-12-18)
 
-- Requires Artisan API 1.30.0 (Artisan 1.3.0 or later).
+- Requires Artisan 1.3.0 or later.
 - Simplified Chinese (`lang/zh.yml`): player messages, shipped menus and the editor view.
 - The module's files move once, at start, to `plugins/Artisan/modules/installed/daily/`.
 - The shipped menus' texts are keys of the lang files (`daily.<menu>.<button>.<field>`), the same for
@@ -19,7 +19,7 @@ sidebar:
 
 ## 1.1.0 (2026-12-17)
 
-- Requires Artisan API 1.28.0 (Artisan 1.2.0 or later).
+- Requires Artisan 1.1.0 or later.
 - Player messages, shipped menus, dialogs, templates and the editor are translated into Spanish,
   Brazilian Portuguese, German, Russian and Polish, alongside English and French (`lang/*.yml`);
   a `pt_br` client reads `pt`.
@@ -29,7 +29,7 @@ sidebar:
   more with its previous arrow (Artisan's `iterates.start_page`; `daily:calendar` keeps 42 days back).
 - The calendar's "Day N" is the streak today makes (`daily:status` field `today_streak`): "Day 1", not
   "Day 0", while a new streak's first day waits for its playtime.
-- The Settings and Rewards screens name their models (Artisan API 1.27.0), so the folder no longer
+- The Settings and Rewards screens name their models, so the folder no longer
   holds `models/settings.yaml` and `models/rewards.yaml` (untouched copies go at the next start).
 - The settings and the rewards are in `settings/settings.yml` and `settings/rewards.yml`, where Artisan
   now keeps a module's settings: a server's `data/settings.yml` and `data/rewards.yml` move there once
@@ -99,4 +99,4 @@ sidebar:
 
 - First public release: daily claim, streaks, freezes, one reward per day of the cycle, streak
   milestones, calendar and milestones menus, auto-claim and the editor Settings and Rewards screens.
-  Requires Artisan API 1.1.0 or later.
+  Requires Artisan 1.1.0 or later.
