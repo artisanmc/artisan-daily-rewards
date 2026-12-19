@@ -15,7 +15,7 @@ A cycle sets the daily rewards. Milestones add streak bonuses, and freezes prote
 |---|---|
 | Server | Paper 1.21 or newer, Folia supported |
 | Java | 21 |
-| Artisan | API 1.30.0 or newer (Artisan 1.3.0 or later) |
+| Artisan | 1.3.0 or later |
 
 Artisan provides the database (H2, MySQL or MariaDB, set in `plugins/Artisan/environment.yml`), the
 action engine that pays the rewards, the menu and the editor.
