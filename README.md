@@ -4,7 +4,7 @@ Daily rewards for Paper servers, built on Artisan: each day a player comes count
 streak and earns a reward they claim, then or later; they keep a streak, earn bigger rewards as the streak grows, loop through a reward cycle, and can save a
 broken streak with freezes or a paid restore.
 
-Requires Paper 1.21+ (Folia supported) and **Artisan with API 1.30.0 or later**. Artisan provides
+Requires Paper 1.21+ (Folia supported) and **Artisan 1.3.0 or later**. Artisan provides
 the database (H2, MySQL or MariaDB, set in `plugins/Artisan/environment.yml`), the action engine
 that pays the rewards, the menus and the editor.
 
@@ -30,7 +30,7 @@ User docs: [`docs/site/`](docs/site/), published on
 Artisan keeps these files in `plugins/Artisan/modules/installed/daily/` (a system template: a missing file
 is written again, an edited one stays yours until Reset in the editor):
 
-The settings and the rewards are in `settings/`, where Artisan keeps a module's settings (API 1.20.0);
+The settings and the rewards are in `settings/`, where Artisan keeps a module's settings;
 before, they were in `data/`, and a start moves them there once, values kept.
 
 - `settings/settings.yml`: reset time, auto-claim, playtime before the day counts, join reminder,
@@ -55,8 +55,8 @@ before, they were in `data/`, and a start moves them there once, values kept.
 - `variants.yml` and `variants/textured/menus/`: the `textured` variant of both menus, for Java players who
   loaded the server's resource pack (Artisan's `textured` menu variant; Bedrock players and those without the
   pack keep the menus above, and a player can pick theirs with `/artisan variant`). Same
-  inputs, data and clicks, drawn with Artisan's base library (API 1.22.0): the window `artisan:screen.6.list`
-  (`vanilla_texture: false`), the window `screen.6.list` named with its title (API 1.24.0), the components `stat`, `button` and `button.off` (API 1.23.0), the base's arrows and controls, and a 16×16
+  inputs, data and clicks, drawn with Artisan's base library: the window `artisan:screen.6.list`
+  (`vanilla_texture: false`), the window `screen.6.list` named with its title, the components `stat`, `button` and `button.off`, the base's arrows and controls, and a 16×16
   tile per state of a day (`components/daily_day_*`: a tile of the base and its icon, named as an image
   because a list names images). A pack that redraws the base redraws these menus. These tiles are the
   module's only components: the names of the images shipped up to version 25 are gone since version 27. The texts ("Day N", the freezes count, the claim button's
