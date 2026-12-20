@@ -191,3 +191,28 @@ daily:
       title: "<gold>Seria: <white>{status[0].streak}"
     title: <dark_gray>Progi serii
     title_textured: Progi serii
+
+sources:
+  rewards:
+    default_day:
+      icon:
+        title: <white>8 chlebów
+    days:
+      '7':
+        icon:
+          title: <white>8 sztabek żelaza
+      '14':
+        icon:
+          title: <gold>8 sztabek złota
+      '21':
+        icon:
+          title: <green>6 szmaragdów
+      '28':
+        icon:
+          title: <aqua>3 diamenty
+    milestones:
+      icon:
+        title: '<light_purple>Seria 30 dni: zaklęte złote jabłko'
+    milestones_2:
+      icon:
+        title: '<dark_purple>Co 50 dni serii: sztabka netherytu'

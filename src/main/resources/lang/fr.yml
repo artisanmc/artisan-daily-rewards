@@ -191,3 +191,28 @@ daily:
       title: "<gold>Streak : <white>{status[0].streak}"
     title: <dark_gray>Paliers de streak
     title_textured: Paliers de streak
+
+sources:
+  rewards:
+    default_day:
+      icon:
+        title: <white>8 pains
+    days:
+      '7':
+        icon:
+          title: <white>8 lingots de fer
+      '14':
+        icon:
+          title: <gold>8 lingots d'or
+      '21':
+        icon:
+          title: <green>6 émeraudes
+      '28':
+        icon:
+          title: <aqua>3 diamants
+    milestones:
+      icon:
+        title: '<light_purple>Streak de 30 jours : une pomme dorée enchantée'
+    milestones_2:
+      icon:
+        title: '<dark_purple>Tous les 50 jours de streak : un lingot de netherite'

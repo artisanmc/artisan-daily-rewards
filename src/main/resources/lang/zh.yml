@@ -192,3 +192,28 @@ daily:
       title: "<gold>连续签到：<white>{status[0].streak}"
     title: <dark_gray>连续签到里程碑
     title_textured: 连续签到里程碑
+
+sources:
+  rewards:
+    default_day:
+      icon:
+        title: <white>8 个面包
+    days:
+      '7':
+        icon:
+          title: <white>8 个铁锭
+      '14':
+        icon:
+          title: <gold>8 个金锭
+      '21':
+        icon:
+          title: <green>6 颗绿宝石
+      '28':
+        icon:
+          title: <aqua>3 颗钻石
+    milestones:
+      icon:
+        title: <light_purple>连续签到 30 天：一个附魔金苹果
+    milestones_2:
+      icon:
+        title: <dark_purple>连续签到每满 50 天：一个下界合金锭

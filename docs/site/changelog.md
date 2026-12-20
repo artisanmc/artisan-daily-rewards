@@ -7,6 +7,8 @@ sidebar:
 
 ## Unreleased
 
+- Reward titles now use the module’s source text and seven language files. Existing inline translations remain readable.
+
 ## 1.2.0 (2026-12-18)
 
 - Requires Artisan 1.3.0 or later.
