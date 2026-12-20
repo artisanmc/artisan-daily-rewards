@@ -1,7 +1,7 @@
 # Architecture — the map
 
 ArtisanDailyRewards: Daily rewards with streaks, freezes and milestones. One page: the parts, the patterns, where new code goes.
-The developer's detail is in `README.md`; size rules are in `CLAUDE.md`.
+The developer's detail is in `README.md`; size rules are in `AGENTS.md`.
 
 ## The parts
 
