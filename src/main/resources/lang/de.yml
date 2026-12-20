@@ -191,3 +191,28 @@ daily:
       title: "<gold>Serie: <white>{status[0].streak}"
     title: <dark_gray>Serien-Meilensteine
     title_textured: Serien-Meilensteine
+
+sources:
+  rewards:
+    default_day:
+      icon:
+        title: <white>8 Brote
+    days:
+      '7':
+        icon:
+          title: <white>8 Eisenbarren
+      '14':
+        icon:
+          title: <gold>8 Goldbarren
+      '21':
+        icon:
+          title: <green>6 Smaragde
+      '28':
+        icon:
+          title: <aqua>3 Diamanten
+    milestones:
+      icon:
+        title: '<light_purple>30-Tage-Serie: ein verzauberter goldener Apfel'
+    milestones_2:
+      icon:
+        title: '<dark_purple>Alle 50 Serientage: ein Netheritbarren'

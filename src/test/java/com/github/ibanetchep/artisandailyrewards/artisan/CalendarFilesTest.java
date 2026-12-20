@@ -17,6 +17,25 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CalendarFilesTest {
 
+    @Test
+    void shippedRewardsKeepTheirTranslationsInTheModuleLanguages(@TempDir Path tmp) throws Exception {
+        var loader = getClass().getClassLoader();
+        var template = ModuleFiles.template(loader);
+        write(tmp, "settings/rewards.yml", new String(template.getFile("settings/rewards.yml"), java.nio.charset.StandardCharsets.UTF_8));
+        for (String lang : List.of("de", "es", "fr", "pl", "pt", "ru", "zh")) {
+            String path = "lang/" + lang + ".yml";
+            try (var in = loader.getResourceAsStream(path)) {
+                write(tmp, path, new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+            }
+        }
+        var calendar = CalendarFiles.read(tmp.toFile());
+        var day = (Map<?, ?>) calendar.get("default_day");
+        var titles = (Map<?, ?>) ((Map<?, ?>) day.get("icon")).get("title");
+        assertEquals(8, titles.size());
+        assertEquals("<white>8 pains", titles.get("fr"));
+        assertEquals("<white>8 bread", titles.get("en"));
+    }
+
     private static void write(Path root, String path, String text) throws Exception {
         Path file = root.resolve(path);
         Files.createDirectories(file.getParent());

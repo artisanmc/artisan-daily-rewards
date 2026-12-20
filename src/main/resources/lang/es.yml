@@ -191,3 +191,28 @@ daily:
       title: "<gold>Racha: <white>{status[0].streak}"
     title: <dark_gray>Hitos de racha
     title_textured: Hitos de racha
+
+sources:
+  rewards:
+    default_day:
+      icon:
+        title: <white>8 panes
+    days:
+      '7':
+        icon:
+          title: <white>8 lingotes de hierro
+      '14':
+        icon:
+          title: <gold>8 lingotes de oro
+      '21':
+        icon:
+          title: <green>6 esmeraldas
+      '28':
+        icon:
+          title: <aqua>3 diamantes
+    milestones:
+      icon:
+        title: '<light_purple>Racha de 30 días: una manzana dorada encantada'
+    milestones_2:
+      icon:
+        title: '<dark_purple>Cada 50 días de racha: un lingote de netherita'
