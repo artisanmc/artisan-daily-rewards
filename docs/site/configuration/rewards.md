@@ -10,6 +10,10 @@ Set daily rewards in `plugins/Artisan/modules/installed/daily/settings/rewards.y
 - **Cycle** — Repeat a schedule, such as a better reward every seventh day.
 - **Milestones** — Add bonuses for long streaks, even after the cycle restarts.
 
+The source title stays with the icon. Edit other languages in **Translations** or in
+`lang/<language>.yml`. For example, the French title of the default reward is under
+`sources.rewards.default_day.icon.title` in `lang/fr.yml`.
+
 <details>
 <summary>Show the default YAML file</summary>
 
@@ -19,7 +23,7 @@ default_day:             # the reward of a day not listed under days
   icon:
     material: BREAD
     count: 8
-    title: { en: "<white>8 bread", fr: "<white>8 pains" }
+    title: "<white>8 bread"
   actions:
     - give_item: { material: BREAD, count: 8 }
 with_default_day: false  # a day under days replaces default_day (true: pays both)
@@ -28,28 +32,28 @@ days:
     icon:
       material: IRON_INGOT
       count: 8
-      title: { en: "<white>8 iron ingots", fr: "<white>8 lingots de fer" }
+      title: "<white>8 iron ingots"
     actions:
       - give_item: { material: IRON_INGOT, count: 8 }
   14:
-    icon: { material: GOLD_INGOT, count: 8, title: { en: "<gold>8 gold ingots" } }
+    icon: { material: GOLD_INGOT, count: 8, title: "<gold>8 gold ingots" }
     actions:
       - give_item: { material: GOLD_INGOT, count: 8 }
   21:
-    icon: { material: EMERALD, count: 6, title: { en: "<green>6 emeralds" } }
+    icon: { material: EMERALD, count: 6, title: "<green>6 emeralds" }
     actions:
       - give_item: { material: EMERALD, count: 6 }
   28:
-    icon: { material: DIAMOND, count: 3, title: { en: "<aqua>3 diamonds" } }
+    icon: { material: DIAMOND, count: 3, title: "<aqua>3 diamonds" }
     actions:
       - give_item: { material: DIAMOND, count: 3 }
 milestones:              # bonuses of the streak, on top of the day's reward
   - at: 30               # once per streak, the day the streak reaches 30
-    icon: { material: ENCHANTED_GOLDEN_APPLE, title: { en: "<light_purple>30-day streak: an enchanted golden apple" } }
+    icon: { material: ENCHANTED_GOLDEN_APPLE, title: "<light_purple>30-day streak: an enchanted golden apple" }
     actions:
       - give_item: { material: ENCHANTED_GOLDEN_APPLE, count: 1 }
   - every: 50            # again and again: at 50, 100, 150… of streak
-    icon: { material: NETHERITE_INGOT, title: { en: "<dark_purple>Every 50 days of streak: a netherite ingot" } }
+    icon: { material: NETHERITE_INGOT, title: "<dark_purple>Every 50 days of streak: a netherite ingot" }
     actions:
       - give_item: { material: NETHERITE_INGOT, count: 1 }
 ```
