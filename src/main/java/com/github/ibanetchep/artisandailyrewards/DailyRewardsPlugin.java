@@ -1,5 +1,6 @@
 package com.github.ibanetchep.artisandailyrewards;
 
+import com.github.ibanetchep.artisandailyrewards.artisan.CalendarFiles;
 import com.github.ibanetchep.artisandailyrewards.artisan.DailyRewardsModule;
 import com.github.ibanetchep.artisandailyrewards.command.DailyAdminCommand;
 import com.github.ibanetchep.artisandailyrewards.command.DailyCommand;
@@ -16,7 +17,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.sql.SQLException;
 import java.time.LocalTime;
-import java.io.File;
 import java.util.List;
 import java.util.logging.Level;
 
@@ -28,9 +28,9 @@ import java.util.logging.Level;
 public final class DailyRewardsPlugin extends JavaPlugin {
 
     /** The oldest Artisan API this plugin runs on. */
-    public static final String MIN_API_VERSION = "1.30.0";
+    public static final String MIN_API_VERSION = "2.0.0";
     /** First Artisan release providing the required API. */
-    public static final String MIN_ARTISAN_VERSION = "1.3.0";
+    public static final String MIN_ARTISAN_VERSION = "2.0.0";
 
     private @Nullable ArtisanAPI api;
     private @Nullable DailyService service;
@@ -55,10 +55,18 @@ public final class DailyRewardsPlugin extends JavaPlugin {
             return;
         }
 
-        File legacyDir = legacyModuleDir();
-        File moduleFolder = claimFolder(api, legacyDir);
+        CalendarFiles calendar;
+        try {
+            calendar = DailyRewardsModule.registerProject(api.getProject(), getDataFolder(), getLogger());
+        } catch (Exception e) {
+            getLogger().log(Level.SEVERE, "Could not register the daily rewards project", e);
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         Messages messages = new Messages(api.getTranslations().register(
-                messageFiles(moduleFolder)), () -> DailyCommand.nameIn(moduleFolder != null ? moduleFolder : legacyDir));
+                MessageBundleDeclaration.files(this, Messages.NAMESPACE, "en", "fr", "es", "pt", "de", "ru", "pl", "zh")
+                        .inProject(calendar.projectId())),
+                () -> DailyCommand.nameIn(calendar.projects().read(calendar.projectId(), "commands/" + DailyCommand.NAME + ".yml")));
         // H2 is a file of this server; MySQL/MariaDB may be shared by the network.
         boolean shared = api.getDatabase().getDialect() != DatabaseDialect.H2;
         service = new DailyService(api.getScheduler().forPlugin(this), repository, messages, getLogger(),
@@ -71,7 +79,7 @@ public final class DailyRewardsPlugin extends JavaPlugin {
 
         api.getModules().register(new DailyRewardsModule(service, List.of(
                 new DailyCommand(service, messages).declaration(),
-                new DailyAdminCommand(service, messages, getLogger()).declaration()), getLogger(), getDataFolder(), legacyDir));
+                new DailyAdminCommand(service, messages, getLogger()).declaration()), getLogger(), calendar));
         getServer().getPluginManager().registerEvents(new PlayerConnectionListener(service), this);
 
         // After a reload of the plugin, players already online are loaded (and greeted) as if they joined.
@@ -85,29 +93,6 @@ public final class DailyRewardsPlugin extends JavaPlugin {
         return (ip == null || ip.isBlank() ? "*" : ip) + ":" + getServer().getPort();
     }
 
-    /**
-     * Claims {@code plugins/Artisan/modules/installed/daily/} (migrating {@code legacyDir} if present)
-     * before messages and commands read from it.
-     */
-    private @Nullable File claimFolder(ArtisanAPI api, File legacyDir) {
-        try {
-            return api.getProjectRoots().moduleFolder(DailyRewardsModule.FOLDER, DailyRewardsModule.ID, legacyDir);
-        } catch (RuntimeException e) {
-            getLogger().log(Level.WARNING, "plugins/Artisan/modules/installed/" + DailyRewardsModule.FOLDER
-                    + " is not available: the messages stay in plugins/" + getName() + "/lang/", e);
-            return null;
-        }
-    }
-
-    /**
-     * The messages, read from {@code plugins/Artisan/modules/installed/daily/lang/} beside the module's
-     * other files. Without that folder they stay in this plugin's.
-     */
-    private MessageBundleDeclaration messageFiles(@Nullable File moduleFolder) {
-        MessageBundleDeclaration files = MessageBundleDeclaration.files(this, Messages.NAMESPACE, "en", "fr", "es", "pt", "de", "ru", "pl", "zh");
-        return moduleFolder != null ? files.inFolder(moduleFolder) : files;
-    }
-
     @Override
     public void onDisable() {
         if (api != null) {
@@ -116,10 +101,5 @@ public final class DailyRewardsPlugin extends JavaPlugin {
         if (service != null) service.stop();
         service = null;
         api = null;
-    }
-
-    /** Legacy module folder in this plugin's own data directory, migrated once into {@code plugins/Artisan/modules/installed/daily/}. */
-    private File legacyModuleDir() {
-        return new File(getDataFolder(), DailyRewardsModule.LEGACY_DIR);
     }
 }

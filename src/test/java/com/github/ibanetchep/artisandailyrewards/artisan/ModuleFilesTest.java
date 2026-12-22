@@ -229,15 +229,17 @@ class ModuleFilesTest {
     }
 
     @Test
-    void theModuleFileIsWrittenOnlyWhenTheFolderHasNone(@TempDir Path tmp) throws IOException {
-        assertTrue(ModuleFiles.writeModuleFile(tmp.toFile()));
-        assertEquals(ModuleFiles.MODULE_FILE, Files.readString(tmp.resolve("artisan-module.yml")));
-        assertFalse(ModuleFiles.writeModuleFile(tmp.toFile()));
+    void registerAdoptsTheProjectAndPreservesLegacyManifest(@TempDir Path tmp) throws IOException {
+        var logger = java.util.logging.Logger.getAnonymousLogger();
+        var project = new TestProject(tmp.resolve("project"));
+        var calendar = DailyRewardsModule.registerProject(project, tmp.toFile(), logger);
+        assertEquals(TestProject.ID, calendar.projectId());
+        assertEquals(ModuleFiles.MODULE_FILE, project.read(calendar.projectId(), "artisan-module.yml"));
 
         Path other = tmp.resolve("other");
         Files.createDirectories(other);
         Files.writeString(other.resolve("manifest.yaml"), "schema: module/v1\n");
-        assertFalse(ModuleFiles.writeModuleFile(other.toFile()));
+        DailyRewardsModule.registerProject(new TestProject(other), tmp.toFile(), logger);
         assertFalse(Files.exists(other.resolve("artisan-module.yml")));
     }
 }

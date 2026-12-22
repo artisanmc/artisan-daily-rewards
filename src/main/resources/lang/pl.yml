@@ -1,4 +1,4 @@
-# Wiadomości ArtisanDailyRewards (MiniMessage). Zmień klucz w plugins/Artisan/modules/installed/daily/lang/pl.yml.
+# Wiadomości ArtisanDailyRewards (MiniMessage). Zmień klucz w daily → lang/pl.yml.
 reminder: "<gold>Twoja codzienna nagroda czeka!</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>Odbierz'><green>[Odbierz]</green></hover></click>"
 reminder_many: "<gold>Czekają na ciebie codzienne nagrody: <count>!</gold> <click:run_command:/<command> claim><hover:show_text:'<gray>Odbierz wszystkie'><green>[Odbierz]</green></hover></click>"
 # Wysyłane, gdy gracz pierwszy raz liczy się w dniu gry (dołączenie lub reset), chyba że włączono automatyczny odbiór.

@@ -4,7 +4,7 @@ Daily rewards for Paper servers, built on Artisan: each day a player comes count
 streak and earns a reward they claim, then or later; they keep a streak, earn bigger rewards as the streak grows, loop through a reward cycle, and can save a
 broken streak with freezes or a paid restore.
 
-Requires Paper 1.21+ (Folia supported) and **Artisan 1.3.0 or later**. Artisan provides
+Requires Paper 1.21+ (Folia supported) and **Artisan 2.0.0 or later**. Artisan provides
 the database (H2, MySQL or MariaDB, set in `plugins/Artisan/environment.yml`), the action engine
 that pays the rewards, the menus and the editor.
 
@@ -27,8 +27,8 @@ User docs: [`docs/site/`](docs/site/), published on
 
 ## Calendar
 
-Artisan keeps these files in `plugins/Artisan/modules/installed/daily/` (a system template: a missing file
-is written again, an edited one stays yours until Reset in the editor):
+Artisan manages these files in the `daily` project. Publish changes in the editor.
+The system template restores missing files and preserves edits until Reset.
 
 The settings and the rewards are in `settings/`, where Artisan keeps a module's settings;
 before, they were in `data/`, and a start moves them there once, values kept.
@@ -64,8 +64,8 @@ before, they were in `data/`, and a start moves them there once, values kept.
 
 Before version 2 of these files, everything was in `data/calendar.yml`. At startup an edited
 `data/calendar.yml` is split into the two files (the old one is copied to
-`plugins/ArtisanDailyRewards/calendar-<date>.yml`, then removed); when both new files already
-exist it is left as is and no longer read.
+`plugins/ArtisanDailyRewards/calendar-<id>.yml`, then removed); when either new file already
+exists it is left as is and no longer read.
 
 The menus read three data sources:
 

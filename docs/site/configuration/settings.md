@@ -6,7 +6,7 @@ sidebar:
 ---
 
 Set the reset time, minimum playtime and freeze limits in
-`plugins/Artisan/modules/installed/daily/settings/settings.yml`. Publish to apply changes.
+`settings/settings.yml` in the `daily` project. Publish to apply changes.
 
 ```yaml
 reset_time: "00:00"      # when the game day ends, server time
@@ -49,6 +49,6 @@ See [how to claim rewards automatically after 15 minutes of play](../../recipes/
 
 ## Messages
 
-Override MiniMessage keys in `plugins/Artisan/modules/installed/daily/lang/<code>.yml`.
+Override MiniMessage keys in `lang/<code>.yml`.
 The default and textured menus share keys such as `daily.calendar.title`.
 Create another language file to add a translation.
