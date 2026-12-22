@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-1. Install [Artisan](../../artisan/getting-started/install-admin/) 1.3.0 or later.
+1. Install [Artisan](../../artisan/getting-started/install-admin/) 2.0.0 or later.
 2. Drop `ArtisanDailyRewards-<version>.jar` into `plugins/`.
 3. Start the server. The console names the time zone of the game day:
 
@@ -17,7 +17,7 @@ sidebar:
 
 ## What the first start writes
 
-Artisan keeps these files in `plugins/Artisan/modules/installed/daily/`:
+Artisan manages these files in the `daily` project. Edit and publish them in the Artisan editor.
 
 | Path | Contents |
 |---|---|
@@ -31,8 +31,13 @@ an edited one stays yours until **Reset** in the editor.
 
 ## Coming from an older version
 
-On startup, Artisan splits a customized `data/calendar.yml` into `settings.yml`
-and `rewards.yml`. It backs up the old file as
-`plugins/ArtisanDailyRewards/calendar-<date>.yml` before removing it.
+Upgrade Artisan and Daily Rewards together. Before upgrading from Artisan 1.x, back up
+the database, `plugins/Artisan/modules/installed/daily/` and any legacy
+`plugins/ArtisanDailyRewards/artisan_module/`. Artisan adopts existing customizations into
+the `daily` project during startup.
 
-If both new files exist, Artisan leaves the old file in place and ignores it.
+Daily Rewards splits a customized `data/calendar.yml` into `settings/settings.yml`
+and `settings/rewards.yml`. It backs up the old file as
+`plugins/ArtisanDailyRewards/calendar-<id>.yml` before removing it.
+
+If either new file exists, Artisan leaves the old file in place and ignores it.

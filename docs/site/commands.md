@@ -22,5 +22,4 @@ sidebar:
 | `daily.admin` | op | `/dailyadmin` |
 | `daily.restore`, `daily.restore.free` | everyone, nobody | Declared for the paid restore of a broken streak, which is not available yet |
 
-The commands are declared to Artisan: rename them or add aliases in the command files of
-`plugins/Artisan/modules/installed/daily/commands/`, or in the editor.
+Rename commands or add aliases in the `daily` project in the Artisan editor. The project keeps command definitions under `commands/`.

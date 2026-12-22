@@ -23,7 +23,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
-import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.time.Duration;
@@ -107,23 +106,23 @@ public final class DailyService {
     // ---- Calendar
 
     /**
-     * Reads {@code settings/settings.yml} and {@code settings/rewards.yml} of the module's folder, the
+     * Reads {@code settings/settings.yml} and {@code settings/rewards.yml} in the daily project, the
      * owner's copies else the shipped ones ({@link CalendarFiles}). Neither yet: the defaults.
      * Unreadable or wrong: the previous settings stay and the error is logged. Reschedules the reset.
      */
-    public void loadCalendar(@Nullable File moduleFolder) {
-        if (moduleFolder == null || CalendarFiles.noneYet(moduleFolder)) {
+    public void loadCalendar(CalendarFiles calendar) {
+        if (calendar.noneYet()) {
             apply(CalendarSettings.DEFAULTS);
             logger.info("No " + CalendarFiles.SETTINGS + ".yml nor " + CalendarFiles.REWARDS
-                    + ".yml in the module folder yet: default settings.");
+                    + ".yml in the project yet: default settings.");
             return;
         }
         try {
-            apply(CalendarSettings.read(CalendarFiles.read(moduleFolder)));
+            apply(CalendarSettings.read(calendar.read()));
         } catch (IOException | RuntimeException e) {
-            logger.log(Level.SEVERE, "Cannot read the calendar of " + moduleFolder.getPath() + ", the previous settings stay", e);
+            logger.log(Level.SEVERE, "Cannot read the calendar of " + calendar.projectId() + ", the previous settings stay", e);
         } catch (CalendarException e) {
-            logger.severe("The calendar of " + moduleFolder.getPath() + " cannot be used, the previous settings stay: " + e.getMessage());
+            logger.severe("The calendar of " + calendar.projectId() + " cannot be used, the previous settings stay: " + e.getMessage());
         }
     }
 
