@@ -73,6 +73,11 @@ public final class DailyRewardsModule implements ArtisanModule {
     }
 
     @Override
+    public int getCommandTemplateVersion() {
+        return 3;
+    }
+
+    @Override
     public void onEnable(ArtisanAPI api) {
         registerFiles(api);
         registerScreens(api);
