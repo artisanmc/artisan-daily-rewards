@@ -18,6 +18,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -198,6 +199,93 @@ class ModuleFilesTest {
                 if ("center".equals(l.get("alignment"))) assertEquals(88, l.get("x"), menu + ": " + l.get("value"));
             }
         }
+    }
+
+    @Test
+    void theCalendarAndMilestonesExposeStableThemeTargets() throws IOException {
+        var calendar = elements("calendar");
+        assertEquals(Set.of("border", "streak", "days", "freezes", "milestones", "previous", "next", "claim", "close"),
+                calendar.keySet());
+        var days = calendar.get("days");
+        assertEquals(Map.of("source", "days", "alias", "d", "start_page", 1), days.get("iterates"));
+        var dayStates = states(days);
+        assertEquals(List.of("today_available", "available", "today_claimed", "claimed", "covered", "missed", "before", "milestone"),
+                List.copyOf(dayStates.keySet()));
+        for (var entry : dayStates.entrySet()) {
+            boolean available = Set.of("today_available", "available").contains(entry.getKey());
+            assertEquals(available ? CLAIM : null, entry.getValue().get("click"), entry.getKey());
+        }
+        assertEquals(List.of(Map.of("expression", "!status[0].has_milestones")),
+                states(calendar.get("milestones")).get("disabled").get("if"));
+        assertFalse(states(calendar.get("milestones")).get("disabled").containsKey("click"));
+
+        var milestones = elements("milestones");
+        assertEquals(Set.of("border", "streak", "milestones", "back", "previous", "next", "empty", "close"),
+                milestones.keySet());
+        assertEquals(Map.of("source", "milestones", "alias", "m"), milestones.get("milestones").get("iterates"));
+        assertEquals(List.of(Map.of("expression", "m.is_today")), states(milestones.get("milestones")).get("today").get("if"));
+        assertEquals(List.of(Map.of("expression", "status[0].next_milestone > 0")),
+                states(milestones.get("empty")).get("has_upcoming").get("if"));
+    }
+
+    private static final Map<?, ?> CLAIM = Map.of("left", List.of(Map.of("module_command", Map.of("command", "daily:claim"))));
+
+    @Test
+    void waitingTakesPriorityAndOnlyAnAvailableRewardCanBeClaimed() throws IOException {
+        var claim = elements("calendar").get("claim");
+        assertEquals(49, claim.get("positions"));
+        assertFalse(claim.containsKey("click"));
+        var states = states(claim);
+        assertEquals(List.of("waiting", "available", "claimed"), List.copyOf(states.keySet()));
+        var expressions = List.of("status[0].playtime_locked && status[0].unclaimed == 0",
+                "status[0].can_claim", "status[0].claimed_today");
+        int index = 0;
+        for (var state : states.values()) {
+            assertEquals(List.of(Map.of("expression", expressions.get(index))), state.get("if"));
+            assertEquals("available".equals(state.get("id")) ? CLAIM : null, state.get("click"));
+            String key = "{i18n:daily.calendar.claim.states." + index++;
+            assertEquals(key + ".title}", state.get("title"));
+            assertEquals(key + ".lore}", state.get("lore"));
+        }
+    }
+
+    @Test
+    void theArrowsStopAtTheFirstAndLastPagesOfTheirOwnList() throws IOException {
+        for (String menu : List.of("calendar", "milestones")) {
+            var elements = elements(menu);
+            String source = menu.equals("calendar") ? "days" : "milestones";
+            for (String edge : List.of("first", "last")) {
+                boolean first = edge.equals("first");
+                var button = elements.get(first ? "previous" : "next");
+                assertEquals(first ? 48 : 50, button.get("positions"));
+                assertEquals(Map.of("left", List.of(Map.of(first ? "pagination_prev" : "pagination_next", source))),
+                        button.get("click"));
+                var disabled = states(button).get(edge);
+                assertEquals(List.of(Map.of("pagination_at_" + edge, source)), disabled.get("if"));
+                assertFalse(disabled.containsKey("click"));
+            }
+        }
+    }
+
+    private static Map<String, Map<?, ?>> elements(String menu) throws IOException {
+        return byId(((Map<?, ?>) yaml("menus/" + menu + ".yml")).get("elements"));
+    }
+
+    private static Map<String, Map<?, ?>> states(Map<?, ?> element) {
+        return byId(element.get("states"));
+    }
+
+    private static Map<String, Map<?, ?>> byId(Object list) {
+        var result = new LinkedHashMap<String, Map<?, ?>>();
+        for (Object entry : (List<?>) list) {
+            var row = (Map<?, ?>) entry;
+            String id = (String) row.get("id");
+            assertNotNull(id, row::toString);
+            assertTrue(id.matches("[a-z][a-z0-9_]{0,63}"), id);
+            assertFalse(result.containsKey(id), "duplicate id " + id);
+            result.put(id, row);
+        }
+        return result;
     }
 
     @Test

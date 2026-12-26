@@ -50,5 +50,15 @@ See [how to claim rewards automatically after 15 minutes of play](../../recipes/
 ## Messages
 
 Override MiniMessage keys in `lang/<code>.yml`.
-The default and textured menus share keys such as `daily.calendar.title`.
+For example, `daily.calendar.claim.states.1.title` labels an available reward with or without a theme.
 Create another language file to add a translation.
+
+## Menu themes
+
+The calendar and milestones work without a resource pack. Vanilla Extended is an optional theme
+for Java players with the pack loaded. It moves the arrows to the sides and draws the claim
+button across three slots. The reward rules and page order stay the same.
+
+An Artisan 2.0 theme can target elements and states by ID under `modules/daily/menus/`.
+For the `claim` button in `calendar.yml`, the first matching state wins. The game checks
+`waiting`, `available`, then `claimed`. Only `available` runs the claim action.
