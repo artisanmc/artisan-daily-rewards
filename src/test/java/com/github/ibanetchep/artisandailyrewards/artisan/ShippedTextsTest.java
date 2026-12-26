@@ -1,5 +1,6 @@
 package com.github.ibanetchep.artisandailyrewards.artisan;
 
+import net.artisanmc.modules.api.template.TemplateDeclaration;
 import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
 
@@ -18,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The texts of the menus the module ships, kept in its lang files under {@code daily.}. */
+/** The module's translations also serve legacy menus on upgraded servers. */
 class ShippedTextsTest {
 
     private static final List<String> LANGUAGES = List.of("en", "fr", "es", "pt", "de", "ru", "pl", "zh");
@@ -37,16 +38,18 @@ class ShippedTextsTest {
     }
 
     @Test
-    void theShippedTextsAreTheModulesOwnKeys() throws Exception {
+    void theShippedTextsAreTheModulesOwnKeys() {
         for (String key : shippedKeys()) assertTrue(key.startsWith("daily."), key);
     }
 
-    private static Set<String> shippedKeys() throws Exception {
+    private static Set<String> shippedKeys() {
+        var loader = ShippedTextsTest.class.getClassLoader();
+        var legacy = TemplateDeclaration.fromResourceFolder(loader, "legacy", "legacy", 1).build();
         Set<String> keys = new TreeSet<>();
-        for (String path : ModuleFiles.PATHS) {
-            if (!path.contains("menus/")) continue;
-            try (InputStream in = resource("/" + ModuleFiles.ROOT + "/" + path)) {
-                Matcher m = KEY.matcher(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+        for (var files : List.of(ModuleFiles.template(loader), legacy)) {
+            for (String path : files.getPaths()) {
+                if (!path.contains("menus/")) continue;
+                Matcher m = KEY.matcher(new String(files.getFile(path), StandardCharsets.UTF_8));
                 while (m.find()) keys.add(m.group(1).trim());
             }
         }

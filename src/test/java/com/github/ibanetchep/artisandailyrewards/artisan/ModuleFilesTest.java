@@ -12,8 +12,6 @@ import org.yaml.snakeyaml.constructor.SafeConstructor;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URISyntaxException;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -23,9 +21,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -34,27 +33,33 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ModuleFilesTest {
+    private static final TemplateDeclaration FILES = ModuleFiles.template(ModuleFilesTest.class.getClassLoader());
+    private static final TemplateDeclaration LEGACY = TemplateDeclaration.fromResourceFolder(
+            ModuleFilesTest.class.getClassLoader(), "legacy", "legacy", 1).build();
 
-    private static Object yaml(String path) throws IOException {
-        try (InputStream in = ModuleFilesTest.class.getClassLoader().getResourceAsStream(ModuleFiles.ROOT + "/" + path)) {
-            assertNotNull(in, path);
-            return new Yaml(new SafeConstructor(new LoaderOptions())).load(new String(in.readAllBytes(), StandardCharsets.UTF_8));
-        }
+    private static Object yaml(String path) {
+        return yaml(FILES, path);
+    }
+
+    private static Object yaml(TemplateDeclaration files, String path) {
+        return new Yaml(new SafeConstructor(new LoaderOptions())).load(text(files, path));
     }
 
     @Test
-    void thePathsAreTheShippedFiles() throws IOException, URISyntaxException {
-        URL root = getClass().getClassLoader().getResource(ModuleFiles.ROOT);
-        assertNotNull(root);
-        Path dir = Path.of(root.toURI());
-        Set<String> shipped = new TreeSet<>();
-        try (Stream<Path> files = Files.walk(dir)) {
-            files.filter(Files::isRegularFile).forEach(f -> shipped.add(dir.relativize(f).toString().replace('\\', '/')));
+    void theSystemTemplateAndJarContainOnlyTheStandaloneMenusAndSettingsInTheModuleFolder() throws IOException {
+        assertTrue(FILES.isSystem());
+        assertEquals(Set.of("settings/settings.yml", "settings/rewards.yml", "menus/calendar.yml", "menus/milestones.yml"),
+                Set.copyOf(FILES.getPaths()));
+        String root = ModuleFiles.ROOT + "/";
+        try (JarFile jar = new JarFile(System.getProperty("pluginJar"))) {
+            var files = jar.stream().filter(e -> !e.isDirectory()).map(JarEntry::getName).toList();
+            assertFalse(files.stream().anyMatch(path -> path.startsWith("legacy/")));
+            assertEquals(FILES.getPaths().stream().map(path -> root + path).sorted().toList(),
+                    files.stream().filter(path -> path.startsWith(root)).sorted().toList());
+            assertTrue(files.contains(DailyRewardsModule.EDITOR_BUNDLE));
+            for (String lang : List.of("de", "en", "es", "fr", "pl", "pt", "ru", "zh"))
+                assertTrue(files.contains("lang/" + lang + ".yml"), lang);
         }
-        assertEquals(new TreeSet<>(ModuleFiles.PATHS), shipped);
-        TemplateDeclaration template = ModuleFiles.template(getClass().getClassLoader());
-        assertTrue(template.isSystem());
-        assertEquals(ModuleFiles.PATHS, template.getPaths());
     }
 
     @Test
@@ -77,7 +82,7 @@ class ModuleFilesTest {
     }
 
     @Test
-    void eachModelNamesTheKeysOfItsFile() throws IOException {
+    void eachModelNamesTheKeysOfItsFile() {
         assertEquals(keys(SettingsModel.declaration().getFields()), keys("settings/settings.yml"));
         assertEquals(keys(RewardsModel.declaration().getFields()), keys("settings/rewards.yml"));
         assertEquals(CalendarFiles.REWARD_KEYS, keys("settings/rewards.yml"));
@@ -91,7 +96,7 @@ class ModuleFilesTest {
         return new TreeSet<>(fields.stream().map(ModelField::getName).toList());
     }
 
-    private static Set<String> keys(String path) throws IOException {
+    private static Set<String> keys(String path) {
         return new TreeSet<>(((Map<?, ?>) yaml(path)).keySet().stream().map(String::valueOf).toList());
     }
 
@@ -109,7 +114,7 @@ class ModuleFilesTest {
     }
 
     @Test
-    void theMenuReadsOnlyDeclaredSourcesAndFields() throws IOException {
+    void theMenuReadsOnlyDeclaredSourcesAndFields() {
         Map<?, ?> menu = (Map<?, ?>) yaml("menus/calendar.yml");
         assertEquals("menu/v1", menu.get("schema"));
         assertEquals(DailyCommand.MENU, "daily:" + ModuleFiles.PATHS.stream()
@@ -120,25 +125,25 @@ class ModuleFilesTest {
                 "d", names(data.calendar().getSchema()),
                 "status[0]", names(data.status().getSchema()));
         List<String> unknown = new ArrayList<>();
-        for (String path : List.of("menus/calendar.yml", "variants/textured/menus/calendar.yml")) {
-            Matcher m = Pattern.compile("\\b(d|status\\[0])\\.([a-z_]+)").matcher(text(path));
+        var calendars = Map.of("menus/calendar.yml", FILES, "variants/textured/menus/calendar.yml", LEGACY);
+        calendars.forEach((path, files) -> {
+            Matcher m = Pattern.compile("\\b(d|status\\[0])\\.([a-z_]+)").matcher(text(files, path));
             while (m.find()) {
                 if (!fields.get(m.group(1)).contains(m.group(2))) unknown.add(path + ": " + m.group());
             }
-        }
+        });
         assertEquals(List.of(), unknown);
     }
 
-    private static String text(String path) throws IOException {
-        try (InputStream in = ModuleFilesTest.class.getClassLoader().getResourceAsStream(ModuleFiles.ROOT + "/" + path)) {
-            assertNotNull(in, path);
-            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
-        }
+    private static String text(TemplateDeclaration files, String path) {
+        byte[] content = files.getFile(path);
+        assertNotNull(content, path);
+        return new String(content, StandardCharsets.UTF_8);
     }
 
     @Test
-    void theTexturedMenusTakeTheSameInputsAndDrawWithTheBase() throws IOException {
-        Map<?, ?> rules = (Map<?, ?>) yaml("variants.yml");
+    void theLegacyTexturedMenusTakeTheSameInputsAndDrawWithTheBase() {
+        Map<?, ?> rules = (Map<?, ?>) yaml(LEGACY, "variants.yml");
         assertEquals("variants/v1", rules.get("schema"));
         assertEquals(List.of("textured"), rules.get("variants"));
         // Which player sees it is the server's (Artisan's menu variants): no display rules of our own.
@@ -146,26 +151,26 @@ class ModuleFilesTest {
 
         // The module's images are components named as images, built on Artisan's base library.
         Set<String> images = new TreeSet<>();
-        for (String path : ModuleFiles.PATHS) {
+        for (String path : LEGACY.getPaths()) {
             Matcher a = Pattern.compile("^components/(\\w+)\\.yml$").matcher(path);
             if (a.find()) {
                 images.add(a.group(1));
-                Map<?, ?> component = (Map<?, ?>) yaml(path);
+                Map<?, ?> component = (Map<?, ?>) yaml(LEGACY, path);
                 assertTrue(List.of("texture", "glyph").contains(component.get("as")), path + ": named as an image");
             }
         }
         for (String menu : List.of("calendar", "milestones")) {
             Map<?, ?> module = (Map<?, ?>) yaml("menus/" + menu + ".yml");
-            Map<?, ?> textured = (Map<?, ?>) yaml("variants/textured/menus/" + menu + ".yml");
+            Map<?, ?> textured = (Map<?, ?>) yaml(LEGACY, "variants/textured/menus/" + menu + ".yml");
             assertEquals(module.get("inputs"), textured.get("inputs"), menu + ": a variant takes the menu's inputs");
             assertEquals(module.get("size"), textured.get("size"), menu);
             assertEquals(false, textured.get("vanilla_texture"), menu);
             // A name is the base's (artisan:<path>) or one of the module's components.
-            Matcher m = Pattern.compile("asset: ([\\w.:/]+)").matcher(text("variants/textured/menus/" + menu + ".yml"));
+            Matcher m = Pattern.compile("asset: ([\\w.:/]+)").matcher(text(LEGACY, "variants/textured/menus/" + menu + ".yml"));
             int used = 0;
             while (m.find()) {
                 String name = m.group(1);
-                assertTrue(name.startsWith("artisan:") || images.contains(name), menu + " uses " + name + ", not shipped");
+                assertTrue(name.startsWith("artisan:") || images.contains(name), menu + " uses unknown image " + name);
                 used++;
             }
             assertTrue(used > 0, menu);
@@ -173,27 +178,31 @@ class ModuleFilesTest {
     }
 
     @Test
-    void everyTitleTextareaCarriesTheFieldsTheSchemaRequires() throws IOException {
+    void everyTitleTextareaCarriesTheFieldsTheSchemaRequires() {
         // menu/v1: a textarea layer requires x, y, width, line_height and alignment (the editor needs them all).
-        for (String path : List.of("menus/calendar.yml", "menus/milestones.yml",
-                "variants/textured/menus/calendar.yml", "variants/textured/menus/milestones.yml")) {
-            Map<?, ?> menu = (Map<?, ?>) yaml(path);
-            Object title = menu.get("title");
-            if (!(title instanceof List<?> layers)) continue;
-            for (Object layer : layers) {
-                Map<?, ?> l = (Map<?, ?>) layer;
-                if (!"textarea".equals(l.get("kind"))) continue;
-                for (String field : List.of("x", "y", "width", "line_height", "alignment"))
-                    assertTrue(l.containsKey(field), path + ": a textarea without " + field + " (" + l.get("value") + ")");
+        for (var files : List.of(FILES, LEGACY)) {
+            for (String path : files.getPaths()) {
+                if (path.contains("menus/")) checkTitleFields((Map<?, ?>) yaml(files, path), path);
             }
         }
     }
 
+    private static void checkTitleFields(Map<?, ?> menu, String path) {
+        Object title = menu.get("title");
+        if (!(title instanceof List<?> layers)) return;
+        for (Object layer : layers) {
+            Map<?, ?> l = (Map<?, ?>) layer;
+            if (!"textarea".equals(l.get("kind"))) continue;
+            for (String field : List.of("x", "y", "width", "line_height", "alignment"))
+                assertTrue(l.containsKey(field), path + ": a textarea without " + field + " (" + l.get("value") + ")");
+        }
+    }
+
     @Test
-    void aCentredTitleTextIsPlacedByItsCentre() throws IOException {
+    void aCentredTitleTextIsPlacedByItsCentre() {
         // Artisan centres a textarea's lines on its x: the window's middle is 88 (176 px wide).
         for (String menu : List.of("calendar", "milestones")) {
-            Map<?, ?> textured = (Map<?, ?>) yaml("variants/textured/menus/" + menu + ".yml");
+            Map<?, ?> textured = (Map<?, ?>) yaml(LEGACY, "variants/textured/menus/" + menu + ".yml");
             for (Object layer : (List<?>) textured.get("title")) {
                 Map<?, ?> l = (Map<?, ?>) layer;
                 if ("center".equals(l.get("alignment"))) assertEquals(88, l.get("x"), menu + ": " + l.get("value"));
@@ -202,7 +211,7 @@ class ModuleFilesTest {
     }
 
     @Test
-    void theCalendarAndMilestonesExposeStableThemeTargets() throws IOException {
+    void theCalendarAndMilestonesExposeStableThemeTargets() {
         var calendar = elements("calendar");
         assertEquals(Set.of("border", "streak", "days", "freezes", "milestones", "previous", "next", "claim", "close"),
                 calendar.keySet());
@@ -231,7 +240,7 @@ class ModuleFilesTest {
     private static final Map<?, ?> CLAIM = Map.of("left", List.of(Map.of("module_command", Map.of("command", "daily:claim"))));
 
     @Test
-    void waitingTakesPriorityAndOnlyAnAvailableRewardCanBeClaimed() throws IOException {
+    void waitingTakesPriorityAndOnlyAnAvailableRewardCanBeClaimed() {
         var claim = elements("calendar").get("claim");
         assertEquals(49, claim.get("positions"));
         assertFalse(claim.containsKey("click"));
@@ -250,7 +259,7 @@ class ModuleFilesTest {
     }
 
     @Test
-    void theArrowsStopAtTheFirstAndLastPagesOfTheirOwnList() throws IOException {
+    void theArrowsStopAtTheFirstAndLastPagesOfTheirOwnList() {
         for (String menu : List.of("calendar", "milestones")) {
             var elements = elements(menu);
             String source = menu.equals("calendar") ? "days" : "milestones";
@@ -267,7 +276,7 @@ class ModuleFilesTest {
         }
     }
 
-    private static Map<String, Map<?, ?>> elements(String menu) throws IOException {
+    private static Map<String, Map<?, ?>> elements(String menu) {
         return byId(((Map<?, ?>) yaml("menus/" + menu + ".yml")).get("elements"));
     }
 
@@ -289,7 +298,7 @@ class ModuleFilesTest {
     }
 
     @Test
-    void aDayToClaimLooksNeitherClaimedNorToCome() throws IOException {
+    void aDayToClaimLooksNeitherClaimedNorToCome() {
         Map<?, ?> menu = (Map<?, ?>) yaml("menus/calendar.yml");
         Map<?, ?> days = ((List<?>) menu.get("elements")).stream().map(e -> (Map<?, ?>) e)
                 .filter(e -> "days".equals(e.get("id"))).findFirst().orElseThrow();

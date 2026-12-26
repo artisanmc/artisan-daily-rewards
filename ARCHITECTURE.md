@@ -9,6 +9,8 @@ The developer's detail is in `README.md`; size rules are in `AGENTS.md`.
 src/main/java/com/github/ibanetchep/artisandailyrewards/   the Paper plugin
 editor/                                                    the editor view of the rewards (TypeScript + React)
 src/main/resources/artisan-editor/                         ui.js built from editor/, committed
+src/main/resources/module/                                 standalone menus, settings and rewards in ModuleFiles.PATHS
+src/test/resources/legacy/                                 textured menus and day tiles for upgrade tests only
 ```
 
 ## Patterns, and what enforces them

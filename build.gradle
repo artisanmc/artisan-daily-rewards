@@ -45,6 +45,9 @@ processResources {
 }
 
 test {
+    def pluginJar = tasks.named('jar').flatMap { it.archiveFile }
+    inputs.file(pluginJar)
+    systemProperty 'pluginJar', pluginJar.get().asFile
     useJUnitPlatform()
     testLogging {
         events('failed')

@@ -28,7 +28,7 @@ User docs: [`docs/site/`](docs/site/), published on
 ## Calendar
 
 Artisan manages these files in the `daily` project. Publish changes in the editor.
-The system template restores missing files and preserves edits until Reset.
+Artisan adds new files and merges updates while preserving local edits and deletions.
 
 The settings and the rewards are in `settings/`, where Artisan keeps a module's settings;
 before, they were in `data/`, and a start moves them there once, values kept.
@@ -58,8 +58,9 @@ before, they were in `data/`, and a start moves them there once, values kept.
 - Vanilla Extended is a separate theme. Its `modules/daily/menus/` files move the arrows to the
   sides of the grid and draw the calendar and milestones with Artisan's base images, six day
   tiles and translated labels. The module keeps the inputs, day order and clicks.
-- `variants.yml`, `variants/textured/menus/` and `components/daily_day_*` remain available to servers
-  using the legacy textured variant during migration.
+- New projects use the standard menus even when a Java player loads a pack without a daily
+  rewards theme. Upgrades keep any existing `variants.yml`, `variants/textured/menus/` and
+  `components/daily_day_*` files. Server rules can still select those menus.
 
 Before version 2 of these files, everything was in `data/calendar.yml`. At startup an edited
 `data/calendar.yml` is split into the two files (the old one is copied to

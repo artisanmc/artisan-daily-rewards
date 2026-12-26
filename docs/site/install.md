@@ -24,17 +24,19 @@ Artisan manages these files in the `daily` project. Edit and publish them in the
 | `settings/settings.yml` | [Settings](../configuration/settings/): reset time, auto-claim, playtime, reminder, freezes |
 | `settings/rewards.yml` | [Rewards](../configuration/rewards/): the cycle and the reward of each day |
 | `menus/calendar.yml` | What `/dailyrewards` opens |
+| `menus/milestones.yml` | Upcoming streak milestones |
 | `lang/<code>.yml` | Your overrides of the messages |
 
-They are system elements: a missing file is written again, an untouched one follows each new version,
-an edited one stays yours until **Reset** in the editor.
+New projects use the standard menus. A separate theme can change their appearance.
+Artisan adds new files and merges updates while preserving local edits and deletions.
 
 ## Coming from an older version
 
 Upgrade Artisan and Daily Rewards together. Before upgrading from Artisan 1.x, back up
 the database, `plugins/Artisan/modules/installed/daily/` and any legacy
 `plugins/ArtisanDailyRewards/artisan_module/`. Artisan adopts existing customizations into
-the `daily` project during startup.
+the `daily` project during startup. Older projects keep any textured variants and day tiles.
+If a player still sees the old layout, check the project's `variants.yml` and the server's variant rules.
 
 Daily Rewards splits a customized `data/calendar.yml` into `settings/settings.yml`
 and `settings/rewards.yml`. It backs up the old file as
