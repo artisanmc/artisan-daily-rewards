@@ -28,7 +28,7 @@ User docs: [`docs/site/`](docs/site/), published on
 ## Calendar
 
 Artisan manages these files in the `daily` project. Publish changes in the editor.
-The system template restores missing files and preserves edits until Reset.
+Artisan adds new files and merges updates while preserving local edits and deletions.
 
 The settings and the rewards are in `settings/`, where Artisan keeps a module's settings;
 before, they were in `data/`, and a start moves them there once, values kept.
@@ -52,15 +52,15 @@ before, they were in `data/`, and a start moves them there once, values kept.
   to claim is a glowing lime dye, a claimed day a gray dye, a missed day a red dye, a day a freeze covered a light blue dye (the `material` of
   each state of the `days` element). A day to come that reaches a milestone glows; the beacon (shown only when `milestones` holds one) opens `menus/milestones.yml`, the next 112 milestones,
   28 a page.
-- `variants.yml` and `variants/textured/menus/`: the `textured` variant of both menus, for Java players who
-  loaded the server's resource pack (Artisan's `textured` menu variant; Bedrock players and those without the
-  pack keep the menus above, and a player can pick theirs with `/artisan variant`). Same
-  inputs, data and clicks, drawn with Artisan's base library: the window `artisan:screen.6.list`
-  (`vanilla_texture: false`), the window `screen.6.list` named with its title, the components `stat`, `button` and `button.off`, the base's arrows and controls, and a 16×16
-  tile per state of a day (`components/daily_day_*`: a tile of the base and its icon, named as an image
-  because a list names images). A pack that redraws the base redraws these menus. These tiles are the
-  module's only components: the names of the images shipped up to version 25 are gone since version 27. The texts ("Day N", the freezes count, the claim button's
-  label) are title layers and labels. A day to come keeps its reward's item.
+- Both menus work with ordinary items. Their element and state IDs are the targets of Artisan 2.0
+  themes. For example, `calendar.claim` checks `waiting`, `available`, then `claimed`. Only `available`
+  can claim a reward. The numbered translation keys stay the same.
+- Vanilla Extended is a separate theme. Its `modules/daily/menus/` files move the arrows to the
+  sides of the grid and draw the calendar and milestones with Artisan's base images, six day
+  tiles and translated labels. The module keeps the inputs, day order and clicks.
+- New projects use the standard menus even when a Java player loads a pack without a daily
+  rewards theme. Upgrades keep any existing `variants.yml`, `variants/textured/menus/` and
+  `components/daily_day_*` files. Server rules can still select those menus.
 
 Before version 2 of these files, everything was in `data/calendar.yml`. At startup an edited
 `data/calendar.yml` is split into the two files (the old one is copied to
