@@ -62,7 +62,7 @@ jobs:
           RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           BEFORE: ${{ github.event.before }}
         run: bash .github/publish-on-site.sh daily-rewards "$VERSION" "build/libs/ArtisanDailyRewards-$VERSION.jar"
-      - name: Draft GitHub Release
+      - name: GitHub Release
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -70,5 +70,5 @@ jobs:
         run: |
           git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
           notes="$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")"
-          gh release create "$GITHUB_REF_NAME" "build/libs/ArtisanDailyRewards-$VERSION.jar" --draft --verify-tag \
+          gh release create "$GITHUB_REF_NAME" "build/libs/ArtisanDailyRewards-$VERSION.jar" --verify-tag \
             --title "ArtisanDailyRewards $VERSION" --notes "${notes:-ArtisanDailyRewards-$VERSION.jar}"
