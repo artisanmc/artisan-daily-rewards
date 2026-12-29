@@ -41,7 +41,8 @@ elements:
     iterates: { source: days, alias: d, start_page: 1 }
     states:
       # Today, waiting: a glowing lime dye, a click claims it (with any day before still waiting).
-      - if:
+      - id: today_available
+        if:
           - expression: d.is_available
           - expression: d.is_today
         material: LIME_DYE
@@ -52,7 +53,8 @@ elements:
           left:
             - module_command: { command: "daily:claim" }
       # A day before when the player was there without claiming: its reward still waits.
-      - if:
+      - id: available
+        if:
           - expression: d.is_available
         material: LIME_DYE
         enchanted: true
@@ -62,34 +64,40 @@ elements:
           left:
             - module_command: { command: "daily:claim" }
       # Today, claimed: a gray dye.
-      - if:
+      - id: today_claimed
+        if:
           - expression: d.is_today
         material: GRAY_DYE
         title: "{i18n:daily.calendar.days.states.2.title}"
         lore: "{i18n:daily.calendar.days.states.2.lore}"
       # A day before, claimed: a gray dye.
-      - if:
+      - id: claimed
+        if:
           - expression: d.is_claimed
         material: GRAY_DYE
         title: "{i18n:daily.calendar.days.states.2.title}"
         lore: "{i18n:daily.calendar.days.states.3.lore}"
       # Missed, but a freeze kept the streak: the rewards paused that day (the next one came the day after).
-      - if:
+      - id: covered
+        if:
           - expression: d.is_covered
         material: LIGHT_BLUE_DYE
         title: "{i18n:daily.calendar.days.states.4.title}"
         lore: "{i18n:daily.calendar.days.states.4.lore}"
-      - if:
+      - id: missed
+        if:
           - expression: d.is_missed
         material: RED_DYE
         title: "{i18n:daily.calendar.days.states.5.title}"
         lore: "{i18n:daily.calendar.days.states.5.lore}"
-      - if:
+      - id: before
+        if:
           - expression: d.is_before
         material: LIGHT_GRAY_STAINED_GLASS_PANE
         title: <gray>{d.date}
       # A day to come that reaches a milestone: its icon glows.
-      - if:
+      - id: milestone
+        if:
           - expression: d.is_milestone
         item: "{d.milestone_icon}"
         enchanted: true
@@ -106,7 +114,8 @@ elements:
     positions: 47
     states:
       # No milestone in settings/rewards: the border, no button.
-      - if:
+      - id: disabled
+        if:
           - expression: "!status[0].has_milestones"
         material: GRAY_STAINED_GLASS_PANE
         title: " "
@@ -117,7 +126,8 @@ elements:
   - id: previous
     positions: 48
     states:
-      - if:
+      - id: first
+        if:
           - pagination_at_first: days
         material: GRAY_STAINED_GLASS_PANE
         title: " "
@@ -127,7 +137,8 @@ elements:
   - id: next
     positions: 50
     states:
-      - if:
+      - id: last
+        if:
           - pagination_at_last: days
         material: GRAY_STAINED_GLASS_PANE
         title: " "
@@ -138,12 +149,14 @@ elements:
     positions: 49
     states:
       # Today waits for its playtime and nothing from the days before waits: the minutes left.
-      - if:
+      - id: waiting
+        if:
           - expression: status[0].playtime_locked && status[0].unclaimed == 0
         material: CLOCK
         title: "{i18n:daily.calendar.claim.states.0.title}"
         lore: "{i18n:daily.calendar.claim.states.0.lore}"
-      - if:
+      - id: available
+        if:
           - expression: status[0].can_claim
         material: SUNFLOWER
         enchanted: true
@@ -152,7 +165,8 @@ elements:
         click:
           left:
             - module_command: { command: "daily:claim" }
-      - if:
+      - id: claimed
+        if:
           - expression: status[0].claimed_today
         material: CLOCK
         title: "{i18n:daily.calendar.claim.states.2.title}"

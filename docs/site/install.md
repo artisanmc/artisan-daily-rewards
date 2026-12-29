@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-1. Install [Artisan](../../artisan/getting-started/install-admin/) 1.3.0 or later.
+1. Install [Artisan](../../artisan/getting-started/install-admin/) 2.0.0 or later.
 2. Drop `ArtisanDailyRewards-<version>.jar` into `plugins/`.
 3. Start the server. The console names the time zone of the game day:
 
@@ -17,22 +17,29 @@ sidebar:
 
 ## What the first start writes
 
-Artisan keeps these files in `plugins/Artisan/modules/installed/daily/`:
+Artisan manages these files in the `daily` project. Edit and publish them in the Artisan editor.
 
 | Path | Contents |
 |---|---|
 | `settings/settings.yml` | [Settings](../configuration/settings/): reset time, auto-claim, playtime, reminder, freezes |
 | `settings/rewards.yml` | [Rewards](../configuration/rewards/): the cycle and the reward of each day |
 | `menus/calendar.yml` | What `/dailyrewards` opens |
+| `menus/milestones.yml` | Upcoming streak milestones |
 | `lang/<code>.yml` | Your overrides of the messages |
 
-They are system elements: a missing file is written again, an untouched one follows each new version,
-an edited one stays yours until **Reset** in the editor.
+New projects use the standard menus. A separate theme can change their appearance.
+Artisan adds new files and merges updates while preserving local edits and deletions.
 
 ## Coming from an older version
 
-On startup, Artisan splits a customized `data/calendar.yml` into `settings.yml`
-and `rewards.yml`. It backs up the old file as
-`plugins/ArtisanDailyRewards/calendar-<date>.yml` before removing it.
+Upgrade Artisan and Daily Rewards together. Before upgrading from Artisan 1.x, back up
+the database, `plugins/Artisan/modules/installed/daily/` and any legacy
+`plugins/ArtisanDailyRewards/artisan_module/`. Artisan adopts existing customizations into
+the `daily` project during startup. Older projects keep any textured variants and day tiles.
+If a player still sees the old layout, check the project's `variants.yml` and the server's variant rules.
 
-If both new files exist, Artisan leaves the old file in place and ignores it.
+Daily Rewards splits a customized `data/calendar.yml` into `settings/settings.yml`
+and `settings/rewards.yml`. It backs up the old file as
+`plugins/ArtisanDailyRewards/calendar-<id>.yml` before removing it.
+
+If either new file exists, Artisan leaves the old file in place and ignores it.

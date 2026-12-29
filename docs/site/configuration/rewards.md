@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Set daily rewards in `plugins/Artisan/modules/installed/daily/settings/rewards.yml`.
+Open the **Rewards** screen in the `daily` project to edit `settings/rewards.yml`.
 
 - **Cycle** — Repeat a schedule, such as a better reward every seventh day.
 - **Milestones** — Add bonuses for long streaks, even after the cycle restarts.

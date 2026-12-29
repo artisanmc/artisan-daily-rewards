@@ -29,7 +29,8 @@ elements:
     positions: "10-16,19-25,28-34,37-43"
     iterates: { source: milestones, alias: m }
     states:
-      - if:
+      - id: today
+        if:
           - expression: m.is_today
         item: "{m.icon}"
         enchanted: true
@@ -44,7 +45,8 @@ elements:
   - id: previous
     positions: 48
     states:
-      - if:
+      - id: first
+        if:
           - pagination_at_first: milestones
         material: GRAY_STAINED_GLASS_PANE
         title: " "
@@ -54,7 +56,8 @@ elements:
   - id: empty
     positions: 49
     states:
-      - if:
+      - id: has_upcoming
+        if:
           - expression: status[0].next_milestone > 0
         material: GRAY_STAINED_GLASS_PANE
         title: " "
@@ -64,7 +67,8 @@ elements:
   - id: next
     positions: 50
     states:
-      - if:
+      - id: last
+        if:
           - pagination_at_last: milestones
         material: GRAY_STAINED_GLASS_PANE
         title: " "

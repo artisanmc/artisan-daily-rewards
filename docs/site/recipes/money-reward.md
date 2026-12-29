@@ -10,7 +10,7 @@ Every day pays 100 coins and tells the player their streak; day 28 also gives a 
 crates plugin.
 
 ```yaml
-# plugins/Artisan/modules/installed/daily/settings/rewards.yml
+# Daily project • settings/rewards.yml
 with_default_day: true
 default_day:
   icon: { material: SUNFLOWER, count: 1, title: { en: "<yellow>100 coins" } }

@@ -10,7 +10,7 @@ import java.util.function.Supplier;
 /**
  * The plugin's system messages, served by Artisan's translations (namespace {@code daily}):
  * {@code lang/<code>.yml} in the jar, overridden key by key by
- * {@code plugins/Artisan/modules/installed/daily/lang/<code>.yml} (the module's folder).
+ * {@code lang/<code>.yml} in the daily project.
  * Every message gets {@code <command>}, the calendar command's current name.
  */
 public final class Messages {

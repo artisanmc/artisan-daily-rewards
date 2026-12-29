@@ -7,7 +7,7 @@ sidebar:
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `ArtisanDailyRewards needs Artisan 1.3.0 or later` | Artisan is missing, too old or failed to start. | Install Artisan 1.3.0 or later and check its startup messages in the console. |
+| `ArtisanDailyRewards needs Artisan 2.0.0 or later` | Artisan is missing, too old or failed to start. | Install Artisan 2.0.0 or later and check its startup messages in the console. |
 | `Play … more to claim today's reward.` | `min_playtime_minutes` is not reached today (sessions add up). | Wait, or lower the setting. |
 | `Your streak changed at the same time elsewhere, please try again.` | Two servers on one database claimed at the same moment. | Claim again: one of the two claims went through. |
 | `Daily rewards are paused on this server, ask an administrator.` | This server's time zone differs from the one recorded in the shared database: claiming would pay a day twice. The console names both zones. | Run every server on the shared database in the same time zone (`-Duser.timezone=…`), then restart. |
