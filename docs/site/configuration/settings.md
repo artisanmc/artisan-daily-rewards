@@ -1,64 +1,49 @@
 ---
-title: settings.yml
-description: When the game day ends, auto-claim, playtime, the join reminder and the freezes.
+title: General settings
+description: Choose when a game day counts, how players claim rewards and how freezes protect a streak.
 sidebar:
   order: 2
 ---
 
-Set the reset time, minimum playtime and freeze limits in
-`settings/settings.yml` in the `daily` project. Publish to apply changes.
+Open **Modules → Daily rewards → Settings → General** in the Artisan editor.
+Changes stay in your draft until you select **Deploy** and confirm.
+Artisan stores the published settings in its database.
 
-```yaml
-reset_time: "00:00"      # when the game day ends, server time
-auto_claim: "off"        # off | on | player
-min_playtime_minutes: 0  # minutes played in the day before it counts
-notify_on_unlock: true   # tell the player their reward is unlocked
-freeze:
-  earn_every: 7          # days of streak per freeze; 0: never
-  max_stock: 2           # freezes held at most
-  starting: 0            # freezes a new player holds from their first day
-```
-
-| Key | Type | Default | Effect |
-|---|---|---|---|
-| `reset_time` | `HH:MM` | `"00:00"` | When the game day ends, in the server's time zone. |
-| `auto_claim` | `off`, `on`, `player` | `off` | `off`: the player claims. `on`: claimed at join and at the reset. `player`: each player chooses with `/dailyrewards autoclaim`. |
-| `min_playtime_minutes` | integer ≥ 0 | `0` | Minutes played in the game day before it counts and its reward can be claimed. The day's sessions add up, kept in the database: a reconnection or a server restart loses nothing (a crash loses the session running then). |
-| `notify_on_unlock` | boolean | `true` | Tell a player when today's reward is unlocked, and remind them at join of the rewards of the days before that wait. Formerly `join_reminder`: a file that still says so is renamed at startup, its value kept. |
-| `freeze.earn_every` | integer ≥ 0 | `7` | Days of streak per freeze. `0`: never. |
-| `freeze.max_stock` | integer ≥ 0 | `2` | Freezes a player holds at most. |
-| `freeze.starting` | integer ≥ 0 | `0` | Freezes a new player holds from their first counted day. Above `max_stock`, `max_stock`. Players already counted get none. |
+| Setting | Default | What it does |
+|---|---|---|
+| **Reset time** | `00:00` | Starts a new game day in the server's time zone. Use 24-hour time, such as `06:00`. |
+| **Auto-claim** | `off` | Choose `off` for manual claims, `on` to claim automatically when a reward unlocks, or `player` to let players choose with `/dailyrewards autoclaim`. |
+| **Playtime before the day counts** | `0` | Minutes a player must spend online during that game day. Zero counts the day on join or at reset. |
+| **Notify on unlock** | On | Tell players who claim manually when a reward unlocks and remind them about pending rewards when they join. |
 
 ## How a day counts
 
-Once a player meets `min_playtime_minutes`, the day counts toward their streak.
-`/dailyrewards claim`, the menu and auto-claim all pay every pending reward.
+Sessions in the same game day add up. With a 15-minute minimum, a player who
+plays 10 minutes and returns for 5 more earns today's reward. The streak
+advances when the day counts, even if the player claims later.
+See [how to set up automatic claims after 15 minutes](../../recipes/min-playtime/).
 
-A freeze protects the streak without advancing the cycle. Rewards resume when
-the player returns. Freezes only apply if they cover the entire gap.
+Players can click an available reward in `/dailyrewards` or run
+`/dailyrewards claim` to collect all pending rewards. If they disconnect
+before delivery, the module retries on their next join.
 
-| Days missed | Freezes held | Result |
-| --- | --- | --- |
-| 2 | 2 | Streak saved, no freezes left |
-| 3 | 2 | Streak broken, both freezes kept |
+## Freezes
 
-Artisan records each claim before delivery to prevent double payouts across servers.
-If a player disconnects before delivery, they receive the reward on their next join.
+Each freeze covers one missed day. A covered day preserves the streak without
+advancing the [reward cycle](../rewards/).
 
-See [how to claim rewards automatically after 15 minutes of play](../../recipes/min-playtime/).
+| Setting under **Freezes** | Default | What it does |
+|---|---|---|
+| **Earned every** | `7` | Award a freeze every seven days of a streak. Set this to `0` to disable earning freezes. |
+| **Held at most** | `2` | Stop awarding freezes when the player reaches this limit. |
+| **Held at the start** | `0` | Give new players this many freezes on their first counted day, up to the limit. |
+
+Freezes are spent only if they cover the whole gap. A player with two freezes
+who misses two days keeps the streak and spends both. If they miss three days,
+the streak breaks and they keep both freezes.
 
 ## Messages
 
-Override MiniMessage keys in `lang/<code>.yml`.
-For example, `daily.calendar.claim.states.1.title` labels an available reward with or without a theme.
-Create another language file to add a translation.
-
-## Menu themes
-
-The calendar and milestones work without a resource pack. Vanilla Extended is an optional theme
-for Java players with the pack loaded. It moves the arrows to the sides and draws the claim
-button across three slots. The reward rules and page order stay the same.
-
-An Artisan 2.0 theme can target elements and states by ID under `modules/daily/menus/`.
-For the `claim` button in `calendar.yml`, the first matching state wins. The game checks
-`waiting`, `available`, then `claimed`. Only `available` runs the claim action.
+Open **Translations → Daily rewards**, choose a language and search for the
+message. For example, `daily.calendar.claim.states.1.title` labels the
+button when a reward is available. Edit the text and deploy the translation.

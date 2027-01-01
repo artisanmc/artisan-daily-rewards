@@ -1,19 +1,18 @@
 ---
 title: Play before claiming
-description: Count a day only after 15 minutes of play, and claim automatically.
+description: Unlock and claim the daily reward after 15 minutes of play.
 topic: daily-rewards
 sidebar:
   hidden: true
 ---
 
-A day counts after 15 minutes played that day (sessions add up, a restart keeps them), and its reward is claimed for the player at once.
+Give players their reward automatically when they reach 15 minutes of play
+in a game day.
 
-```yaml
-# Daily project • settings/settings.yml
-min_playtime_minutes: 15
-auto_claim: "on"
-notify_on_unlock: true
-```
+1. Open **Modules → Daily rewards → Settings → General**.
+2. Set **Playtime before the day counts** to `15` and **Auto-claim** to `on`.
+3. Select **Deploy**, review the changes and confirm.
 
-Before the 15 minutes, `/dailyrewards claim` answers how long is left. With `auto_claim: "on"`, the reward is
-also claimed at the reset for players online then.
+A player who plays 10 minutes, leaves and returns for 5 minutes in the same
+game day earns the reward. Use `/dailyrewards status` to check the time left.
+At the next [reset](../../configuration/settings/), the timer starts over.

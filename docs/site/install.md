@@ -1,45 +1,42 @@
 ---
 title: Install
-description: Put the jar next to Artisan, start the server, and claim the first reward.
+description: Install Daily Rewards, open the calendar and find the module in the Artisan editor.
 sidebar:
   order: 1
 ---
 
 1. Install [Artisan](../../artisan/getting-started/install-admin/) 2.0.0 or later.
-2. Drop `ArtisanDailyRewards-<version>.jar` into `plugins/`.
-3. Start the server. The console names the time zone of the game day:
+2. With the server stopped, put the [Daily Rewards JAR](/modules/daily-rewards/versions/) in `plugins/`.
+3. Start the server. Check the game day's time zone in the console.
+   For example, `[ArtisanDailyRewards] Enabled in Europe/Paris.`
+4. Join and run `/dailyrewards`. With the default settings, click today to claim your first reward.
 
-   ```text
-   [ArtisanDailyRewards] Enabled in Europe/Paris.
-   ```
+## Where to make changes
 
-4. Join, type `/dailyrewards`: the calendar opens, today's reward waits. A click on today claims it.
+Run `/artisan editor` and open **Modules → Daily rewards → Settings**.
+Choose [General](../configuration/settings/) for the daily reset and freezes
+or [Rewards](../configuration/rewards/) for the reward grid and streak bonuses.
+Choose **Deploy**, review the changes and confirm.
 
-## What the first start writes
+Artisan stores the `daily` project in its database. Any YAML names in the
+deployment review identify documents inside that project. Daily Rewards also
+stores player streaks, playtime and claims in the database.
+Artisan uses H2 by default. To change the database connection, edit
+[environment.yml](../../artisan/configuration/environment/) on the server.
 
-Artisan manages these files in the `daily` project. Edit and publish them in the Artisan editor.
-
-| Path | Contents |
-|---|---|
-| `settings/settings.yml` | [Settings](../configuration/settings/): reset time, auto-claim, playtime, reminder, freezes |
-| `settings/rewards.yml` | [Rewards](../configuration/rewards/): the cycle and the reward of each day |
-| `menus/calendar.yml` | What `/dailyrewards` opens |
-| `menus/milestones.yml` | Upcoming streak milestones |
-| `lang/<code>.yml` | Your overrides of the messages |
-
-New projects use the standard menus. A separate theme can change their appearance.
-Artisan adds new files and merges updates while preserving local edits and deletions.
+The calendar and milestones work without a resource pack. To change their
+appearance, open [Themes](../../artisan/editor/themes/) in the editor.
 
 ## Coming from an older version
 
-Upgrade Artisan and Daily Rewards together. Before upgrading from Artisan 1.x, back up
-the database, `plugins/Artisan/modules/installed/daily/` and any legacy
-`plugins/ArtisanDailyRewards/artisan_module/`. Artisan adopts existing customizations into
-the `daily` project during startup. Older projects keep any textured variants and day tiles.
-If a player still sees the old layout, check the project's `variants.yml` and the server's variant rules.
+Before upgrading from 1.x, stop the server and back up the database, plugin
+folders and JARs together. Update Artisan and Daily Rewards in the same shutdown.
+On startup, Artisan imports existing projects into the database. After a
+successful import, it archives the original project folders under
+`plugins/Artisan/migrated-backup/`. Check your settings, rewards and menus
+in the editor.
 
-Daily Rewards splits a customized `data/calendar.yml` into `settings/settings.yml`
-and `settings/rewards.yml`. It backs up the old file as
-`plugins/ArtisanDailyRewards/calendar-<id>.yml` before removing it.
-
-If either new file exists, Artisan leaves the old file in place and ignores it.
+If your old calendar stored both settings and rewards in one document, Daily
+Rewards separates them and saves a backup in
+`plugins/ArtisanDailyRewards/calendar-<id>.yml`. If either part already exists,
+Daily Rewards keeps the separate configuration and logs a warning about the old calendar.
