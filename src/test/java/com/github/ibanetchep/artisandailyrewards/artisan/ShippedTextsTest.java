@@ -38,6 +38,15 @@ class ShippedTextsTest {
     }
 
     @Test
+    void aNewServersProjectReceivesTheTextsItsMenusName() {
+        var template = ModuleFiles.template(ShippedTextsTest.class.getClassLoader());
+        for (String lang : LANGUAGES) {
+            Map<String, Object> received = new Yaml().load(new String(template.getFile("lang/" + lang + ".yml"), StandardCharsets.UTF_8));
+            for (String key : shippedKeys()) assertTrue(valueAt(received, key) instanceof String, lang + " " + key);
+        }
+    }
+
+    @Test
     void theShippedTextsAreTheModulesOwnKeys() {
         for (String key : shippedKeys()) assertTrue(key.startsWith("daily."), key);
     }

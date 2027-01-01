@@ -5,6 +5,14 @@ sidebar:
   order: 6
 ---
 
+## 2.0.1 (2027-01-01)
+
+- Fixed: on a new server, the calendar and the milestones showed text keys such as
+  `{i18n:daily.calendar.streak.title}`. Servers that already have the problem are repaired at the next start.
+- Fixed: on a new server, the default rewards had their titles in English only.
+- Your own texts and rewards stay as they are. A default reward you renamed does not take the
+  translations of its former title.
+
 ## 2.0.0 (2027-01-01)
 
 - Requires Artisan 2.0.0 or later. Artisan stores the `daily` project in its database.

@@ -74,7 +74,7 @@ public record CalendarFiles(ProjectContentApi projects, String projectId) {
         Map<String, Object> calendar = new LinkedHashMap<>();
         copy(load(find(SETTINGS)), calendar, false);
         copy(load(find(REWARDS)), calendar, true);
-        return RewardTexts.inline(calendar, translations(), defaultLang());
+        return RewardTexts.inline(calendar, DefaultRewardTitles.withoutRenamed(calendar, translations()), defaultLang());
     }
 
     /** The project's languages: {@code lang/<lang>.yml} (owner's, else shipped), flattened to dotted keys. */

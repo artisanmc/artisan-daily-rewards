@@ -2,6 +2,7 @@ package com.github.ibanetchep.artisandailyrewards;
 
 import com.github.ibanetchep.artisandailyrewards.artisan.CalendarFiles;
 import com.github.ibanetchep.artisandailyrewards.artisan.DailyRewardsModule;
+import com.github.ibanetchep.artisandailyrewards.artisan.ModuleFiles;
 import com.github.ibanetchep.artisandailyrewards.command.DailyAdminCommand;
 import com.github.ibanetchep.artisandailyrewards.command.DailyCommand;
 import com.github.ibanetchep.artisandailyrewards.core.GameClock;
@@ -64,7 +65,7 @@ public final class DailyRewardsPlugin extends JavaPlugin {
             return;
         }
         Messages messages = new Messages(api.getTranslations().register(
-                MessageBundleDeclaration.files(this, Messages.NAMESPACE, "en", "fr", "es", "pt", "de", "ru", "pl", "zh")
+                MessageBundleDeclaration.files(this, Messages.NAMESPACE, ModuleFiles.LANGUAGES.toArray(String[]::new))
                         .inProject(calendar.projectId())),
                 () -> DailyCommand.nameIn(calendar.projects().read(calendar.projectId(), "commands/" + DailyCommand.NAME + ".yml")));
         // H2 is a file of this server; MySQL/MariaDB may be shared by the network.

@@ -31,10 +31,7 @@ class CalendarFilesTest {
         var template = ModuleFiles.template(loader);
         write(tmp, "settings/rewards.yml", new String(template.getFile("settings/rewards.yml"), java.nio.charset.StandardCharsets.UTF_8));
         for (String lang : List.of("de", "es", "fr", "pl", "pt", "ru", "zh")) {
-            String path = "lang/" + lang + ".yml";
-            try (var in = loader.getResourceAsStream(path)) {
-                write(tmp, path, new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
-            }
+            shippedLanguage(tmp, lang);
         }
         var calendar = calendar(tmp).read();
         var day = (Map<?, ?>) calendar.get("default_day");
@@ -42,6 +39,35 @@ class CalendarFilesTest {
         assertEquals(8, titles.size());
         assertEquals("<white>8 pains", titles.get("fr"));
         assertEquals("<white>8 bread", titles.get("en"));
+    }
+
+    @Test
+    void aRenamedRewardDoesNotTakeTheDefaultRewardsTranslations(@TempDir Path tmp) throws Exception {
+        write(tmp, "settings/rewards.yml", """
+                default_day: { icon: { material: SUNFLOWER, title: "100 coins" } }
+                days:
+                  7: { icon: { material: IRON_INGOT, title: "<white>8 iron ingots" } }
+                  14: { icon: { material: SUNFLOWER, title: "500 coins" } }
+                """);
+        shippedLanguage(tmp, "de");
+        write(tmp, "lang/fr.yml", "sources: { rewards: { default_day: { icon: { title: '100 pièces' } } } }");
+
+        var calendar = calendar(tmp).read();
+
+        assertEquals(Map.of("en", "100 coins", "fr", "100 pièces"), title(calendar.get("default_day")));
+        var days = (Map<?, ?>) calendar.get("days");
+        assertEquals(Map.of("en", "<white>8 iron ingots", "de", "<white>8 Eisenbarren"), title(days.get(7)));
+        assertEquals(Map.of("en", "500 coins"), title(days.get(14)));
+    }
+
+    private static Object title(Object reward) {
+        return ((Map<?, ?>) ((Map<?, ?>) reward).get("icon")).get("title");
+    }
+
+    private static void shippedLanguage(Path root, String lang) throws Exception {
+        String path = "lang/" + lang + ".yml";
+        write(root, path, new String(ModuleFiles.resource(CalendarFilesTest.class.getClassLoader(), path),
+                java.nio.charset.StandardCharsets.UTF_8));
     }
 
     private static void write(Path root, String path, String text) throws Exception {
