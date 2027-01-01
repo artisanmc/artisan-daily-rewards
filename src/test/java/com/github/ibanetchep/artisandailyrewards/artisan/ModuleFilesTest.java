@@ -48,13 +48,13 @@ class ModuleFilesTest {
     @Test
     void theSystemTemplateAndJarContainOnlyTheStandaloneMenusAndSettingsInTheModuleFolder() throws IOException {
         assertTrue(FILES.isSystem());
-        assertEquals(Set.of("settings/settings.yml", "settings/rewards.yml", "menus/calendar.yml", "menus/milestones.yml"),
-                Set.copyOf(FILES.getPaths()));
+        assertEquals(List.of("settings/rewards.yml", "settings/settings.yml", "menus/calendar.yml", "menus/milestones.yml"),
+                ModuleFiles.PATHS);
         String root = ModuleFiles.ROOT + "/";
         try (JarFile jar = new JarFile(System.getProperty("pluginJar"))) {
             var files = jar.stream().filter(e -> !e.isDirectory()).map(JarEntry::getName).toList();
             assertFalse(files.stream().anyMatch(path -> path.startsWith("legacy/")));
-            assertEquals(FILES.getPaths().stream().map(path -> root + path).sorted().toList(),
+            assertEquals(ModuleFiles.PATHS.stream().map(path -> root + path).sorted().toList(),
                     files.stream().filter(path -> path.startsWith(root)).sorted().toList());
             assertTrue(files.contains(DailyRewardsModule.EDITOR_BUNDLE));
             for (String lang : List.of("de", "en", "es", "fr", "pl", "pt", "ru", "zh"))

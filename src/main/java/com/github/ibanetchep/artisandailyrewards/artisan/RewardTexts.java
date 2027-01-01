@@ -40,7 +40,7 @@ final class RewardTexts {
         if (out.get("days") instanceof Map<?, ?> days) {
             Map<Object, Object> each = new LinkedHashMap<>();
             for (Map.Entry<?, ?> e : days.entrySet()) {
-                String address = BASE + ".days." + String.valueOf(e.getKey()).trim().toLowerCase(Locale.ROOT);
+                String address = dayAddress(e.getKey());
                 each.put(e.getKey(), e.getValue() instanceof Map<?, ?> d ? reward(d, address, translations, defaultLang) : e.getValue());
             }
             out.put("days", each);
@@ -48,13 +48,21 @@ final class RewardTexts {
         if (out.get("milestones") instanceof List<?> list) {
             List<Object> each = new ArrayList<>();
             for (int i = 0; i < list.size(); i++) {
-                String address = BASE + ".milestones" + (i == 0 ? "" : "_" + (i + 1));
+                String address = milestoneAddress(i);
                 Object m = list.get(i);
                 each.add(m instanceof Map<?, ?> map ? reward(map, address, translations, defaultLang) : m);
             }
             out.put("milestones", each);
         }
         return out;
+    }
+
+    static String dayAddress(Object day) {
+        return BASE + ".days." + String.valueOf(day).trim().toLowerCase(Locale.ROOT);
+    }
+
+    static String milestoneAddress(int index) {
+        return BASE + ".milestones" + (index == 0 ? "" : "_" + (index + 1));
     }
 
     private static Map<Object, Object> reward(Map<?, ?> reward, String address,
