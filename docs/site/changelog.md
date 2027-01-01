@@ -5,11 +5,12 @@ sidebar:
   order: 6
 ---
 
-## Unreleased
+## 2.0.0 (2027-01-01)
 
-- Requires Artisan 2.0.0 or later. Calendar settings, commands and translations now use the `daily` project.
+- Requires Artisan 2.0.0 or later. Artisan stores the `daily` project in its database.
+  Edit the calendar in **Modules → Daily rewards → Settings**.
 - Themes can target the calendar and milestone states by ID. Existing translation keys and claim actions stay the same.
-- Reward titles now use the module’s source text and seven language files. Existing inline translations remain readable.
+- Reward titles use the module's source text and seven translations. Existing inline translations remain readable.
 
 ## 1.2.0 (2026-12-18)
 
